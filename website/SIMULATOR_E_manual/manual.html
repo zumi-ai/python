@@ -197,10 +197,25 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
 .hc li::before{content:"●";color:var(--c);font-size:1.8cqw;line-height:2.1}
 
 /* 뒷표지 */
-.pg.endp{align-items:center;justify-content:center}
-.pg.endp h3{color:var(--navy);font-size:6cqw;letter-spacing:.12em}
-.elogo{width:46cqw;height:auto;display:block}
+.pg.endp{
+    align-items:center;
+    justify-content:center;
+}
 
+.pg.endp h3{
+    color:var(--navy);
+    font-size:6cqw;
+    letter-spacing:.12em;
+}
+
+.pg.endp .elogo{
+    width:52cqw;          /* 로고 크기: 숫자를 키우면 커지고, 줄이면 작아져요 */
+    max-width:80%;
+    height:auto;
+    display:block;
+    object-fit:contain;
+    flex-shrink:0;
+}
 
 /* 사용 방법 설명 페이지 (manual) */
 .manual .hd h3{font-size:3.5cqw;color:var(--mut);font-weight:800;letter-spacing:-.01em}
@@ -228,7 +243,7 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
 .sim[style*="#2563eb"] .hero .fr{aspect-ratio:1920/900;background:none}
 .sim[style*="#2563eb"] .hero .fr img{object-fit:cover}
 
-/* 주미 AI 소개 페이지(25페이지) 이미지 및 여백 축소 */
+/* 주미 AI 소개 페이지(77페이지) 이미지 및 여백 축소 */
 .sim[style*="#2563eb"] .hero {
   margin: 1.5cqw 0;
 }
@@ -249,6 +264,65 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
   margin-right: 1.2cqw;
   color: var(--c);
 }
+
+/* 상세 설명 페이지 (guide) */
+.guide .gb{flex:1;min-height:0;display:flex;flex-direction:column;gap:1.8cqw;margin-top:2cqw;overflow:hidden}
+.guide .gp{margin:0;font-weight:600;line-height:1.65;font-size:2.7cqw;word-break:keep-all}
+.guide .gp b,.guide .gt b{color:var(--cd)}
+.gfig{margin:0;flex:none;align-self:center}
+.gimg{position:relative;width:100%;aspect-ratio:1920/900;border-radius:2cqw;overflow:hidden;background:var(--cs);box-shadow:0 .4cqw 1.6cqw rgba(16,36,77,.15)}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;color:var(--cd);font-weight:700;font-size:2.4cqw;text-align:center;line-height:1.35}
+.gph span{font-size:5cqw;line-height:1}.gph small{color:var(--cd);opacity:.8}
+.gimg.empty,.gimg.miss{border:.4cqw dashed var(--cl);box-shadow:none}
+.gimg.empty .gph,.gimg.miss .gph{display:flex}
+.gcap{margin-top:.8cqw;text-align:center;font-size:2.2cqw;font-weight:600;color:var(--mut)}
+.gt{display:flex;gap:2cqw;align-items:flex-start;background:var(--cs);border:.3cqw solid var(--cm);border-radius:2.4cqw;padding:1.8cqw 2.6cqw;font-size:2.5cqw;font-weight:600;line-height:1.55;word-break:keep-all}
+.gt i{font-style:normal;font-size:3.4cqw;line-height:1.2}
+.srow{display:flex;gap:2.4cqw;align-items:center;flex:none}
+.srow .sx{flex:1;min-width:0}
+.srow .sx h5{margin:0 0 .8cqw;display:flex;align-items:center;gap:1.4cqw;font-size:3cqw;line-height:1.3}
+.srow .sx h5 .n{width:4.2cqw;height:4.2cqw;font-size:2.4cqw}
+.srow .sx p{margin:0;font-size:2.5cqw;font-weight:600;line-height:1.6;word-break:keep-all}
+.srow .gfig{align-self:center}
+.gtb{display:flex;flex-direction:column;gap:.7cqw;min-height:0}
+.gtb .th2,.gtb .tr2{display:grid;grid-template-columns:var(--g);gap:1.6cqw;align-items:center}
+.gtb .th2{padding:0 2cqw;font-size:2.3cqw;font-weight:800;color:var(--cd)}
+.gtb .tr2{background:rgba(255,255,255,.9);border:.25cqw solid var(--cm);border-radius:2cqw;padding:.3cqw 2cqw;font-size:2.4cqw;font-weight:600;line-height:1.35;word-break:keep-all}
+.gtb .tr2 b{display:inline}.gtb .tr2 b.tt{display:block;font-size:2.7cqw}
+.gtb .tr2 small{display:block;font-size:2.2cqw;color:var(--mut);font-weight:500}
+.gtb .tr2 .n{width:4cqw;height:4cqw;font-size:2.3cqw}
+.gtb kbd{font-size:2.3cqw}
+.gtb .pd{font-size:2.2cqw}
+.guide .gb>*{flex-shrink:0}
+.gtb kbd{padding:.1cqw 1cqw;min-width:3.4cqw;margin:0 .4cqw 0 0;border-bottom-width:.5cqw}
+.gtb .tr2 b{line-height:1.25}.gtb .tr2 small{line-height:1.25}
+.dot{display:inline-block;width:3.2cqw;height:3.2cqw;border-radius:50%;vertical-align:middle;margin-right:1.2cqw;box-shadow:0 0 0 .3cqw #9aa8c4}
+.chips{background:rgba(255,255,255,.85);border:.3cqw solid var(--cm);border-radius:2.4cqw;padding:1.1cqw 2.6cqw;flex:none}
+.chips h6{margin:0 0 1.2cqw;font-size:2.6cqw}
+.chrow{display:flex;justify-content:space-between;gap:1cqw}
+.chrow div{display:flex;flex-direction:column;align-items:center;gap:.6cqw;font-size:2.1cqw;font-weight:700}
+.chrow i{width:5.4cqw;height:5.4cqw;border-radius:50%;border:.35cqw solid #fff;box-shadow:0 0 0 .3cqw #9aa8c4}
+
+
+/* 주미 AI 설명(알아보기) 페이지: 그림이 들어갈 자리를 위해 글자·간격을 살짝 줄임 */
+.guide[style*="#2563eb"] .gb{gap:1.2cqw;margin-top:1.2cqw}
+.guide[style*="#2563eb"] .gp{font-size:2.4cqw;line-height:1.5}
+.guide[style*="#2563eb"] .gt{padding:1cqw 2.2cqw;font-size:2.3cqw;line-height:1.45;gap:1.6cqw}
+.guide[style*="#2563eb"] .gt i{font-size:3cqw}
+.guide[style*="#2563eb"] .gtb{gap:.5cqw}
+.guide[style*="#2563eb"] .gtb .th2{font-size:2.1cqw}
+.guide[style*="#2563eb"] .gtb .tr2{font-size:2.2cqw;padding:.2cqw 2cqw;line-height:1.3}
+.guide[style*="#2563eb"] .gimg{box-shadow:0 .3cqw 1cqw rgba(16,36,77,.12)}
+
+/* 구역(미션) 구분: 색 + 윗띠 + 바깥쪽 가장자리 탭 */
+.pg[data-lab]::before{content:"";position:absolute;left:0;right:0;top:0;height:1.8cqw;background:var(--c);z-index:3}
+.pg[data-lab]::after{content:attr(data-lab);position:absolute;top:15cqw;writing-mode:vertical-rl;text-orientation:sideways;background:var(--c);color:#fff;font-weight:800;font-size:2.2cqw;letter-spacing:.1em;line-height:1;padding:2.2cqw 1.2cqw;z-index:3;white-space:nowrap}
+.pg[data-side="l"]::after{left:0;border-radius:0 1.6cqw 1.6cqw 0}
+.pg[data-side="r"]::after{right:0;border-radius:1.6cqw 0 0 1.6cqw}
+
+
+.gimg img{cursor:zoom-in}
 
 /* 책 바깥(무대) 배경: 보고 있는 시뮬레이터 색을 따라 옅은 색 + 패턴 */
 .stage.th{background:
@@ -273,6 +347,100 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
 @media print{#lb{display:none!important}}
 @media (prefers-reduced-motion:reduce){#lb,#lb img{animation:none}}
 
+
+/* ===== 목차 · 책갈피 · 검색 ===== */
+.btn.nav{background:var(--blue);border-color:var(--blue);color:#fff}
+#where{flex:none;display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:#f4f8ff;padding:7px 14px;font-size:13px;font-weight:600;color:var(--navy);text-align:left}
+#where .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#where .wm{flex:none;color:var(--blue);font-weight:800}
+.wdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+#nav{position:fixed;inset:0;z-index:2000;display:flex}
+#nav .bd{position:absolute;inset:0;background:rgba(10,20,40,.45);animation:nvf .2s}
+#nav .pn{position:relative;width:min(92vw,420px);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:6px 0 30px rgba(10,20,40,.3);animation:nvs .25s ease}
+@keyframes nvf{from{opacity:0}}
+@keyframes nvs{from{transform:translateX(-30px);opacity:0}}
+#nav .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:19px;color:var(--navy)}
+#nvX{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700}
+#nav .sb{padding:4px 16px 10px}
+#nvQ{width:100%;font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#f7f9fd;color:var(--navy)}
+#nvQ:focus{outline:none;border-color:var(--blue);background:#fff}
+#nav .pb{flex:1;min-height:0;overflow-y:auto;padding:0 12px 24px;-webkit-overflow-scrolling:touch}
+.ng{margin:0 0 10px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.ng.open{border-color:var(--gc)}
+.gh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:color-mix(in srgb,var(--gc) 8%,#fff);padding:13px 14px;text-align:left}
+.gh .gi{flex:none;width:44px;height:44px;border-radius:14px;background:var(--gc);display:flex;align-items:center;justify-content:center;font-size:24px}
+.gh .gtx{flex:1;min-width:0;display:block}
+.gh .gtx b{display:block;font-size:16px;color:var(--navy);line-height:1.3}
+.gh .gtx small{display:block;font-size:12px;color:var(--mut);margin-top:2px;font-weight:500}
+.gh .gcnt{font-weight:700;color:var(--gc);margin-top:1px}
+.gh .gc{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--gc);transition:background .25s}
+.gh .gc::before,.gh .gc::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;margin:-1.25px 0 0 -6px;border-radius:2px;background:var(--gc);transition:transform .3s,background .25s}
+.gh .gc::after{transform:rotate(90deg)}
+.ng.open .gc{background:var(--gc)}
+.ng.open .gc::before,.ng.open .gc::after{background:#fff}
+.ng.open .gc::after{transform:rotate(0)}
+.ng.here .gh .gtx b::after{content:" ●";color:var(--gc);font-size:11px}
+.nvb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.ng.open .nvb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+.nvbi{overflow:hidden;min-height:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:12px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px 8px;font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.25;text-align:center;word-break:keep-all;opacity:0}
+.ng.open .tl{animation:nvp .35s ease forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes nvp{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.tl:hover{border-color:var(--tc)}
+.tl .ti{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--tc) 16%,#fff);display:flex;align-items:center;justify-content:center;font-size:22px}
+.tl .tp{font-size:11px;color:var(--mut);font-weight:600}
+.tl.cur{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 35%,transparent)}
+.tl.cur .tp::before{content:"현재 · "}
+#nvRes .rc{margin:4px 4px 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.sr{display:flex;gap:10px;align-items:flex-start;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-align:left}
+.sr:hover{border-color:var(--blue)}
+.sr .sn{flex:none;min-width:34px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:3px 6px;font-size:12px;font-weight:800}
+.sr .sx{flex:1;min-width:0}
+.sr .sx b{display:block;font-size:14px;color:var(--navy);line-height:1.35}
+.sr .sx em{display:block;font-style:normal;font-size:11.5px;color:var(--blue);font-weight:700;margin:1px 0 3px}
+.sr .sx small{display:block;font-size:12.5px;color:var(--mut);line-height:1.5}
+mark{background:#ffe48a;color:inherit;border-radius:3px;padding:0 1px}
+.nvempty{padding:30px 10px;text-align:center;color:var(--mut);font-weight:600;line-height:1.7}
+@media(max-width:640px){#where{padding:7px 10px;font-size:12px}}
+@media print{#nav{display:none!important}}
+@media (prefers-reduced-motion:reduce){#nav .bd,#nav .pn,.ng.open .tl{animation:none;opacity:1}.nvb{transition:none}}
+
+
+/* ===== 아이콘 · 위쪽 바 정리 ===== */
+i.fa-solid,i.fa-regular{display:inline-block;font-style:normal;line-height:1}
+i.fa-solid svg,i.fa-regular svg{display:block;width:1em;height:1em;fill:currentColor}
+
+.btn i{font-size:.9em}
+.btn .long:not(:empty){margin-left:0}
+#copy.ok i{display:none}
+.ico .ci span{color:var(--c);font-size:5cqw}
+.mic{color:var(--c)}
+.mi.fin .mic{color:#fff}
+.gt i{color:var(--c)}
+.gt i .fa-solid{font-size:3cqw}
+.gh .gi{color:#fff;font-size:20px}
+.tl .ti{color:var(--tc);font-size:18px}
+.ci2 .th{flex-basis:38%}
+.ci2 b{font-size:3cqw;word-break:keep-all}
+#where{min-height:38px}
+#where .wm{background:var(--blue);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px}
+#where .wm i{margin-right:3px}
+@media(max-width:640px){
+  #navBtn{display:none}
+  .bar{padding:8px 10px;gap:6px}
+  .bar #toc{margin-right:auto;width:40px;padding:7px 0}
+  #where{min-height:46px;padding:8px 10px 8px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+  #where .wm{padding:7px 14px;font-size:13px}
+}
+
+/* 로고 (PC: 오른쪽 아래 · 모바일: 아래 가운데) */
+a.btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:inherit}
+a.btn.pri{color:#fff}
+#scroll{bottom:30px}
+#logo{position:absolute;right:16px;bottom:1px;height:15px;width:auto;opacity:.8;pointer-events:none;user-select:none;z-index:3}
+@media(min-width:641px){#where .wm{display:none}}
+@media(max-width:640px){#logo{right:auto;left:50%;transform:translateX(-50%);height:18px;bottom:10px}}
 /* ===== 인쇄 / PDF ===== */
 #print{display:none}
 @media print{
@@ -287,22 +455,23 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
 @media (prefers-reduced-motion:reduce){.leaf{transition:none}.inN,.inP,.flt{animation:none}}
 
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
 <section id="viewer">
   <div class="bar">
-    <button class="btn" id="toc">처음으로</button>
+    <button class="btn nav" id="navBtn" aria-haspopup="dialog" aria-expanded="false"><i class="fa-solid fa-bars"></i> 메뉴</button>
+    <button class="btn" id="toc" aria-label="첫 페이지로"><i class="fa-solid fa-house"></i><span class="long"> 첫 페이지로</span></button>
     <h2 id="vt"></h2>
     <div class="seg" role="group" aria-label="읽기 방식">
-      <button class="btn" id="mBook">E-Book</button>
-      <button class="btn" id="mScroll">세로보기</button>
+      <button class="btn" id="mBook"><span class="long">E-Book</span><span class="short">책</span></button>
+      <button class="btn" id="mScroll"><span class="long">세로보기</span><span class="short">세로</span></button>
     </div>
     <span id="ind"><input id="pgIn" type="number" inputmode="numeric" min="1" aria-label="이동할 페이지 번호" title="번호를 고치고 Enter를 누르면 그 페이지로 이동해요"> / <span id="pgN"></span></span>
-    <button class="btn" id="copy" title="지금 보는 페이지로 바로 연결되는 링크를 복사합니다"><span class="long">링크 복사</span><span class="short">링크</span></button>
-    <button class="btn pri" id="pdf" title="인쇄 창에서 'PDF로 저장'을 선택하세요">다운로드</button>
+    <button class="btn" id="copy" title="지금 보는 페이지로 바로 연결되는 링크를 복사합니다"><i class="fa-solid fa-link"></i><span class="long"> 링크 복사</span></button>
+    <a class="btn pri" id="pdf" href="#" target="_blank" rel="noopener" aria-label="다운로드" title="PDF 다운로드"><i class="fa-solid fa-download"></i><span class="long"> 다운로드</span></a>
   </div>
+  <button id="where" type="button" aria-label="메뉴 열기"></button>
   <div class="stage">
     <div id="bookWrap">
       <div class="book" id="book"></div>
@@ -311,9 +480,11 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
       <button class="nv" id="nx" aria-label="다음 페이지">›</button>
     </div>
     <div id="scroll" hidden></div>
+    <img id="logo" alt="ROBOLINK" onerror="this.style.display='none'">
   </div>
 </section>
 <div id="print"></div>
+<div id="nav" hidden><div class="bd" id="nvBd"></div><aside class="pn" role="dialog" aria-label="메뉴와 검색"><div class="ph"><b>메뉴</b><button id="nvX" aria-label="닫기">✕</button></div><div class="sb"><input id="nvQ" type="search" placeholder="찾고 싶은 내용 검색 (예: 이륙, 바코드, SLAM)" autocomplete="off" aria-label="내용 검색"></div><div class="pb"><div id="nvAcc"></div><div id="nvRes" hidden></div></div></aside></div>
 <div id="lb" hidden><button aria-label="닫기">✕</button><img alt=""></div>
 
 <script>
@@ -332,10 +503,10 @@ kbd{display:inline-block;min-width:4.6cqw;padding:.4cqw 1.4cqw;margin:.2cqw .5cq
    - 페이지를 늘리려면 { ... } 한 덩어리를 복사해서 추가하세요.
      (페이지 수는 짝수로 맞춰지며, 홀수면 뒷표지가 자동으로 붙습니다)
    - 페이지 모양(type): cover(표지) contents(목차) check(시작 전 확인)
-                        sim(시뮬레이터 소개) detail(세부 페이지) missions(미션 구성) howto(사용 방법 안내) controls(키보드·조이스틱 조작표) manual(그림+단계 설명)
+                        sim(시뮬레이터 소개) detail(세부 페이지) missions(미션 구성) howto(사용 방법 안내) controls(키보드·조이스틱 조작표) manual(그림+단계 설명) guide(상세 설명: 문단·그림·표·팁 블록)
    ================================================================ */
 const SITE = {
-  title: 'Robolink Simulator Guide',
+  title: 'ROBOLINK SIMULATOR GUIDE',
   ratio: 1.1            /* 페이지 세로/가로 비율 (1.1 = 거의 정사각형, 1.414 = A4 세로) */
 };
 
@@ -347,12 +518,30 @@ const SIM = {
   swarmVirtual: 'https://zumi-ai.github.io/python/website/Drone_SWRM_Studio/Drone_SWRM_SIMULATOR.html'
 };
 /* 마지막 페이지 로고 (주소 또는 image 폴더 파일, 예: IMG + 'logo.png') */
-const LOGO = 'https://zumi-ai.github.io/python/website/SIMULATOR/image/logo.png';
+const LOGO = 'image/0002.png';
 const WEB = 'https://zumi-ai.github.io/python/website/SIMULATOR/image/';   /* 소개 사이트의 그림 주소 (군무 이미지 등) */
 const IMG = 'image/';                      /* 그림 폴더 이름 (이 HTML 파일과 같은 위치) */
+const CD  = IMG;                         /* 코드론 EDU 미션 그림 폴더 = image 폴더 (HTML 파일과 같은 위치의 image/0018.png 처럼 넣으세요) */
 
 /* 시뮬레이터별 대표 색 (#RRGGBB). 바꾸면 해당 페이지의 번호·버튼·게이지·배경 톤이 함께 바뀝니다 */
-const THEMES = { codrone:'#7c3aed', zumi:'#2563eb', swarm:'#0f9d6b' };
+/* 다운로드 버튼이 여는 주소 — 나중에 PDF 파일 주소로 바꾸세요 (지금은 임시 구글 드라이브 파일) */
+const PDF_URL = 'https://drive.google.com/uc?export=download&id=13khlnvfkMLznwDIiq-PW5vMzrBKdwii_';
+const LOGO_URL = 'https://zumi-ai.github.io/python/website/SIMULATOR/image/logo.png';
+const THEMES = { codrone:'#1e3a5f', zumi:'#2563eb', swarm:'#0f9d6b' };
+
+/* 주미 AI 설명(알아보기) 페이지 그림 8장 — 파일 안에 들어 있는 SVG 그림이라 image 폴더 없이도 보여요.
+   다른 그림으로 바꾸려면 아래 각 페이지의 { k:'img', src: ZG.xxx } 에서 src 를 IMG + '파일이름.png' 로 바꾸세요. */
+const SVGI = t => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+const ZG = {
+  sensor1: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 320" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="314" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><ellipse cx="390" cy="178" rx="205" ry="128" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/><polygon points="475,150 940,62 940,150" fill="#2563eb" opacity=".22"/><polygon points="520,196 1080,184 1080,208" fill="#22a559" opacity=".45"/><path d="M548.16 172.12 A44 44 0 0 1 548.16 239.88" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><path d="M568.64 147.48 A76 76 0 0 1 568.64 264.52" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><path d="M589.12 122.84 A108 108 0 0 1 589.12 289.15999999999997" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><g transform="translate(255,118) scale(1)"><path d="M6 72 Q6 52 34 50 L62 20 Q68 12 80 12 L168 12 Q182 12 190 24 L212 50 Q250 54 254 76 L254 94 Q254 102 246 102 L14 102 Q6 102 6 94 Z" fill="#2563eb"/><path d="M76 26 L166 26 Q174 26 180 34 L196 50 L62 50 Z" fill="#dbe8ff"/><circle cx="64" cy="102" r="27" fill="#10244d"/><circle cx="64" cy="102" r="11" fill="#cfd6e6"/><circle cx="198" cy="102" r="27" fill="#10244d"/><circle cx="198" cy="102" r="11" fill="#cfd6e6"/><rect x="240" y="62" width="14" height="14" rx="4" fill="#f5b301"/></g><circle cx="388" cy="108" r="14" fill="#8b5cf6" stroke="none" stroke-width="4" /><line x1="388" y1="118" x2="388" y2="124" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round" /><text x="955" y="108" font-size="42" fill="#2563eb" text-anchor="start" font-weight="800">카메라</text><text x="1092" y="214" font-size="42" fill="#22a559" text-anchor="start" font-weight="800">레이더</text><text x="610" y="296" font-size="42" fill="#f97316" text-anchor="start" font-weight="800">초음파</text><text x="24" y="178" font-size="42" fill="#8b5cf6" text-anchor="start" font-weight="800">라이다</text><line x1="1220" y1="40" x2="1220" y2="284" stroke="#9aa8c4" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 14"/><g transform="translate(1260,128) scale(1)"><rect x="0" y="6" width="210" height="84" rx="30" fill="#2563eb"/><rect x="14" y="20" width="120" height="22" rx="11" fill="#dbe8ff"/><circle cx="168" cy="40" r="22" fill="#fff"/><circle cx="170" cy="40" r="10" fill="#10244d"/><circle cx="52" cy="92" r="22" fill="#10244d"/><circle cx="52" cy="92" r="9" fill="#cfd6e6"/><circle cx="158" cy="92" r="22" fill="#10244d"/><circle cx="158" cy="92" r="9" fill="#cfd6e6"/><rect x="206" y="52" width="10" height="16" rx="4" fill="#f5b301"/></g><text x="1315" y="100" font-size="42" fill="#10244d" text-anchor="middle" font-weight="800">주미 AI</text><polygon points="1478,178 1618,150 1618,206" fill="#e5484d" opacity=".35"/><rect x="1620" y="118" width="92" height="94" rx="10" fill="#c08a5a" stroke="#10244d" stroke-width="5" /><rect x="1634" y="132" width="64" height="12" rx="4" fill="#a8744a" stroke="none" stroke-width="4" /><line x1="1478" y1="246" x2="1618" y2="246" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><line x1="1478" y1="234" x2="1478" y2="258" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><line x1="1618" y1="234" x2="1618" y2="258" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="1548" y="292" font-size="38" fill="#10244d" text-anchor="middle" font-weight="800">거리 센서 42cm</text></svg>`),
+  sensor2: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 270" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="264" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><clipPath id="bar"><rect x="290" y="112" width="1260" height="52" rx="26"/></clipPath><g transform="translate(40,70) scale(1)"><rect x="0" y="6" width="210" height="84" rx="30" fill="#2563eb"/><rect x="14" y="20" width="120" height="22" rx="11" fill="#dbe8ff"/><circle cx="168" cy="40" r="22" fill="#fff"/><circle cx="170" cy="40" r="10" fill="#10244d"/><circle cx="52" cy="92" r="22" fill="#10244d"/><circle cx="52" cy="92" r="9" fill="#cfd6e6"/><circle cx="158" cy="92" r="22" fill="#10244d"/><circle cx="158" cy="92" r="9" fill="#cfd6e6"/><rect x="206" y="52" width="10" height="16" rx="4" fill="#f5b301"/></g><g clip-path="url(#bar)"><rect x="290" y="112" width="330" height="52" rx="0" fill="#22a559" stroke="none" stroke-width="4" /><rect x="620" y="112" width="330" height="52" rx="0" fill="#9bd16a" stroke="none" stroke-width="4" /><rect x="950" y="112" width="300" height="52" rx="0" fill="#f5b301" stroke="none" stroke-width="4" /><rect x="1250" y="112" width="300" height="52" rx="0" fill="#e5484d" stroke="none" stroke-width="4" /></g><rect x="290" y="112" width="1260" height="52" rx="26" fill="none" stroke="#10244d" stroke-width="5" /><text x="455" y="214" font-size="42" fill="#22a559" text-anchor="middle" font-weight="800">멀어요</text><text x="785" y="214" font-size="42" fill="#b98600" text-anchor="middle" font-weight="800">가까워져요</text><text x="1400" y="214" font-size="42" fill="#e5484d" text-anchor="middle" font-weight="800">20cm 위험!</text><rect x="1560" y="84" width="110" height="112" rx="10" fill="#c08a5a" stroke="#10244d" stroke-width="5" /><rect x="1574" y="98" width="82" height="14" rx="4" fill="#a8744a" stroke="none" stroke-width="4" /><line x1="1100" y1="96" x2="1100" y2="178" stroke="#10244d" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 14"/><polygon points="1074,92 1100,66 1126,92" fill="#10244d"/><text x="1100" y="52" font-size="38" fill="#10244d" text-anchor="middle" font-weight="800">멈춤 거리</text><g transform="translate(1210,32)"><polygon points="20,0 48,0 68,20 68,48 48,68 20,68 0,48 0,20" fill="#e5484d"/><text x="34" y="45" font-size="22" fill="#fff" text-anchor="middle" font-weight="900">STOP</text></g></svg>`),
+  vision1: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 480" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="474" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><rect x="40" y="30" width="380" height="430" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="230.0" y="86" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">① 보기</text><text x="230.0" y="430" font-size="36" fill="#10244d" text-anchor="middle" font-weight="700">점(픽셀)과 숫자로 바꿔요</text><line x1="428" y1="240" x2="452" y2="240" stroke="#2563eb" stroke-width="10" stroke-linecap="round" /><path d="M472 240 L446.0 220 L446.0 260 Z" fill="#2563eb"/><rect x="480" y="30" width="380" height="430" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="670.0" y="86" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">② 비교하기</text><text x="670.0" y="430" font-size="36" fill="#10244d" text-anchor="middle" font-weight="700">배운 사진과 견줘요</text><line x1="868" y1="240" x2="892" y2="240" stroke="#2563eb" stroke-width="10" stroke-linecap="round" /><path d="M912 240 L886.0 220 L886.0 260 Z" fill="#2563eb"/><rect x="920" y="30" width="380" height="430" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="1110.0" y="86" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">③ 판단하기</text><text x="1110.0" y="430" font-size="36" fill="#10244d" text-anchor="middle" font-weight="700">가장 비슷한 답을 골라요</text><line x1="1308" y1="240" x2="1332" y2="240" stroke="#2563eb" stroke-width="10" stroke-linecap="round" /><path d="M1352 240 L1326.0 220 L1326.0 260 Z" fill="#2563eb"/><rect x="1360" y="30" width="380" height="430" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="1550.0" y="86" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">④ 확신도 말하기</text><text x="1550.0" y="430" font-size="36" fill="#10244d" text-anchor="middle" font-weight="700">자신 있는 정도(%)</text><rect x="140.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="200.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="220.0" y="150" width="20" height="20" fill="#3fae5a"/><rect x="240.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="260.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="280.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="150" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="200.0" y="170" width="20" height="20" fill="#3fae5a"/><rect x="220.0" y="170" width="20" height="20" fill="#2f9a4c"/><rect x="240.0" y="170" width="20" height="20" fill="#3fae5a"/><rect x="260.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="280.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="170" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="190" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="190" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="190" width="20" height="20" fill="#3fae5a"/><rect x="200.0" y="190" width="20" height="20" fill="#2f9a4c"/><rect x="220.0" y="190" width="20" height="20" fill="#3fae5a"/><rect x="240.0" y="190" width="20" height="20" fill="#2f9a4c"/><rect x="260.0" y="190" width="20" height="20" fill="#3fae5a"/><rect x="280.0" y="190" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="190" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="210" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="210" width="20" height="20" fill="#3fae5a"/><rect x="180.0" y="210" width="20" height="20" fill="#2f9a4c"/><rect x="200.0" y="210" width="20" height="20" fill="#3fae5a"/><rect x="220.0" y="210" width="20" height="20" fill="#2f9a4c"/><rect x="240.0" y="210" width="20" height="20" fill="#3fae5a"/><rect x="260.0" y="210" width="20" height="20" fill="#2f9a4c"/><rect x="280.0" y="210" width="20" height="20" fill="#3fae5a"/><rect x="300.0" y="210" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="230" width="20" height="20" fill="#3fae5a"/><rect x="160.0" y="230" width="20" height="20" fill="#2f9a4c"/><rect x="180.0" y="230" width="20" height="20" fill="#3fae5a"/><rect x="200.0" y="230" width="20" height="20" fill="#2f9a4c"/><rect x="220.0" y="230" width="20" height="20" fill="#3fae5a"/><rect x="240.0" y="230" width="20" height="20" fill="#2f9a4c"/><rect x="260.0" y="230" width="20" height="20" fill="#3fae5a"/><rect x="280.0" y="230" width="20" height="20" fill="#2f9a4c"/><rect x="300.0" y="230" width="20" height="20" fill="#3fae5a"/><rect x="140.0" y="250" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="250" width="20" height="20" fill="#3fae5a"/><rect x="180.0" y="250" width="20" height="20" fill="#2f9a4c"/><rect x="200.0" y="250" width="20" height="20" fill="#3fae5a"/><rect x="220.0" y="250" width="20" height="20" fill="#2f9a4c"/><rect x="240.0" y="250" width="20" height="20" fill="#3fae5a"/><rect x="260.0" y="250" width="20" height="20" fill="#2f9a4c"/><rect x="280.0" y="250" width="20" height="20" fill="#3fae5a"/><rect x="300.0" y="250" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="200.0" y="270" width="20" height="20" fill="#8b5e3c"/><rect x="220.0" y="270" width="20" height="20" fill="#8b5e3c"/><rect x="240.0" y="270" width="20" height="20" fill="#8b5e3c"/><rect x="260.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="280.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="270" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="200.0" y="290" width="20" height="20" fill="#8b5e3c"/><rect x="220.0" y="290" width="20" height="20" fill="#8b5e3c"/><rect x="240.0" y="290" width="20" height="20" fill="#8b5e3c"/><rect x="260.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="280.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="290" width="20" height="20" fill="#e8f0ff"/><rect x="140.0" y="310" width="20" height="20" fill="#e8f0ff"/><rect x="160.0" y="310" width="20" height="20" fill="#e8f0ff"/><rect x="180.0" y="310" width="20" height="20" fill="#e8f0ff"/><rect x="200.0" y="310" width="20" height="20" fill="#8b5e3c"/><rect x="220.0" y="310" width="20" height="20" fill="#8b5e3c"/><rect x="240.0" y="310" width="20" height="20" fill="#8b5e3c"/><rect x="260.0" y="310" width="20" height="20" fill="#e8f0ff"/><rect x="280.0" y="310" width="20" height="20" fill="#e8f0ff"/><rect x="300.0" y="310" width="20" height="20" fill="#e8f0ff"/><g><g transform="translate(575,190) scale(1.15)"><rect x="-9" y="38" width="18" height="48" rx="4" fill="#8b5e3c"/><circle cx="0" cy="18" r="42" fill="#3fae5a"/><circle cx="-30" cy="40" r="27" fill="#34a050"/><circle cx="30" cy="40" r="27" fill="#34a050"/></g><g transform="translate(765,190) scale(1.15)"><rect x="-9" y="38" width="18" height="48" rx="4" fill="#8b5e3c"/><circle cx="0" cy="18" r="42" fill="#3fae5a"/><circle cx="-30" cy="40" r="27" fill="#34a050"/><circle cx="30" cy="40" r="27" fill="#34a050"/></g></g><text x="670" y="215" font-size="74" fill="#2563eb" text-anchor="middle" font-weight="900">≈</text><rect x="510" y="300" width="130" height="18" rx="9" fill="#dbe4f5" stroke="none" stroke-width="4" /><rect x="700" y="300" width="130" height="18" rx="9" fill="#dbe4f5" stroke="none" stroke-width="4" /><ellipse cx="1110.0" cy="215" rx="120" ry="92" fill="#eaf1ff" stroke="#2563eb" stroke-width="6"/><circle cx="1040" cy="326" r="14" fill="#eaf1ff" stroke="#2563eb" stroke-width="5" /><circle cx="1016" cy="356" r="8" fill="#eaf1ff" stroke="#2563eb" stroke-width="4" /><g transform="translate(1110.0,196) scale(0.95)"><rect x="-9" y="38" width="18" height="48" rx="4" fill="#8b5e3c"/><circle cx="0" cy="18" r="42" fill="#3fae5a"/><circle cx="-30" cy="40" r="27" fill="#34a050"/><circle cx="30" cy="40" r="27" fill="#34a050"/></g><text x="1208.0" y="150" font-size="60" fill="#e5484d" text-anchor="middle" font-weight="900">?</text><g transform="translate(1550.0,216) scale(1.0)"><rect x="-9" y="38" width="18" height="48" rx="4" fill="#8b5e3c"/><circle cx="0" cy="18" r="42" fill="#3fae5a"/><circle cx="-30" cy="40" r="27" fill="#34a050"/><circle cx="30" cy="40" r="27" fill="#34a050"/></g><rect x="1450.0" y="160" width="200" height="150" rx="6" fill="none" stroke="#0ea5e9" stroke-width="7" /><rect x="1450.0" y="114" width="186" height="46" rx="8" fill="#0ea5e9" stroke="none" stroke-width="4" /><text x="1464.0" y="148" font-size="36" fill="#fff" text-anchor="start" font-weight="800">나무 92%</text><rect x="1410" y="368" width="280" height="24" rx="12" fill="#dbe4f5" stroke="none" stroke-width="4" /><rect x="1410" y="368" width="257.6" height="24" rx="12" fill="#22a559" stroke="none" stroke-width="4" /><line x1="1606.0" y1="356" x2="1606.0" y2="404" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="1606.0" y="348" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">기준</text></svg>`),
+  vision2: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 440" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="434" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><rect x="40" y="24" width="530" height="392" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="305.0" y="74" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">해상도 낮추기</text><rect x="247.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="286.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="299.0" y="152" width="13" height="13" fill="#3fae5a"/><rect x="312.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="325.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="338.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="152" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="286.0" y="165" width="13" height="13" fill="#3fae5a"/><rect x="299.0" y="165" width="13" height="13" fill="#2f9a4c"/><rect x="312.0" y="165" width="13" height="13" fill="#3fae5a"/><rect x="325.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="338.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="165" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="178" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="178" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="178" width="13" height="13" fill="#3fae5a"/><rect x="286.0" y="178" width="13" height="13" fill="#2f9a4c"/><rect x="299.0" y="178" width="13" height="13" fill="#3fae5a"/><rect x="312.0" y="178" width="13" height="13" fill="#2f9a4c"/><rect x="325.0" y="178" width="13" height="13" fill="#3fae5a"/><rect x="338.0" y="178" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="178" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="191" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="191" width="13" height="13" fill="#3fae5a"/><rect x="273.0" y="191" width="13" height="13" fill="#2f9a4c"/><rect x="286.0" y="191" width="13" height="13" fill="#3fae5a"/><rect x="299.0" y="191" width="13" height="13" fill="#2f9a4c"/><rect x="312.0" y="191" width="13" height="13" fill="#3fae5a"/><rect x="325.0" y="191" width="13" height="13" fill="#2f9a4c"/><rect x="338.0" y="191" width="13" height="13" fill="#3fae5a"/><rect x="351.0" y="191" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="204" width="13" height="13" fill="#3fae5a"/><rect x="260.0" y="204" width="13" height="13" fill="#2f9a4c"/><rect x="273.0" y="204" width="13" height="13" fill="#3fae5a"/><rect x="286.0" y="204" width="13" height="13" fill="#2f9a4c"/><rect x="299.0" y="204" width="13" height="13" fill="#3fae5a"/><rect x="312.0" y="204" width="13" height="13" fill="#2f9a4c"/><rect x="325.0" y="204" width="13" height="13" fill="#3fae5a"/><rect x="338.0" y="204" width="13" height="13" fill="#2f9a4c"/><rect x="351.0" y="204" width="13" height="13" fill="#3fae5a"/><rect x="247.0" y="217" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="217" width="13" height="13" fill="#3fae5a"/><rect x="273.0" y="217" width="13" height="13" fill="#2f9a4c"/><rect x="286.0" y="217" width="13" height="13" fill="#3fae5a"/><rect x="299.0" y="217" width="13" height="13" fill="#2f9a4c"/><rect x="312.0" y="217" width="13" height="13" fill="#3fae5a"/><rect x="325.0" y="217" width="13" height="13" fill="#2f9a4c"/><rect x="338.0" y="217" width="13" height="13" fill="#3fae5a"/><rect x="351.0" y="217" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="286.0" y="230" width="13" height="13" fill="#8b5e3c"/><rect x="299.0" y="230" width="13" height="13" fill="#8b5e3c"/><rect x="312.0" y="230" width="13" height="13" fill="#8b5e3c"/><rect x="325.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="338.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="230" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="286.0" y="243" width="13" height="13" fill="#8b5e3c"/><rect x="299.0" y="243" width="13" height="13" fill="#8b5e3c"/><rect x="312.0" y="243" width="13" height="13" fill="#8b5e3c"/><rect x="325.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="338.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="243" width="13" height="13" fill="#e8f0ff"/><rect x="247.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="260.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="273.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="286.0" y="256" width="13" height="13" fill="#8b5e3c"/><rect x="299.0" y="256" width="13" height="13" fill="#8b5e3c"/><rect x="312.0" y="256" width="13" height="13" fill="#8b5e3c"/><rect x="325.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="338.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="351.0" y="256" width="13" height="13" fill="#e8f0ff"/><rect x="233.0" y="148" width="144" height="126" rx="6" fill="none" stroke="#e5484d" stroke-width="7" /><rect x="233.0" y="102" width="150" height="46" rx="8" fill="#e5484d" stroke="none" stroke-width="4" /><text x="247.0" y="136" font-size="36" fill="#fff" text-anchor="start" font-weight="800">41%</text><rect x="100" y="326" width="410" height="24" rx="12" fill="#dbe4f5" stroke="none" stroke-width="4" /><rect x="100" y="326" width="168.1" height="24" rx="12" fill="#e5484d" stroke="none" stroke-width="4" /><line x1="387.0" y1="314" x2="387.0" y2="362" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="387.0" y="306" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">기준</text><text x="305.0" y="396" font-size="40" fill="#e5484d" text-anchor="middle" font-weight="800">낮아져요</text><rect x="615" y="24" width="530" height="392" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="880.0" y="74" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">가까이 가기</text><g transform="translate(880.0,194) scale(1.05)"><rect x="-9" y="38" width="18" height="48" rx="4" fill="#8b5e3c"/><circle cx="0" cy="18" r="42" fill="#3fae5a"/><circle cx="-30" cy="40" r="27" fill="#34a050"/><circle cx="30" cy="40" r="27" fill="#34a050"/></g><rect x="780.0" y="150" width="200" height="138" rx="6" fill="none" stroke="#22a559" stroke-width="7" /><rect x="780.0" y="104" width="150" height="46" rx="8" fill="#22a559" stroke="none" stroke-width="4" /><text x="794.0" y="138" font-size="36" fill="#fff" text-anchor="start" font-weight="800">95%</text><rect x="675" y="326" width="410" height="24" rx="12" fill="#dbe4f5" stroke="none" stroke-width="4" /><rect x="675" y="326" width="389.5" height="24" rx="12" fill="#22a559" stroke="none" stroke-width="4" /><line x1="962.0" y1="314" x2="962.0" y2="362" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="962.0" y="306" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">기준</text><text x="880.0" y="396" font-size="40" fill="#22a559" text-anchor="middle" font-weight="800">올라가요</text><rect x="1190" y="24" width="530" height="392" rx="30" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="1455.0" y="74" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">정답 보기</text><ellipse cx="1455.0" cy="218" rx="70" ry="44" fill="#9aa3b5"/><ellipse cx="1433.0" cy="204" rx="26" ry="13" fill="#c3cad8"/><rect x="1363.0" y="152" width="184" height="116" rx="6" fill="none" stroke="#e5484d" stroke-width="7" /><rect x="1363.0" y="106" width="150" height="46" rx="8" fill="#e5484d" stroke="none" stroke-width="4" /><text x="1377.0" y="140" font-size="36" fill="#fff" text-anchor="start" font-weight="800">68%</text><g transform="translate(1553.0,152) scale(1.0)"><circle r="26" fill="#e5484d"/><path d="M-11 -11 L11 11 M11 -11 L-11 11" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><rect x="1250" y="326" width="410" height="24" rx="12" fill="#dbe4f5" stroke="none" stroke-width="4" /><rect x="1250" y="326" width="278.8" height="24" rx="12" fill="#e5484d" stroke="none" stroke-width="4" /><line x1="1537.0" y1="314" x2="1537.0" y2="362" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="1537.0" y="306" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">기준</text><text x="1455.0" y="396" font-size="40" fill="#e5484d" text-anchor="middle" font-weight="800">틀린 물체!</text></svg>`),
+  learn1: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 440" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="434" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><text x="430" y="52" font-size="42" fill="#2563eb" text-anchor="middle" font-weight="800">예시 (데이터)</text><rect x="40" y="80" width="250" height="320" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><rect x="65" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="105" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="145" y="108" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="185" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="225" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="65" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="105" y="148" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="145" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="185" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="225" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="65" y="188" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="105" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="145" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="185" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="225" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><text x="165" y="276" font-size="34" fill="#9aa8c4" text-anchor="middle" font-weight="700">정답</text><rect x="93" y="292" width="144" height="56" rx="28" fill="#f97316" stroke="none" stroke-width="4" /><text x="165" y="332" font-size="40" fill="#fff" text-anchor="middle" font-weight="800">왼쪽</text><rect x="320" y="80" width="250" height="320" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><rect x="345" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="385" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="425" y="108" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="465" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="505" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="345" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="385" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="425" y="148" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="465" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="505" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="345" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="385" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="425" y="188" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="465" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="505" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><text x="445" y="276" font-size="34" fill="#9aa8c4" text-anchor="middle" font-weight="700">정답</text><rect x="373" y="292" width="144" height="56" rx="28" fill="#22a559" stroke="none" stroke-width="4" /><text x="445" y="332" font-size="40" fill="#fff" text-anchor="middle" font-weight="800">직진</text><rect x="600" y="80" width="250" height="320" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><rect x="625" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="665" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="705" y="108" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="745" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="785" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="625" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="665" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="705" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="745" y="148" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="785" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="625" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="665" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="705" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="745" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="785" y="188" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><text x="725" y="276" font-size="34" fill="#9aa8c4" text-anchor="middle" font-weight="700">정답</text><rect x="653" y="292" width="144" height="56" rx="28" fill="#2563eb" stroke="none" stroke-width="4" /><text x="725" y="332" font-size="40" fill="#fff" text-anchor="middle" font-weight="800">오른쪽</text><line x1="886" y1="240" x2="968" y2="240" stroke="#2563eb" stroke-width="12" stroke-linecap="round" /><path d="M992 240 L960.8 216 L960.8 264 Z" fill="#2563eb"/><rect x="1000" y="120" width="260" height="240" rx="34" fill="#eaf1ff" stroke="#2563eb" stroke-width="6" /><circle cx="1130" cy="225" r="52" fill="#fff" stroke="#2563eb" stroke-width="6" /><text x="1130" y="242" font-size="50" fill="#2563eb" text-anchor="middle" font-weight="900">AI</text><circle cx="1212.0" cy="225.0" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><circle cx="1171.0" cy="296.01408311032395" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><circle cx="1089.0" cy="296.014083110324" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><circle cx="1048.0" cy="225.0" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><circle cx="1089.0" cy="153.98591688967605" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><circle cx="1171.0" cy="153.98591688967605" r="9" fill="#2563eb" stroke="none" stroke-width="4" /><text x="1130" y="346" font-size="44" fill="#10244d" text-anchor="middle" font-weight="800">학습</text><line x1="1274" y1="240" x2="1348" y2="240" stroke="#2563eb" stroke-width="12" stroke-linecap="round" /><path d="M1372 240 L1340.8 216 L1340.8 264 Z" fill="#2563eb"/><rect x="1380" y="80" width="340" height="320" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><rect x="1430" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1470" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1510" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1550" y="108" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="1590" y="108" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1430" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1470" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1510" y="148" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="1550" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1590" y="148" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1430" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1470" y="188" width="40" height="40" rx="0" fill="#b98a5a" stroke="#fff" stroke-width="2" /><rect x="1510" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1550" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><rect x="1590" y="188" width="40" height="40" rx="0" fill="#7bc27a" stroke="#fff" stroke-width="2" /><text x="1676" y="170" font-size="64" fill="#e5484d" text-anchor="middle" font-weight="900">?</text><g transform="translate(1440,248) scale(0.72)"><rect x="0" y="6" width="210" height="84" rx="30" fill="#2563eb"/><rect x="14" y="20" width="120" height="22" rx="11" fill="#dbe8ff"/><circle cx="168" cy="40" r="22" fill="#fff"/><circle cx="170" cy="40" r="10" fill="#10244d"/><circle cx="52" cy="92" r="22" fill="#10244d"/><circle cx="52" cy="92" r="9" fill="#cfd6e6"/><circle cx="158" cy="92" r="22" fill="#10244d"/><circle cx="158" cy="92" r="9" fill="#cfd6e6"/><rect x="206" y="52" width="10" height="16" rx="4" fill="#f5b301"/></g><text x="1550" y="368" font-size="40" fill="#22a559" text-anchor="middle" font-weight="800">스스로 운전!</text></svg>`),
+  learn2: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 290" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="284" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><rect x="30" y="16" width="830" height="258" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="66" y="70" font-size="44" fill="#22a559" text-anchor="start" font-weight="800">골고루 모으기</text><rect x="70" y="106" width="84" height="120" rx="8" fill="#22a559" stroke="none" stroke-width="4" /><text x="112" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">좌</text><rect x="200" y="100" width="84" height="126" rx="8" fill="#22a559" stroke="none" stroke-width="4" /><text x="242" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">직진</text><rect x="330" y="108" width="84" height="118" rx="8" fill="#22a559" stroke="none" stroke-width="4" /><text x="372" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">우</text><g transform="translate(480,150) scale(1.6)"><circle r="26" fill="#22a559"/><path d="M-12 0 L-3 10 L13 -9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="530" y="140" font-size="42" fill="#10244d" text-anchor="start" font-weight="800">좌 · 우 · 직진</text><text x="530" y="196" font-size="42" fill="#10244d" text-anchor="start" font-weight="800">모두 배워요</text><rect x="900" y="16" width="830" height="258" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="936" y="70" font-size="44" fill="#e5484d" text-anchor="start" font-weight="800">한쪽만 모으면</text><rect x="940" y="204" width="84" height="22" rx="8" fill="#e5484d" stroke="none" stroke-width="4" /><text x="982" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">좌</text><rect x="1070" y="86" width="84" height="140" rx="8" fill="#e5484d" stroke="none" stroke-width="4" /><text x="1112" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">직진</text><rect x="1200" y="208" width="84" height="18" rx="8" fill="#e5484d" stroke="none" stroke-width="4" /><text x="1242" y="262" font-size="34" fill="#10244d" text-anchor="middle" font-weight="700">우</text><g transform="translate(1350,150) scale(1.6)"><circle r="26" fill="#e5484d"/><path d="M-11 -11 L11 11 M11 -11 L-11 11" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><text x="1400" y="140" font-size="42" fill="#10244d" text-anchor="start" font-weight="800">커브에서도</text><text x="1400" y="196" font-size="42" fill="#10244d" text-anchor="start" font-weight="800">직진해요</text></svg>`),
+  slam1: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 290" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="284" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><rect x="24" y="20" width="540" height="250" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="294" y="66" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">지도 만들기</text><path d="M70 230 L70 110 L250 110 M330 110 L500 110 L500 230" fill="none" stroke="#10244d" stroke-width="9" stroke-linecap="round"/><path d="M70 230 L500 230" fill="none" stroke="#9aa8c4" stroke-width="7" stroke-dasharray="5 16" stroke-linecap="round"/><line x1="285" y1="185" x2="110" y2="110" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="285" y1="185" x2="190" y2="110" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="285" y1="185" x2="290" y2="112" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="285" y1="185" x2="70" y2="150" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="285" y1="185" x2="500" y2="160" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><line x1="285" y1="185" x2="420" y2="110" stroke="#2563eb" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="285" cy="185" r="22" fill="#2563eb" stroke="#fff" stroke-width="5" /><text x="594" y="170" font-size="80" fill="#10244d" text-anchor="middle" font-weight="900">+</text><rect x="624" y="20" width="540" height="250" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="894" y="66" font-size="44" fill="#2563eb" text-anchor="middle" font-weight="800">내 위치 찾기</text><line x1="670" y1="92" x2="670" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="740" y1="92" x2="740" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="810" y1="92" x2="810" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="880" y1="92" x2="880" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="950" y1="92" x2="950" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="1020" y1="92" x2="1020" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="1090" y1="92" x2="1090" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="660" y1="100" x2="1130" y2="100" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="660" y1="150" x2="1130" y2="150" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="660" y1="200" x2="1130" y2="200" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><line x1="660" y1="250" x2="1130" y2="250" stroke="#dbe4f5" stroke-width="3" stroke-linecap="round" /><g transform="translate(895,180)"><path d="M0 62 C-40 14 -44 -12 -44 -26 A44 44 0 0 1 44 -26 C44 -12 40 14 0 62 Z" fill="#e5484d"/><circle cx="0" cy="-26" r="16" fill="#fff"/></g><text x="1194" y="170" font-size="80" fill="#10244d" text-anchor="middle" font-weight="900">=</text><rect x="1224" y="20" width="512" height="250" rx="26" fill="#eaf1ff" stroke="#2563eb" stroke-width="6" /><text x="1480" y="86" font-size="70" fill="#2563eb" text-anchor="middle" font-weight="900">SLAM</text><circle cx="1330" cy="176" r="20" fill="#2563eb" stroke="#fff" stroke-width="5" /><text x="1362" y="190" font-size="40" fill="#10244d" text-anchor="start" font-weight="800">진짜 위치</text><circle cx="1330" cy="232" r="20" fill="#e5484d" stroke="#fff" stroke-width="5" /><text x="1362" y="246" font-size="40" fill="#10244d" text-anchor="start" font-weight="800">AI가 믿는 위치</text></svg>`),
+  slam2: SVGI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 420" font-family="Pretendard,'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif"><rect x="3" y="3" width="1754" height="414" rx="34" fill="#f4f8ff" stroke="#d6e4ff" stroke-width="4"/><rect x="24" y="20" width="830" height="330" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="439" y="78" font-size="44" fill="#e5484d" text-anchor="middle" font-weight="800">미끄러지면 오차가 쌓여요</text><polyline points="110,280 280,280 410,210 580,210 710,130" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><polyline points="110,280 286,290 430,244 616,276 774,240" fill="none" stroke="#e5484d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 20"/><circle cx="710" cy="130" r="20" fill="#2563eb" stroke="#fff" stroke-width="5" /><circle cx="774" cy="240" r="20" fill="#e5484d" stroke="#fff" stroke-width="5" /><line x1="754" y1="130" x2="754" y2="240" stroke="#10244d" stroke-width="5" stroke-linecap="round" /><text x="766" y="199.0" font-size="40" fill="#10244d" text-anchor="start" font-weight="800">오차</text><rect x="906" y="20" width="830" height="330" rx="26" fill="#fff" stroke="#cfe0ff" stroke-width="5" /><text x="1321" y="78" font-size="44" fill="#22a559" text-anchor="middle" font-weight="800">SLAM 보정으로 바로잡아요</text><polyline points="960,280 1130,280 1260,210 1430,210 1560,130" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><polyline points="960,280 1134,286 1266,220 1438,222 1569,144" fill="none" stroke="#e5484d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 20"/><circle cx="1560" cy="130" r="20" fill="#2563eb" stroke="#fff" stroke-width="5" /><circle cx="1573" cy="148" r="20" fill="#e5484d" stroke="#fff" stroke-width="5" /><g transform="translate(990,150) scale(1.2)"><circle r="26" fill="#22a559"/><path d="M-12 0 L-3 10 L13 -9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1032" y="164" font-size="40" fill="#22a559" text-anchor="start" font-weight="800">오차 15cm 이하</text><circle cx="560" cy="388" r="16" fill="#2563eb" stroke="none" stroke-width="4" /><text x="588" y="402" font-size="38" fill="#10244d" text-anchor="start" font-weight="800">진짜 위치</text><circle cx="900" cy="388" r="16" fill="#e5484d" stroke="none" stroke-width="4" /><text x="928" y="402" font-size="38" fill="#10244d" text-anchor="start" font-weight="800">AI가 믿는 위치</text></svg>`),
+};
 
 const PAGES = [
   /* 1페이지: 표지 */
@@ -383,7 +572,7 @@ const PAGES = [
     ] },
 
   /* 4페이지: 시뮬레이터 공통 사용 방법 (steps = 3단계, cols = 시뮬레이터별 한눈에 보기) */
-  { type:'howto', title:'🚀 이렇게 시작해요!', side:'어떤 시뮬레이터든\n똑같이 시작해요!',
+  { type:'howto', title:'이렇게 시작해요!', side:'어떤 시뮬레이터든\n똑같이 시작해요!',
     steps:[
       { t:'시뮬레이터 고르기', d:'배우고 싶은\n시뮬레이터를 골라요.' },
       { t:'[시작하기] 누르기', d:'버튼을 누르면\n새 창에서 열려요.' },
@@ -391,12 +580,12 @@ const PAGES = [
     ],
     colsTitle:'시뮬레이터별 한눈에 보기',
     cols:[
-      { theme:'codrone', icon:'🕹️', t:'코드론 EDU', lines:['키보드·조종기로 조종','튜토리얼→연습→도전','AI 카메라 미션'] },
-      { theme:'zumi',    icon:'🚗', t:'주미 AI',    lines:['카드·키보드로 제어','센서와 AI 체험','자율주행·SLAM'] },
-      { theme:'swarm',   icon:'✨', t:'드론 군무',  lines:['가상 드론 군무 제작','음악에 맞춘 편집','전체화면 공연 관람'] }
+      { theme:'codrone', icon:'fa-gamepad', t:'코드론 EDU', lines:['키보드·조종기로 조종','튜토리얼→연습→도전','AI 카메라 미션'] },
+      { theme:'zumi',    icon:'fa-car', t:'주미 AI',    lines:['카드·키보드로 제어','센서와 AI 체험','자율주행·SLAM'] },
+      { theme:'swarm',   icon:'fa-wand-magic-sparkles', t:'드론 군무',  lines:['가상 드론 군무 제작','음악에 맞춘 편집','전체화면 공연 관람'] }
     ] },
 
-  /* 5페이지: 코드론 EDU 시뮬레이터 소개 (카드를 누르면 해당 미션 페이지로 이동) */
+  /* 5~8페이지: 코드론 EDU 시뮬레이터 소개(5) + 조작 방법(6~8)  (카드를 누르면 해당 미션 페이지로 이동) */
   { type:'sim', id:'codrone', theme:'codrone', no:1, title:'코드론 EDU 시뮬레이터', tag:'드론으로 배우는\nAI와 다양한 미션!', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0000.png',
     text:'코드론 EDU 시뮬레이터에서는\n8가지의 다양한 미션을 통해,\n드론 조작부터 AI까지 폭넓게 학습할 수 있습니다.',
 
@@ -414,18 +603,22 @@ cards:[
 
     button:{ label:'시작하기', url:SIM.codrone } },
 
-  /* 6~8페이지: 코드론 조작 방법: 키보드 / 조이스틱 (행 = ['동작', '키보드', '조이스틱'])
+  /* 코드론 조작 방법: 키보드 / 조이스틱 (행 = ['동작', '키보드', '조이스틱'])
      키는 `Space` 처럼 ` ` 로 감싸면 키캡 모양, 조종기 버튼은 {L1} 처럼 { } 로 감싸면 동그란 버튼 모양이 됩니다 */
-  { type:'controls', id:'codrone-ctl', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 1', title:'🎮 조종기와 키보드', diagram:true,
+  { type:'controls', id:'codrone-ctl', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 1', title:'조종기와 키보드', diagram:true,
     note:'키보드로 조종해도 되고, 드론을 연결하면 조종기(조이스틱)로도 조종할 수 있어요.\nL1·L2·R1·R2 버튼은 조종기 뒤쪽 윗부분에 있어요.',
+    groups:[
+      { h:'스틱과 키로 움직이기 (자세한 방법은 7쪽)', rows:[
+        ['앞뒤좌우 이동', '`↑ ↓ ← →`', '오른쪽 스틱'],
+        ['고도 · 회전', '`W S A D`', '왼쪽 스틱']
+      ] }
+    ] },
+  { type:'controls', id:'codrone-ctl-2', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 2', title:'이륙 · 이동 · 고도 · 회전',
     groups:[
       { h:'이륙 · 착륙', rows:[
         ['이륙하기', '`Space`', '{L1} 길게 누르기'],
         ['착륙하기\n(비행 중)', '`Space`', '{L1} 길게 누르기']
-      ] }
-    ] },
-  { type:'controls', id:'codrone-ctl-2', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 2', title:'🕹️ 이동 · 고도 · 회전',
-    groups:[
+      ] },
       { h:'앞뒤좌우로 이동하기', rows:[
         ['앞으로 전진', '`↑`', '오른쪽 스틱을 ↑ 방향으로'],
         ['뒤로 후진', '`↓`', '오른쪽 스틱을 ↓ 방향으로'],
@@ -437,7 +630,7 @@ cards:[
         ['회전하기\n(A 왼쪽 · D 오른쪽)', '`A` `D`', '왼쪽 스틱을 ← → 로']
       ] }
     ] },
-  { type:'controls', id:'codrone-ctl-3', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 3', title:'📷 카메라 · 동작',
+  { type:'controls', id:'codrone-ctl-3', theme:'codrone', crumb:'코드론 EDU 시뮬레이터 · 조작 방법 3', title:'카메라 · 동작',
     note:'동작 1·2는 미션마다 달라요 (산불: 그리퍼/물통, 농업: 확인 카메라)',
     groups:[
       { h:'카메라', rows:[
@@ -454,87 +647,498 @@ cards:[
       ] }
     ] },
 
-  /* 9~24페이지: 코드론 EDU 미션 소개 (미션별 2페이지: 소개 + 미션 구성) */
-  { type:'detail', id:'codrone-1', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1', title:'🛫 비행학교', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0001.png',
+  /* 9~76페이지: 코드론 EDU 미션 1~8 (미션마다 소개 · 미션 구성 · 상세 설명 순서)
+     미션 1 = 9~20 | 미션 2 = 21~28 | 미션 3 = 29~36 | 미션 4 = 37~44
+     미션 5 = 45~52 | 미션 6 = 53~60 | 미션 7 = 61~68 | 미션 8 = 69~76 */
+  { type:'detail', id:'codrone-1', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1', title:'비행학교', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0001.png',
     text:'몇가지 미션을 통해 드론을 조작하는 방법을 배우고, 드론을 나만의 색상으로 꾸며봅니다.',
-    tags:['#조작','#색상 커스텀'] },
-  { type:'missions', id:'codrone-1-m', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1', title:'🛫 비행학교 · 미션 구성',
+    tags:['#조종기 연결','#조작','#색상 커스텀'] },
+  { type:'missions', id:'codrone-1-m', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1', title:'비행학교 · 미션 구성',
     items:[
-      ['🎓','튜토리얼: 비행 기본기','이륙, 이동, 상승, 회전, 카메라 사용, 착륙까지 차근차근 배워요.'],
-      ['🏆','도전: 링, 호버링, 정밀 착륙','링 3개 통과, 3초 호버링, LAND 패드에 착륙. 가장 빠른 사람이 승리!']
-    ] },
-  { type:'detail', id:'codrone-2', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2', title:'📦 물류 창고 비전', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0002.png',
-    text:'사람의 손이 닿기 힘든 곳에 있는 선반 위의 상자 바코드를 읽고 상자를 출고 패드로 운반합니다.',
-    tags:['#바코드AI','#신뢰도','#장애물회피'] },
-  { type:'missions', id:'codrone-2-m', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2', title:'📦 물류 창고 비전 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 상자 1개 찾아 옮기기','이륙, AI 카메라, 바코드 스캔, 상자 걸기, 배송까지 한 단계씩 따라 해요.'],
-      ['🎯','연습: 상자 2개','주문서의 상자 2개를 찾아 촬영하고 배송하세요.'],
-      ['🎯','연습: 상자 3개','주문서의 상자 3개를 찾아 촬영하고 배송하세요.'],
-      ['🏆','최종: 상자 5개, 기록 경쟁','상자 5개를 최대한 빨리 배송하세요. 충돌 1회마다 5초가 더해져요.']
-    ] },
-  { type:'detail', id:'codrone-3', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3', title:'🔥 산불 구조', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0003.png',
-    text:'산불로 고립된 사람과 동물을 카메라와 AI로 찾아보고, 물통을 사용하여 불을 끄거나, 그리퍼를 사용하여 안전하게 옮깁니다.',
-    tags:['#객체 인식','#그리퍼','#물통'] },
-  { type:'missions', id:'codrone-3-m', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3', title:'🔥 산불 구조 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 구조와 불 끄기','생존자 식별, 그리퍼로 구조, 물 채우기와 불 끄기까지 한 단계씩 배워요.'],
-      ['🎯','연습: 생존자 2명, 불 2곳','생존자 2명을 구조하고 불 2곳을 끄세요.'],
-      ['🎯','연습: 생존자 모두 구조','생존자 3명을 모두 구조하고 불 4곳을 끄세요.'],
-      ['🏆','최종: 산불 전체, 기록 경쟁','생존자 3명 구조와 불 6곳 진화를 최대한 빨리 끝내세요. 과열 1회마다 10초가 더해져요.']
-    ] },
-  { type:'detail', id:'codrone-4', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4', title:'🌉 교각 점검', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0004.png',
-    text:'거대한 다리 아래로 들어가, 카메라를 사용해 교각의 균열을 찾아보고 사진을 찍어봅니다.',
-    tags:['#이상 탐지','#카메라 틸트'] },
-  { type:'missions', id:'codrone-4-m', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4', title:'🌉 교각 점검 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 균열 1개 찾기','다리 아래로 들어가 카메라를 기울이고, 진짜 균열과 오탐지를 스캔해 보세요.'],
-      ['🎯','연습: 균열 2개','진짜 균열 2개를 찾아 기록하세요.'],
-      ['🎯','연습: 균열 4개','진짜 균열 4개를 찾아 기록하세요.'],
-      ['🏆','최종: 전체 점검, 기록 경쟁','진짜 균열 6개를 최대한 빨리 찾으세요.']
-    ] },
-  { type:'detail', id:'codrone-5', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5', title:'🌾 스마트 농업 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0005.png',
-    text:'논밭 위에서 작물의 종류와 건강 상태를 진단하고, 필요한 곳에만 농약을 살포합니다.',
-    tags:['#작물인식','#건강진단','#정밀살포'] },
-  { type:'missions', id:'codrone-5-m', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5', title:'🌾 스마트 농업 드론 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 밭 1곳 조사','작물을 식별하고, 식물의 건강을 확인한 뒤, 피해 부분에만 농약을 뿌려 보세요.'],
-      ['🎯','연습: 밭 2곳','밭 2곳을 조사하세요. 한 곳은 건강해요. 뿌리면 안 돼요!'],
-      ['🎯','연습: 밭 3곳','건강, 병해충, 가뭄: 각 밭에 알맞은 처방을 고르세요.'],
-      ['🏆','최종: 밭 6곳, 기록 경쟁','밭 6곳을 조사하고 아픈 곳을 치료하세요. 안전 위반 +10초, 농약을 많이 낭비하면 +10초.']
-    ] },
-  { type:'detail', id:'codrone-6', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6', title:'📬 물품 배송 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0006.png',
-    text:'AI 카메라로 주소 표지판을 읽고, 미니맵을 따라가 4곳에 택배를 정확한 위치에 전달합니다.',
-    tags:['#주소 인식','#내비게이션','#비행 금지 구역'] },
-  { type:'missions', id:'codrone-6-m', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6', title:'📬 물품 배송 드론 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 첫 GPS 배송','택배를 싣고, 자율비행을 시작하고, AI 카메라로 착륙지를 확인한 뒤 택배를 내려놓아요.'],
-      ['🎯','연습: 2곳 배송','비행 금지 구역을 피하는 경로를 계획하세요. 투하 전에 매번 착륙지를 확인하세요.'],
-      ['🎯','연습: 3곳 배송','막힌 패드가 있어요. 사람과 반려동물은 비킬 때까지 기다리고, 차가 막고 있으면 대체 지점을 쓰세요.'],
-      ['🏆','최종: 4곳 배송, 기록 경쟁','택배 4개를 최대한 빨리 배송하세요. 위험한 투하는 +10초, 비행 금지 구역은 +8초.']
-    ] },
-  { type:'detail', id:'codrone-7', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7', title:'🌊 해양 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0007.png',
-    text:'해양 쓰레기와 오염 구역을 탐지하고, 바다에서 실종된 사람에게 구명 뗏목을 전달하며, 해양 생물의 개체수를 파악합니다.',
-    tags:['#쓰레기 탐지','#해상구조','#생물 조사'] },
-  { type:'missions', id:'codrone-7-m', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7', title:'🌊 해양 드론 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 바다 스캔하기','AI 카메라로 떠다니는 쓰레기, 오염 구역, 바다 동물을 찾고 확대하는 법을 배워요.'],
-      ['🎯','연습: 해상 구조','조난자를 찾아 구명조끼를 던지고, 해양경찰의 구조 과정을 지켜보세요.'],
-      ['🎯','연습: 해양 생물 조사','해양 생물 5종을 세고 산호초를 점검하세요. 동물을 놀라게 하면 안 돼요.'],
-      ['🏆','최종: 해양 순찰 전체, 기록 경쟁','쓰레기와 오염을 기록하고, 생물을 세고, 조난자를 구조하세요. 동물을 놀라게 하면 +10초.']
-    ] },
-  { type:'detail', id:'codrone-8', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8', title:'⛰️ 산악 레인저 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0008.png',
-    text:'야생 동물의 종류와 개체수를 파악하고 서식지를 점검하며, 열화상 카메라로 실종된 등산객을 수색해 의료 물품을 전달합니다.',
-    tags:['#야생동물 조사','#열화상 카메라','#의료 물품 운송'] },
-  { type:'missions', id:'codrone-8-m', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8', title:'⛰️ 산악 레인저 드론 · 미션 구성',
-    items:[
-      ['🎓','튜토리얼: 레인저 기본','사슴 무리를 세고, 서식지 표지판을 읽고, 열화상 카메라를 사용해 보세요.'],
-      ['🎯','연습: 수색과 구조','열화상으로 실종 등산객을 찾고, 꺼지지 않은 모닥불을 신고하고, 의료 물품을 전달한 뒤 헬기 구조를 지켜보세요.'],
-      ['🎯','연습: 야생동물 조사','동물 4종 무리를 세고 서식지 표지판 3곳을 읽으세요.'],
-      ['🏆','최종: 레인저 임무 전체, 기록 경쟁','야생동물과 서식지를 조사하고, 모닥불을 신고하고, 등산객을 구조하세요. 동물을 놀라게 하면 +10초.']
+      ['fa-graduation-cap','튜토리얼: 조종기 연결','조종기를 연결하고, 버튼과 스틱을 하나씩 눌러 보며 역할을 익혀요.'],
+      ['fa-graduation-cap','튜토리얼: 키보드 사용','이륙, 이동, 상승, 회전, 카메라 사용, 착륙까지 차근차근 배워요.'],
+      ['fa-trophy','도전: 링, 호버링, 정밀 착륙','링 3개 통과, 3초 호버링, LAND 패드에 착륙. 가장 빠른 사람이 승리!']
     ] },
 
-  /* 25페이지: 주미 AI 시뮬레이터 소개 */
+  /* ★ 미션 1 · 비행학교 상세 설명 (11~20페이지, 10페이지: 조종기 연결 2 + 상세 8)
+     그림: src: CD + '0018.png' 처럼 되어 있어요. image 폴더에 같은 이름(0018.png)으로 그림을 넣으면 바로 바뀌고, 파일이 없으면 점선 "이미지" 칸이 보여요.
+     (이미지 크기 1920×900 기준, w = 페이지 너비 대비 그림 너비) */
+
+  { type:'guide', id:'codrone-1-c1', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 1', title:'튜토리얼: 조종기 연결',
+    blocks:[
+      { k:'p', text:'비행 학교의 **첫 번째 튜토리얼**이에요. 조종기를 컴퓨터에 연결하고, **버튼과 스틱을 하나씩 눌러 보며** 역할을 익혀요.' },
+      { k:'img', src: CD + '0018.png', cap:'조종기 연결 가이드 화면', hint:'조종기 연결 첫 화면', file:'0018.png', w:44 },
+      { k:'rows', g:'6% 1fr', head:['#','이렇게 연결해요'], items:[
+        ['', '케이블 꽂기\n조종기 뒷면 USB 포트와 컴퓨터를 5핀 USB 케이블로 이어요', ''],
+        ['', '연결 버튼 누르기\n화면 아래의 “USB 조종기 연결” 버튼을 눌러요', ''],
+        ['', '포트 고르기\n목록에서 STM32 Virtual ComPort를 골라 “연결”을 눌러요', '']
+      ].map(r => [r[0], r[1]]) },
+      { k:'tip', icon:'fa-triangle-exclamation', text:'USB 조종기 연결은 **최신 Chrome 또는 Edge**에서만 돼요. \n 조종기가 없다면 **키보드로 체험**할 수도 있어요.' }
+    ] },
+  { type:'guide', id:'codrone-1-c2', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 2', title:'버튼과 스틱 눌러 보기',
+    blocks:[
+      { k:'rows', g:'6% 22% 1fr 23%', head:['#','조종기','하는 일','키보드'], items:[
+        ['', 'L1\n왼쪽 위 버튼', '길게 누르면 이륙, 날 때 길게 누르면 착륙 (톡 누르는 건 무시)', '`Space`'],
+        ['', 'L2\n왼쪽 아래 버튼', '일반 화면과 AI 카메라 화면 바꾸기', '`C`'],
+        ['', 'R1\n오른쪽 위 버튼', '사진 찍기, 길게 누르면 AI 스캔', '`F`'],
+        ['', 'R2\n오른쪽 아래 버튼', '장착한 기능 쓰기 (상자 걸기, 구명조끼 투하, 물 뿌리기)', '`G`'],
+        ['', '왼쪽 스틱\n높이 · 회전', '↑↓ 상승·하강, ←→ 좌우 회전', '`W``S``A``D`'],
+        ['', '오른쪽 스틱\n이동', '앞·뒤·왼쪽·오른쪽으로 날아가요', '`↑``↓``←``→`'],
+        ['', '가운데 방향 버튼\n카메라 · 기능', '▲▼ 카메라 기울이기, ◀▶ 기능·카메라 모드 바꾸기', '`E``Q``1``2`']
+      ] },
+      { k:'tip', icon:'fa-circle-check', text:'모두 눌러 보면 **“조종기 준비 완료!”** 정리표가 나와요. 미션 중에는 **도움말**에서 다시 볼 수 있어요. (H · S · P 버튼은 사용하지 않아요)' }
+    ] },
+  { type:'guide', id:'codrone-1-g1', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 3', title:'튜토리얼: 키보드 사용',
+    blocks:[
+      { k:'img', src: IMG + '0019.png', cap:'튜토리얼을 시작하면 처음 보이는 화면', w:82 },
+      { k:'p', text:'비행 학교의 첫 번째 미션이에요. **키보드로 드론을 직접 조종**하면서 이륙, 이동, 상승, 회전, 카메라 사용, 착륙까지 차근차근 배워요.' },
+      { k:'p', text:'화면에는 지금 해야 할 일을 알려 주는 **MISSION GUIDE**가 나와요. 안내에 따라 순서대로 하나씩 해내면 됩니다.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'모든 미션의 **1번은 튜토리얼**입니다. 튜토리얼 에서 시작을 눌러서 시작해 보세요!' }
+    ] },
+  { type:'guide', id:'codrone-1-g2', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 4', title:'미션 찾아 들어가기',
+    blocks:[
+      { k:'srow', w:42, n:1, t:'비행 학교 누르기', text:'메인 화면의 **좌측 하단**에 있는 **비행 학교**를 눌러요.',
+        img:{ src: CD + '0020.png', cap:'', hint:'메인 화면 (비행 학교 표시)', file:'0020.png' } },
+      { k:'srow', w:42, n:2, t:'미션 시작 누르기', text:'화면 **오른쪽**에 나타난 **미션 시작 ▶** 버튼을 눌러요.',
+        img:{ src: CD + '0021.png', cap:'', hint:'미션 시작 버튼이 보이는 화면', file:'0021.png' } },
+      { k:'srow', w:42, n:3, t:'시작 누르기', text:'**튜토리얼**(조종기 연결 · 키보드 사용)에서 **시작**을 누르면 미션 안으로 들어가고, 미션을 완료 하면 **도전** 이 가능합니다.',
+        img:{ src: CD + '0022.png', cap:'', hint:'튜토리얼 시작 화면', file:'0022.png' } }
+    ] },
+  { type:'guide', id:'codrone-1-g3', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 5', title:'MISSION GUIDE 따라 하기',
+    blocks:[
+      { k:'p', text:'미션에 들어가면 가장 먼저 **MISSION GUIDE**에 **“Space로 이륙하세요”**라고 표시돼요.' },
+      { k:'img', src: CD + '0023.png', cap:'MISSION GUIDE 안내 창', hint:'MISSION GUIDE가 보이는 화면', file:'0023.png', w:76 },
+      { k:'p', text:'키보드로 드론을 조종하는 미션이라, 안내대로 `Space`를 길게 누르고 있으면 드론이 **프로펠러를 천천히 돌리면서 이륙**해요.' },
+      { k:'tip', icon:'fa-hand-point-right', text:'MISSION GUIDE에 나오는 순서대로 한 단계씩 해내면 튜토리얼이 끝나요. 다음 페이지에서 8단계를 한눈에 볼 수 있어요.' }
+    ] },
+  { type:'guide', id:'codrone-1-g4', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 6', title:'키보드 튜토리얼 8단계',
+    blocks:[
+      { k:'rows', g:'6% 34% 22% 1fr', head:['#','이렇게 해요','키보드','조이스틱'], items:[
+        ['', '이륙하기\n프로펠러가 돌며 떠올라요', '`Space`', '{L1} 길게 누르기'],
+        ['', '앞으로 이동\n약 12 m 앞으로', '`↑`', '오른쪽 스틱 ↑'],
+        ['', '위로 상승\n8 m 위까지', '`W`', '왼쪽 스틱 ↑'],
+        ['', '회전하기\n좌우로 돌려 보기', '`A` `D`', '왼쪽 스틱 ← →'],
+        ['', '카메라 켜기\n드론 카메라 화면', '`C`', '{L2}'],
+        ['', '카메라 기울이기\n위·아래로 보기', '`Q` `E`', '가운데 ▲ ▼ 버튼'],
+        ['', '카메라 확대\n멀리 있는 것 보기', '`Z`', '—'],
+        ['', '착륙하기\nLAND 패드 위에서', '`Space`', '{L1} 길게 누르기']
+      ] },
+      { k:'tip', icon:'fa-gamepad', text:'조이스틱을 연결하면 **MISSION GUIDE 글이 조이스틱 설명으로 자동 변경**돼요.' }
+    ] },
+  { type:'guide', id:'codrone-1-g5', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 7', title:'내 드론 꾸미기',
+    blocks:[
+      { k:'p', text:'드론이 **이륙한 후에도, 착륙해 있을 때도** 오른쪽의 **도움말·커스터마이즈 창**에서 색깔 버튼을 눌러 드론을 꾸밀 수 있어요.' },
+      { k:'img', src: CD + '0025.png', cap:'도움말·커스터마이즈 창', hint:'오른쪽 도움말·커스터마이즈 창', file:'0025.png', w:62 },
+      { k:'chips', label:'바꿀 수 있는 곳: 앞 프로펠러 · 뒤 프로펠러 · 몸체(가드)', items:[[null,'기본'],['#e63b2e','빨강'],['#1f4bff','파랑'],['#22c55e','초록'],['#facc15','노랑'],['#8b5cf6','보라'],['#ff5fa2','분홍'],['#f4f4f4','흰색'],['#1a1a1d','검정']] },
+      { k:'tip', icon:'fa-wand-magic-sparkles', text:'여기서 바꾼 **프로펠러와 가드 색상은 다른 미션에서도 그대로 적용**돼요.' }
+    ] },
+  { type:'guide', id:'codrone-1-g6', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 8', title:'도전: 링, 호버링, 정밀 착륙',
+    blocks:[
+      { k:'p', text:'비행 학교에서 배운 기능을 **타임어택**으로 도전해요. **링 3개 통과 → 3초 호버링 → LAND 패드에 착륙**, 가장 빠른 사람이 승리!' },
+      { k:'img', src: CD + '0026.png', cap:'도전 미션 첫 화면', hint:'도전 미션 시작 화면', file:'0026.png', w:78 },
+      { k:'tip', icon:'fa-stopwatch', text:'**시작**을 누르면 **스톱워치**가 시작되고, 미션 목록이 **왼쪽**에 나타나요. 모두 완료하면 **시간과 내 이름**으로 기록을 남길 수 있어요. (처음엔 “아직 기록이 없어요”)' }
+    ] },
+  { type:'guide', id:'codrone-1-g7', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 9', title:'도전 미션 체크리스트',
+    blocks:[
+      { k:'rows', g:'6% 40% 1fr', head:['#','해야 할 일','이렇게 해요'], items:[
+        ['', '이륙하기', '`Space` / {L1} 길게'],
+        ['', '패드에서 5 m 이동', '`↑` / 오른쪽 스틱 ↑'],
+        ['', '6 m 이상 상승', '`W` / 왼쪽 스틱 ↑'],
+        ['', '`A` `D`로 회전', '왼쪽 스틱 ← →'],
+        ['', '링 3개 통과', '차례로 통과하면 초록색으로 바뀌어요'],
+        ['', '3초 동안 호버링', '높이 떠서 거의 멈춘 채 3초 버티기'],
+        ['', 'LAND 패드에 착륙', '초록 LAND 패드의 원 안에 내려앉기']
+      ] },
+      { k:'img', src: CD + '0027.png', cap:'', hint:'링과 LAND 패드가 보이는 화면', file:'0027.png', w:36 },
+      { k:'tip', icon:'fa-lightbulb', text:'링과 호버링을 끝내고 이미 착륙했다면, **다시 이륙**해서 LAND 패드 원 안에 착륙하세요.' }
+    ] },
+  { type:'guide', id:'codrone-1-g8', theme:'codrone', no:1, crumb:'코드론 EDU 시뮬레이터 · 미션 1 · 상세 설명 10', title:'비행 학교 한눈에 정리',
+    blocks:[
+      { k:'p', text:'비행 학교는 **세 단계**로 이루어져 있어요. 순서대로 해 보면서 드론 조종에 익숙해져요.' },
+      { k:'rows', g:'6% 38% 1fr', head:['#','단계','배우는 것'], items:[
+        ['', '튜토리얼: 조종기 연결', '조종기를 연결하고 버튼과 스틱의 역할 익히기'],
+        ['', '튜토리얼: 키보드 사용', '이륙, 이동, 상승, 회전, 카메라, 착륙'],
+        ['', '도전: 링, 호버링, 착륙', '링 3개 통과, 3초 호버링, LAND 패드 착륙']
+      ] },
+      { k:'rows', g:'30% 1fr 1fr', head:['꼭 기억해요','키보드','조이스틱'], items:[
+        ['이륙 · 착륙', '`Space`', '{L1} 길게 누르기'],
+        ['이동', '`↑↓←→`', '오른쪽 스틱'],
+        ['높이 · 회전', '`W` `S` `A` `D`', '왼쪽 스틱'],
+        ['카메라 켜기', '`C`', '{L2}']
+      ] },
+      { k:'tip', icon:'fa-palette', text:'꾸민 **드론 색상**은 다른 미션에서도 그대로 쓰여요. \n 이제 다음 미션으로 출발해 볼까요?' }
+    ] },
+  { type:'detail', id:'codrone-2', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2', title:'물류 창고 비전', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0002.png',
+    text:'사람의 손이 닿기 힘든 곳에 있는 선반 위의 상자 바코드를 읽고 상자를 출고 패드로 운반합니다.',
+    tags:['#바코드AI','#신뢰도','#장애물회피'] },
+  { type:'missions', id:'codrone-2-m', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2', title:'물류 창고 비전 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 상자 1개 찾아 옮기기','이륙, AI 카메라, 바코드 스캔, 상자 걸기, 배송까지 한 단계씩 따라 해요.'],
+      ['fa-bullseye','연습: 상자 2개','주문서의 상자 2개를 찾아 촬영하고 배송하세요.'],
+      ['fa-bullseye','연습: 상자 3개','주문서의 상자 3개를 찾아 촬영하고 배송하세요.'],
+      ['fa-trophy','최종: 상자 5개, 기록 경쟁','상자 5개를 최대한 빨리 배송하세요. 충돌 1회마다 5초가 더해져요.']
+    ] },
+
+  /* ★ 미션 2 · 물류 창고 비전 상세 설명 (23~28페이지, 6페이지) */
+  { type:'guide', id:'codrone-2-g1', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 1', title:'튜토리얼: 상자 1개 옮기기',
+    blocks:[
+      { k:'img', src: CD + '0028.png', cap:'튜토리얼 첫 화면', hint:'물류 창고 튜토리얼 첫 화면', file:'0028.png', w:82 },
+      { k:'p', text:'인근 병원에서 **긴급 주문**이 들어왔어요. 창고의 물품은 사람 손이 닿기 힘든 **6~16 m 높이의 선반**에 있고, 지게차와 사다리는 쓸 수 없어요.' },
+      { k:'p', text:'그래서 **드론 카메라로 바코드를 확인**하고, 상자를 **출고(SHIP) 패드**까지 옮겨 와야 해요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 **상자 1개**를 찾아 옮기는 과정을 한 단계씩 따라 해요.' }
+    ] },
+  { type:'guide', id:'codrone-2-g2', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 2', title:'창고와 주문서 읽기',
+    blocks:[
+      { k:'p', text:'선반은 **A~H 라인**으로 나뉘어 있고, 선반 위에 **A~H 표지판**이 걸려 있어요. 주문서에는 상자 코드, 물품 이름, 위치가 적혀 있어요.' },
+      { k:'img', src: CD + '0029.png', cap:'주문서와 표지판', hint:'주문서가 보이는 화면', file:'0029.png', w:68 },
+      { k:'rows', g:'20% 1fr 20%', head:['표시','뜻','예시'], items:[
+        ['**라인**', 'A~H 중 어느 줄인지', 'C라인'],
+        ['**단**', '아래에서 위로 올라가는 높이 (1~4단)', '2단'],
+        ['**번 칸**', '한 줄 안에서의 칸 번호 (1~8번)', '5번 칸']
+      ] },
+      { k:'tip', icon:'fa-magnifying-glass', text:'상자 코드 `C2-05`는 **C라인 · 2단 · 5번 칸**이라는 뜻이에요.' }
+    ] },
+  { type:'guide', id:'codrone-2-g3', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 3', title:'튜토리얼 7단계',
+    blocks:[
+      { k:'rows', g:'6% 38% 17% 1fr', head:['#','이렇게 해요','키보드','조이스틱'], items:[
+        ['', '이륙하기', '`Space`', '{L1} 길게 누르기'],
+        ['', 'AI 카메라 켜기\n바코드를 읽는 화면', '`C`', '{L2}'],
+        ['', '상자 있는 곳으로 이동\n주문서 위치와 표지판 보기', '`↑↓←→`', '오른쪽 스틱'],
+        ['', '바코드에 원 맞추기\n신뢰도가 80%를 넘을 때까지', '`Q` `E`', '가운데 ▲ ▼ 버튼'],
+        ['', '사진 찍기 (스캔)\nAI가 바코드를 읽어요', '`F`', '{R1}'],
+        ['', '상자 걸기\n4 m 이내, 같은 높이에서', '`G`', '{R2}'],
+        ['', 'SHIP 패드에 내려놓기\n시작 지점 근처 초록 패드', '`G`', '{R2}']
+      ] },
+      { k:'tip', icon:'fa-box', text:'상자를 SHIP 패드 **밖**에 떨어뜨리면 다시 걸어야 해요.' }
+    ] },
+  { type:'guide', id:'codrone-2-g4', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 4', title:'AI 바코드 읽기',
+    blocks:[
+      { k:'p', text:'바코드에 가까이 갈수록 AI가 더 정확히 읽어요. 이 정확한 정도가 **신뢰도**이고, **80%를 넘어야** 이름이 나타나요.' },
+      { k:'img', src: CD + '0030.png', cap:'신뢰도가 표시된 화면', hint:'바코드 신뢰도 화면', file:'0030.png', w:74 },
+      { k:'rows', g:'30% 1fr', head:['라벨 색','뜻'], items:[
+        ['●#ffd23f 노랑', '“바코드? 52%”처럼 신뢰도가 아직 낮아요. 더 가까이!'],
+        ['●#27d36b 초록', '주문서에 있는 상자예요. `F`로 촬영하세요'],
+        ['●#9aa7b8 회색', '주문서에 없는 상자예요. 계속 찾으세요'],
+        ['●#ff4fd8 분홍', '촬영 완료! `G`로 상자를 걸 수 있어요']
+      ] }
+    ] },
+  { type:'guide', id:'codrone-2-g5', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 5', title:'연습: 상자 2개 · 3개',
+    blocks:[
+      { k:'p', text:'튜토리얼에서 익힌 순서를 **찾기 → 촬영 → 걸기 → 배송**으로 반복해요. 이제는 안내 없이 스스로 해 봐요!' },
+      { k:'img', src: CD + '0031.png', cap:'연습 미션 화면', hint:'연습 미션 화면', file:'0031.png', w:68 },
+      { k:'rows', g:'24% 1fr', head:['연습','해야 할 일'], items:[
+        ['**상자 2개**', '주문서의 상자 2개를 찾아 촬영하고 배송하세요'],
+        ['**상자 3개**', '주문서의 상자 3개를 찾아 촬영하고 배송하세요']
+      ] },
+      { k:'tip', icon:'fa-lightbulb', text:'주문서에 **없는** 상자를 촬영하면 “주문서에 없어요”라고 알려 줘요. 상자는 **한 번에 하나씩** 옮겨요.' }
+    ] },
+  { type:'guide', id:'codrone-2-g6', theme:'codrone', no:2, crumb:'코드론 EDU 시뮬레이터 · 미션 2 · 상세 설명 6', title:'최종: 상자 5개, 기록 경쟁',
+    blocks:[
+      { k:'p', text:'**상자 5개**를 최대한 빨리 배송하세요. 걸린 시간으로 기록을 겨루는데, **충돌 1회마다 5초**가 더해져요! (주문 품목은 랜덤 입니다.)' },
+      { k:'img', src: CD + '0032.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0032.png', w:70 },
+      { k:'rows', g:'28% 1fr', head:['움직이는 것','피하는 방법'], items:[
+        ['작업자 3명', '바닥을 걸어 다녀요. 위로 높이 날아 지나가요'],
+        ['로봇 2대', '창고 바닥을 오가요. 높이 날면 안전해요'],
+        ['지게차 2대', '가장 높아요. 약 3 m 이상으로 지나가요']
+      ] },
+      { k:'tip', icon:'fa-triangle-exclamation', text:'사람,로봇,지게차 등에 부딪히면 화면에 알림이 뜨고 **+5초** 벌점이 붙어요.' }
+    ] },
+  { type:'detail', id:'codrone-3', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3', title:'산불 구조', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0003.png',
+    text:'산불로 고립된 사람과 동물을 카메라와 AI로 찾아보고, 물통을 사용하여 불을 끄거나, 그리퍼를 사용하여 안전하게 옮깁니다.',
+    tags:['#객체 인식','#그리퍼','#물통'] },
+  { type:'missions', id:'codrone-3-m', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3', title:'산불 구조 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 구조와 불 끄기','생존자 식별, 그리퍼로 구조, 물 채우기와 불 끄기까지 한 단계씩 배워요.'],
+      ['fa-bullseye','연습: 생존자 2명, 불 2곳','생존자 2명을 구조하고 불 2곳을 끄세요.'],
+      ['fa-bullseye','연습: 생존자 모두 구조','생존자 3명을 모두 구조하고 불 4곳을 끄세요.'],
+      ['fa-trophy','최종: 산불 전체, 기록 경쟁','생존자 3명 구조와 불 6곳 진화를 최대한 빨리 끝내세요. 과열 1회마다 10초가 더해져요.']
+    ] },
+  /* ★ 미션 3 상세 설명 (31~36페이지, 6페이지) */
+  { type:'guide', id:'codrone-3-g1', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 1', title:'튜토리얼: 구조와 불 끄기',
+    blocks:[
+      { k:'img', src: CD + '0033.png', cap:'튜토리얼 첫 화면', hint:'산불 구조 튜토리얼 첫 화면', file:'0033.png', w:82 },
+      { k:'p', text:'산불이 산골 마을로 번지고 있어요. 짙은 **연기** 때문에 구조대가 사람과 동물을 볼 수 없고, 불길이 너무 뜨거워 걸어서는 들어갈 수 없어요.' },
+      { k:'p', text:'드론이 **연기 속으로 들어가** AI로 생존자를 찾고 구조해요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 **생존자 1명 구조**와 **불 끄기**를 한 단계씩 따라 해요.' }
+    ] },
+  { type:'guide', id:'codrone-3-g2', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 2', title:'AI로 찾고 식별하기',
+    blocks:[
+      { k:'p', text:'**C**로 AI 카메라를 켜세요. 처음에는 아래를 보고 있어서 `Q` `E`로 높이를 조절해야 해요.' },
+      { k:'img', src: CD + '0034.png', cap:'AI 카메라 화면', hint:'AI 카메라 화면 (하늘색 상자)', file:'0034.png', w:54 },
+      { k:'rows', g:'34% 1fr', head:['상자 색', '뜻'], items:[['●#19e3ff 하늘색', '미확인 물체예요. 생존자일 수 있어요'], ['●#ff5a3c 주황빨강', '불이에요. 너무 가까이 가면 위험해요'], ['●#27d36b 초록', 'AI 식별 완료! 사람인지 강아지인지 알려 줘요']] },
+      { k:'tip', icon:'fa-magnifying-glass', text:'하늘색 상자를 가운데에 두고 `F`를 **길게** 누르면 게이지가 차요. 신호가 약하면 더 가까이 가세요.' }
+    ] },
+  { type:'guide', id:'codrone-3-g3', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 3', title:'튜토리얼 9단계',
+    blocks:[
+      { k:'rows', g:'6% 38% 17% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게 누르기'], ['', 'AI 카메라 켜기', '`C`', '{L2}'], ['', '하늘색 상자 찾아가기', '`↑↓←→`', '오른쪽 스틱'], ['', '스캔 게이지 채우기', '`F` 길게', '{R1} 길게 누르기'], ['', '그리퍼로 생존자 잡기', '`1` `G`', '가운데 ◀ · {R2}'], ['', 'SAFE 패드에 내려놓기', '`G`', '{R2}'], ['', '물통 장착하기', '`2`', '가운데 ▶ 버튼'], ['', 'WATER 패드에서 물 채우기', '가까이 가기', '가까이 가기'], ['', '불 위에서 물 뿌리기', '`X` 길게', '{R2} 길게 누르기']] },
+      { k:'tip', icon:'fa-satellite-dish', text:'연기 속에서는 화면 패널의 **신호 화살표**를 따라가요.' }
+    ] },
+  { type:'guide', id:'codrone-3-g4', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 4', title:'그리퍼와 물통',
+    blocks:[
+      { k:'rows', g:'24% 28% 1fr', head:['도구', '키 · 버튼', '하는 일'], items:[['**그리퍼**', '`1` / 가운데 ◀', '식별된 생존자 위(최대 15 m)에서 `G` or {R2} : 집게가 내려가 집어 올려요'], ['**SAFE 패드**', '`G` / {R2}', '초록 패드 위에서 놓아요. '], ['**물통**', '`2` / 가운데 ▶', '불 위에서 `X` or {R2} 를 길게 눌러 물을 뿌려요'], ['**WATER 패드**', '가까이 가기', '파란 패드 가까이 가면 물이 다시 채워져요']] },
+      { k:'img', src: CD + '0035.png', cap:'그리퍼 작동 화면 / 물통 작동 화면', hint:'그리퍼로 생존자를 잡는 화면', file:'0035.png', w:46 },
+      { k:'tip', icon:'fa-hand', text:'그리퍼의 집게가 내려가는 동안 드론을 **흔들리지 않게** 유지하세요. 빗나가면 다시 시도해야 해요.' }
+    ] },
+  { type:'guide', id:'codrone-3-g5', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 5', title:'연습: 구조와 진화',
+    blocks:[
+      { k:'rows', g:'34% 1fr', head:['연습', '해야 할 일'], items:[['**생존자 2명 · 불 2곳**', '생존자 2명을 구조하고 불 2곳을 끄세요'], ['**생존자 모두 · 불 4곳**', '생존자 3명을 모두 구조하고 불 4곳을 끄세요']] },
+      { k:'img', src: CD + '0036.png', cap:'연습 미션 화면', hint:'연습 미션 화면', file:'0036.png', w:70 },
+      { k:'p', text:'불길에 가까이 오래 있으면 **열 게이지**가 올라가요. 열이 높아지면 경고가 뜨고, 빨간 게이지가 가득 차면 드론이 **과열**돼서 기지로 돌아가요.' },
+      { k:'tip', icon:'fa-fire', text:'잡고 있던 생존자도 떨어뜨리니까, 불길에서 **멀리 떨어져서** 작업하세요.' }
+    ] },
+  { type:'guide', id:'codrone-3-g6', theme:'codrone', no:3, crumb:'코드론 EDU 시뮬레이터 · 미션 3 · 상세 설명 6', title:'최종: 산불 전체',
+    blocks:[
+      { k:'p', text:'생존자 **3명 구조**와 불 **6곳 진화**를 최대한 빨리 끝내세요. **과열 1회마다 +10초**가 더해져요!' },
+      { k:'img', src: CD + '0037.png', cap:'최종 미션 화면', hint:'최종 미션 화면 (HUD 표시)', file:'0037.png', w:68 },
+      { k:'rows', g:'34% 1fr', head:['화면 표시', '뜻'], items:[['구조 · 진화', '구한 생존자와 끈 불의 수'], ['물 막대', '남은 물. 다 쓰면 WATER 패드로!'], ['열 막대', '불길에 가까우면 올라가요. 가득 차면 과열'], ['그리퍼 [1] · 물통 [2]', '지금 장착한 도구']] }
+    ] },
+  { type:'detail', id:'codrone-4', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4', title:'교각 점검', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0004.png',
+    text:'거대한 다리 아래로 들어가, 카메라를 사용해 교각의 균열을 찾아보고 사진을 찍어봅니다.',
+    tags:['#이상 탐지','#카메라 틸트'] },
+  { type:'missions', id:'codrone-4-m', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4', title:'교각 점검 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 균열 1개 찾기','다리 아래로 들어가 카메라를 기울이고, 진짜 균열과 오탐지를 스캔해 보세요.'],
+      ['fa-bullseye','연습: 균열 2개','진짜 균열 2개를 찾아 기록하세요.'],
+      ['fa-bullseye','연습: 균열 4개','진짜 균열 4개를 찾아 기록하세요.'],
+      ['fa-trophy','최종: 전체 점검, 기록 경쟁','진짜 균열 6개를 최대한 빨리 찾으세요.']
+    ] },
+  /* ★ 미션 4 상세 설명 (39~44페이지, 6페이지) */
+  { type:'guide', id:'codrone-4-g1', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 1', title:'튜토리얼: 균열 1개 찾기',
+    blocks:[
+      { k:'img', src: CD + '0038.png', cap:'튜토리얼 첫 화면', hint:'교각 점검 튜토리얼 첫 화면', file:'0038.png', w:82 },
+      { k:'p', text:'높은 다리의 **상판 아래**나 **교각 옆면**에 생기는 균열은 눈으로 확인하기 어려워요. 로프나 특수 장비가 있어야 닿는 곳을 **드론이 날아가서** 카메라와 AI로 확인해요.' },
+      { k:'p', text:'다리 옆 **절벽 위**에서 시작해요. 협곡 아래로 내려가 다리 아래로 들어가 봐요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 **진짜 균열 1개**와 **오탐지(가짜 경보)** 를 스캔해 봐요.' }
+    ] },
+  { type:'guide', id:'codrone-4-g2', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 2', title:'다리 아래로 들어가기',
+    blocks:[
+      { k:'p', text:'절벽에서 협곡으로 내려가 **상판 아래, 교각 사이**로 들어가세요. 다리 바깥쪽 면은 깨끗해요. 숨은 균열은 안쪽에 있어요!' },
+      { k:'img', src: CD + '0039.png', cap:'다리 아래 화면', hint:'다리 아래에서 위를 보는 화면', file:'0039.png', w:58 },
+      { k:'rows', g:'34% 1fr 1fr', head:['하고 싶은 일', '키보드', '조이스틱'], items:[['높이 조절', '`W` `S`', '왼쪽 스틱 ↑↓'], ['AI 카메라 켜기', '`C`', '{L2}'], ['카메라 위로 기울이기', '`E`', '가운데 ▲'], ['카메라 아래로 기울이기', '`Q`', '가운데 ▼']] }
+    ] },
+  { type:'guide', id:'codrone-4-g3', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 3', title:'튜토리얼 7단계',
+    blocks:[
+      { k:'rows', g:'6% 40% 17% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게 누르기'], ['', '협곡 아래 다리 밑으로 들어가기', '`W` `S`', '왼쪽 스틱 · 오른쪽 스틱'], ['', 'AI 카메라 켜기', '`C`', '{L2}'], ['', '카메라를 위로 기울여 상판 보기', '`E`', '가운데 ▲'], ['', '빨간 상자에 맞추고 80% 넘기기', '가까이 가기', '가까이 가기'], ['', '균열 기록하기', '`F`', '{R1}'], ['', '파란 상자도 스캔해 보기', '`F`', '{R1}']] },
+      { k:'tip', icon:'fa-lightbulb', text:'**신뢰도 80%**를 넘기려면 상자에 가까이 가야 해요. 천천히 접근하세요.' }
+    ] },
+  { type:'guide', id:'codrone-4-g4', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 4', title:'균열과 오탐지 구별하기',
+    blocks:[
+      { k:'p', text:'멀리서는 AI가 **“이상?”** 이라고만 말해요. 가까이 가면 AI로 확인하여, 라벨이 생깁니다.' },
+      { k:'img', src: CD + '0040.png', cap:'AI 라벨 화면', hint:'신뢰도와 라벨이 보이는 화면', file:'0040.png', w:56 },
+      { k:'rows', g:'30% 1fr', head:['라벨 색', '뜻'], items:[['●#ffd23f 노랑', '“이상? 52%” 신뢰도가 낮아요. 더 가까이!'], ['●#ff4d4d 빨강', '진짜 **균열**이에요. `F` or {R2}로 기록하세요'], ['●#7fd0ff 파랑', '신축 이음이나 표면 얼룩이에요. **균열이 아니에요**']] },
+      { k:'tip', icon:'fa-ban', text:'파랑을 `F` or (R2)로 스캔하면 “오탐지를 피했어요”라고 알려 주지만, 기록되지 않아요.' }
+    ] },
+  { type:'guide', id:'codrone-4-g5', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 5', title:'연습: 균열 2개 · 4개',
+    blocks:[
+      { k:'p', text:'튜토리얼에서 배운 방법으로 **진짜 균열**만 골라 기록하세요.' },
+      { k:'rows', g:'30% 1fr', head:['연습', '해야 할 일'], items:[['**균열 2개**', '진짜 균열 2개를 찾아 기록하세요'], ['**균열 4개**', '진짜 균열 4개를 찾아 기록하세요']] },
+      { k:'img', src: CD + '0041.png', cap:'미션 화면', hint:'연습 미션 화면', file:'0041.png', w:70 },
+      { k:'tip', icon:'fa-clipboard-list', text:'이미 기록한 균열을 또 스캔하면 “이미 기록했어요”라고 알려 줘요.' }
+    ] },
+  { type:'guide', id:'codrone-4-g6', theme:'codrone', no:4, crumb:'코드론 EDU 시뮬레이터 · 미션 4 · 상세 설명 6', title:'최종: 전체 점검',
+    blocks:[
+      { k:'p', text:'진짜 균열 **6개**를 최대한 빨리 찾아 기록하세요!' },
+      { k:'img', src: CD + '0042.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0042.png', w:70 },
+      { k:'rows', g:'34% 1fr', head:['화면 표시', '뜻'], items:[['기록한 균열 n/6', '지금까지 기록한 진짜 균열의 수'], ['#1 #2 …', '기록한 균열의 번호와 심각도'], ['보고서 완료', '6개를 모두 찾으면 점검 끝!']] },
+      { k:'tip', icon:'fa-bridge', text:'**상판 아래 · 교각 옆면 · 보 사이**를 골고루 살펴보세요. 카메라 기울기를 바꾸는 게 핵심이에요.' }
+    ] },
+  { type:'detail', id:'codrone-5', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5', title:'스마트 농업 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0005.png',
+    text:'논밭 위에서 작물의 종류와 건강 상태를 진단하고, 필요한 곳에만 농약을 살포합니다.',
+    tags:['#작물인식','#건강진단','#정밀살포'] },
+  { type:'missions', id:'codrone-5-m', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5', title:'스마트 농업 드론 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 밭 1곳 조사','작물을 식별하고, 식물의 건강을 확인한 뒤, 피해 부분에만 농약을 뿌려 보세요.'],
+      ['fa-bullseye','연습: 밭 2곳','밭 2곳을 조사하세요. 한 곳은 건강해요. 뿌리면 안 돼요!'],
+      ['fa-bullseye','연습: 밭 3곳','건강, 병해충, 가뭄: 각 밭에 알맞은 처방을 고르세요.'],
+      ['fa-trophy','최종: 밭 6곳, 기록 경쟁','밭 6곳을 조사하고 아픈 곳을 치료하세요. 안전 위반 +10초, 농약을 많이 낭비하면 +10초.']
+    ] },
+  /* ★ 미션 5 상세 설명 (47~52페이지, 6페이지) */
+  { type:'guide', id:'codrone-5-g1', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 1', title:'튜토리얼: 밭 1곳 조사',
+    blocks:[
+      { k:'img', src: CD + '0043.png', cap:'튜토리얼 첫 화면', hint:'스마트 농업 튜토리얼 첫 화면', file:'0043.png', w:82 },
+      { k:'p', text:'농업 협동조합에서 **밭 조사**를 요청했어요. 넓은 밭 6곳을 걸어서 확인하면 오래 걸려요.' },
+      { k:'p', text:'드론이 **위에서** 어떤 작물이 자라는지 확인하고, 아픈 작물을 찾아 **피해가 있는 곳에만** 농약을 정밀하게 뿌려요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 밭 1곳에서 **작물 식별 → 건강 확인 → 살포**를 따라 해요.' }
+    ] },
+  { type:'guide', id:'codrone-5-g2', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 2', title:'작물 화면과 건강 화면',
+    blocks:[
+      { k:'p', text:'각 밭에는 **A~F 표지판**이 있고, **7 m 구역 16개**로 나뉘어 있어요.' },
+      { k:'img', src: CD + '0044.png', cap:'화면 전환', hint:'작물 화면과 건강 화면', file:'0044.png', w:56 },
+      { k:'rows', g:'28% 24% 1fr', head:['화면', '키 · 버튼', '하는 일'], items:[['**작물**', '`1` / 가운데 ◀', '신뢰도 80% 넘으면 `F`로 작물 기록 (`Z` 확대)'], ['**건강**', '`2` / 가운데 ▶', '초록=건강, 주황·보라=피해. 최소 2곳 `F`로 확인']] },
+      { k:'tip', icon:'fa-circle-check', text:'밭마다 **작물 기록**과 **건강 확인**을 모두 해야 그 밭이 끝나요.' }
+    ] },
+  { type:'guide', id:'codrone-5-g3', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 3', title:'튜토리얼 7단계',
+    blocks:[
+      { k:'rows', g:'6% 40% 17% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게 누르기'], ['', 'AI 카메라 켜고 밭 위로 가기', '`C`', '{L2}'], ['', '작물에 맞추고 80% 넘기기', '가까이 가기', '가까이 가기'], ['', '작물 화면에서 작물 기록', '`1` `F`', '가운데 ◀ · {R1}'], ['', '건강 화면으로 바꾸기', '`2`', '가운데 ▶'], ['', '구역을 눌러 건강 확인 (2곳 이상)', '`F`', '{R1}'], ['', '노랑·갈색 구역에 살포하기', '`X` 길게', '{R2} 길게 누르기']] },
+      { k:'tip', icon:'fa-magnifying-glass', text:'상자 하나는 **7 m 구역**이에요. 구역을 가운데 원에 맞추세요.' }
+    ] },
+  { type:'guide', id:'codrone-5-g4', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 4', title:'정밀 살포',
+    blocks:[
+      { k:'p', text:'병해충이나 곰팡이병이 있는 밭의 **피해 구역(노랑·갈색)** 에만 `X`를 길게 눌러 뿌려요.' },
+      { k:'img', src: CD + '0045.png', cap:'살포 화면', hint:'살포 중인 화면과 바람 화살표', file:'0045.png', w:56 },
+      { k:'rows', g:'34% 1fr', head:['주의', '이유'], items:[['바람 화살표', '바람이 살포액을 밀어내요. 바람을 고려하세요'], ['아래에 사람', '살포를 멈춰요. 안전 위반은 **+10초**'], ['살포액 막대', '다 쓰면 파란 **REFILL** 패드에서 채워요'], ['낭비 30% 초과', '**+10초**가 더해져요']] }
+    ] },
+  { type:'guide', id:'codrone-5-g5', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 5', title:'연습: 밭 2곳 · 3곳',
+    blocks:[
+      { k:'rows', g:'30% 1fr', head:['연습', '해야 할 일'], items:[['**밭 2곳**', '밭 2곳을 조사하세요. 한 곳은 건강해요. **뿌리면 안 돼요!**'], ['**밭 3곳**', '건강, 병해충, 가뭄: 각 밭에 알맞은 처방을 고르세요']] },
+      { k:'img', src: CD + '0046.png', cap:'연습 미션 화면', hint:'연습 미션 화면', file:'0046.png', w:70 },
+      { k:'tip', icon:'fa-wheat-awn', text:'건강한 밭에 농약을 뿌리면 낭비예요. **건강 화면**으로 먼저 확인하세요.' }
+    ] },
+  { type:'guide', id:'codrone-5-g6', theme:'codrone', no:5, crumb:'코드론 EDU 시뮬레이터 · 미션 5 · 상세 설명 6', title:'최종: 밭 6곳 조사',
+    blocks:[
+      { k:'p', text:'밭 **6곳**을 조사하고 아픈 곳을 치료하세요. **안전 위반 +10초**, 농약을 많이 낭비해도 **+10초**예요.' },
+      { k:'img', src: CD + '0048.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0048.png', w:70 },
+      { k:'rows', g:'34% 1fr', head:['화면 표시', '뜻'], items:[['작물 [1] · 건강 [2]', '지금 보고 있는 화면'], ['살포액 막대', '남은 농약'], ['바람 · 낭비 · 안전', '바람 방향과 세기, 낭비 비율, 안전 위반 횟수']] }
+    ] },
+  { type:'detail', id:'codrone-6', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6', title:'물품 배송 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0006.png',
+    text:'AI 카메라로 주소 표지판을 읽고, 미니맵을 따라가 4곳에 택배를 정확한 위치에 전달합니다.',
+    tags:['#주소 인식','#내비게이션','#비행 금지 구역'] },
+  { type:'missions', id:'codrone-6-m', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6', title:'물품 배송 드론 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 첫 GPS 배송','택배를 싣고, 자율비행을 시작하고, AI 카메라로 착륙지를 확인한 뒤 택배를 내려놓아요.'],
+      ['fa-bullseye','연습: 2곳 배송','비행 금지 구역을 피하는 경로를 계획하세요. 투하 전에 매번 착륙지를 확인하세요.'],
+      ['fa-bullseye','연습: 3곳 배송','막힌 패드가 있어요. 사람과 반려동물은 비킬 때까지 기다리고, 차가 막고 있으면 대체 지점을 쓰세요.'],
+      ['fa-trophy','최종: 4곳 배송, 기록 경쟁','택배 4개를 최대한 빨리 배송하세요. 위험한 투하는 +10초, 비행 금지 구역은 +8초.']
+    ] },
+  /* ★ 미션 6 상세 설명 (55~60페이지, 6페이지) */
+  { type:'guide', id:'codrone-6-g1', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 1', title:'튜토리얼: 첫 GPS 배송',
+    blocks:[
+      { k:'img', src: CD + '0049.png', cap:'튜토리얼 첫 화면', hint:'물품 배송 튜토리얼 첫 화면', file:'0049.png', w:82 },
+      { k:'p', text:'실제 배송 드론은 집 간판을 읽으며 날지 않아요. **GPS 좌표**를 따라 스스로 날아가고, **마지막에만** 아래를 보는 카메라와 AI로 착륙지가 안전한지 확인해요.' },
+      { k:'p', text:'이번 미션에서 여러분은 **드론 택배 관제사**예요. 자율 비행 경로를 계획하고, 택배를 내려도 안전한지 판단하세요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 **택배 1개**를 싣고 GPS로 배송하는 과정을 따라 해요.' }
+    ] },
+  { type:'guide', id:'codrone-6-g2', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 2', title:'GPS 지도로 경로 짜기',
+    blocks:[
+      { k:'p', text:'**미니맵**을 누르거나 `P`를 누르면 GPS 지도가 열려요. 목적지가 **좌표**와 함께 표시돼요.' },
+      { k:'img', src: CD + '0050.png', cap:'GPS 지도 화면', hint:'GPS 지도 화면', file:'0050png', w:50 },
+      { k:'rows', g:'6% 1fr', head:['#', '순서'], items:[['', '직선 경로가 **빨간 비행 금지 구역**을 지나는지 확인해요'], ['', '지나면 지도를 눌러 **경유점**을 넣어 돌아가요 (되돌리기 가능)'], ['', '`1`(또는 지도의 출발 버튼)로 자율비행 시작!']] },
+      { k:'tip', icon:'fa-plane', text:'드론은 **52 m 높이**로 날아요. 수동 조작 키를 누르면 자율비행이 꺼져요.' }
+    ] },
+  { type:'guide', id:'codrone-6-g3', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 3', title:'튜토리얼 10단계',
+    blocks:[
+      { k:'rows', g:'6% 46% 14% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게'], ['', '허브 H 패드에서 택배 싣기', '`G`', '{R2}'], ['', 'GPS 지도 열고 경로 확인', '`P`', '미니맵 클릭'], ['', '자율비행 출발', '`1`', '지도 출발 버튼'], ['', '자율비행 지켜보기', '—', '—'], ['', 'AI 카메라로 바꾸기', '`C`', '{L2}'], ['', '착륙지 스캔하기', '`F`', '{R1}'], ['', '패드가 비면 다시 스캔', '`F`', '{R1}'], ['', '택배 내려놓기', '`G`', '{R2}'], ['', '허브로 자동 복귀 지켜보기', '—', '—']] }
+    ] },
+  { type:'guide', id:'codrone-6-g4', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 4', title:'착륙지 확인하고 내리기',
+    blocks:[
+      { k:'p', text:'패드 위에 **무언가 있는지** AI가 분석해요. 사람, 반려동물, 차 위에는 절대 내리면 안 돼요!' },
+      { k:'img', src: CD + '0051.png', cap:'착륙지 스캔 화면', hint:'착륙지 AI 스캔 화면', file:'0051.png', w:54 },
+      { k:'rows', g:'34% 1fr', head:['스캔 결과', '어떻게 해요?'], items:[['사람 · 반려동물', '비킬 때까지 기다렸다가 `F`로 다시 스캔'], ['차', '`2`로 **대체 지점(B)** 으로 이동'], ['비어 있음', '`G`로 택배를 줄에 매달아 내려요']] },
+      { k:'tip', icon:'fa-house', text:'택배를 내리면 드론이 스스로 허브로 **복귀(RTH)** 해요.' }
+    ] },
+  { type:'guide', id:'codrone-6-g5', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 5', title:'연습: 2곳 · 3곳 배송',
+    blocks:[
+      { k:'rows', g:'28% 1fr', head:['연습', '해야 할 일'], items:[['**2곳 배송**', '비행 금지 구역을 피하는 경로를 계획하고, 투하 전에 매번 착륙지를 확인하세요'], ['**3곳 배송**', '막힌 패드가 있어요. 사람과 반려동물은 비킬 때까지 기다리고, 차가 막으면 대체 지점을 쓰세요']] },
+      { k:'img', src: CD + '0052.png', cap:'배송 목록 화면', hint:'연습 미션 배송 목록', file:'0052.png', w:66 },
+      { k:'tip', icon:'fa-location-dot', text:'**배송 목록**에 주소 이름과 좌표가 나와요. 한 번에 택배 **하나씩** 옮겨요.' }
+    ] },
+  { type:'guide', id:'codrone-6-g6', theme:'codrone', no:6, crumb:'코드론 EDU 시뮬레이터 · 미션 6 · 상세 설명 6', title:'최종: 4곳 배송',
+    blocks:[
+      { k:'p', text:'택배 **4개**를 최대한 빨리 배송하세요. **위험한 투하는 +10초**, **비행 금지 구역은 +8초**예요.' },
+      { k:'img', src: CD + '0053.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0053.png', w:70 },
+      { k:'tip', icon:'fa-stopwatch', text:'경로는 **짧고 안전하게!** 비행 금지 구역을 돌아가는 경유점을 잘 고르세요.' }
+    ] },
+  { type:'detail', id:'codrone-7', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7', title:'해양 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0007.png',
+    text:'해양 쓰레기와 오염 구역을 탐지하고, 바다에서 실종된 사람에게 구명 뗏목을 전달하며, 해양 생물의 개체수를 파악합니다.',
+    tags:['#쓰레기 탐지','#해상구조','#생물 조사'] },
+  { type:'missions', id:'codrone-7-m', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7', title:'해양 드론 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 바다 스캔하기','AI 카메라로 떠다니는 쓰레기, 오염 구역, 바다 동물을 찾고 확대하는 법을 배워요.'],
+      ['fa-bullseye','연습: 해상 구조','조난자를 찾아 구명조끼를 던지고, 해양경찰의 구조 과정을 지켜보세요.'],
+      ['fa-bullseye','연습: 해양 생물 조사','해양 생물 5종을 세고 산호초를 점검하세요. 동물을 놀라게 하면 안 돼요.'],
+      ['fa-trophy','최종: 해양 순찰 전체, 기록 경쟁','쓰레기와 오염을 기록하고, 생물을 세고, 조난자를 구조하세요. 동물을 놀라게 하면 +10초.']
+    ] },
+  /* ★ 미션 7 상세 설명 (63~68페이지, 6페이지) */
+  { type:'guide', id:'codrone-7-g1', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 1', title:'튜토리얼: 바다 스캔하기',
+    blocks:[
+      { k:'img', src: CD + '0054.png', cap:'튜토리얼 첫 화면', hint:'해양 드론 튜토리얼 첫 화면', file:'0054.png', w:82 },
+      { k:'p', text:'드론 카메라로 **해안에 떠다니는 쓰레기**와 **오염 구역**을 찾고, 바다에 살고 있는 **바다 동물**의 개체 수도 확인해봐요.' },
+      { k:'p', text:'조사하다가 **실종자**를 발견하면 드론으로 **구명조끼**를 던져 구조해요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 쓰레기, 오염 구역, 바다 동물을 찾고 **해양 생태계를 조사** 하는 법을 배워요.' }
+    ] },
+  { type:'guide', id:'codrone-7-g2', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 2', title:'튜토리얼 6단계',
+    blocks:[
+      { k:'rows', g:'6% 42% 17% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게 누르기'], ['', 'AI 카메라 켜기', '`C`', '{L2}'], ['', '쓰레기(주황색 물음표) 가운데에 맞추기', '`↑↓←→`', '오른쪽 스틱'], ['', '쓰레기 스캔하기 (초록 체크)', '`F`', '{R1}'], ['', '기름 얼룩 스캔하기, 멀면 확대', '`Z` `F`', '{R1}'], ['', '돌고래 스캔하기 (10 m 이상 높이)', '`F`', '{R1}']] },
+      { k:'tip', icon:'fa-map', text:'바다 위 위치는 **미니맵**에 표시돼요. 미니맵을 눌러 크게 볼 수도 있어요.' }
+    ] },
+  { type:'guide', id:'codrone-7-g3', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 3', title:'쓰레기와 오염 찾기',
+    blocks:[
+      { k:'p', text:'`C`로 AI 카메라를 켜고, 의심되는 것을 가운데에 맞춰 `F`로 스캔하세요. **초록 체크**는 이미 기록했다는 뜻이에요.' },
+      { k:'img', src: CD + '0055.png', cap:'쓰레기 스캔 화면', hint:'쓰레기를 스캔하는 화면', file:'0055.png', w:56 },
+      { k:'rows', g:'30% 1fr', head:['찾는 것', '어떤 모습이에요?'], items:[['**쓰레기**', '병, 비닐, 그물, 드럼통, 타이어, 캔'], ['**유류 오염**', '물 위에 퍼진 어두운 얼룩'], ['**녹조**', '물빛이 초록으로 변한 구역']] },
+      { k:'tip', icon:'fa-binoculars', text:'쓰레기·오염·녹조 는 지도에 주황색 ?로, 동물은 파란색 ?로 표시 됩니다.' }
+    ] },
+  { type:'guide', id:'codrone-7-g4', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 4', title:'해양 생물 세기',
+    blocks:[
+      { k:'p', text:'돌고래, 바다거북, 고래, 물범, 만타가오리를 찾아요. `F`로 **한 번** 스캔하면 **무리 전체**의 수를 세요.' },
+      { k:'img', src: CD + '0056.png', cap:'해양 생물 화면', hint:'해양 생물을 스캔하는 화면', file:'0056.png', w:54 },
+      { k:'rows', g:'34% 1fr', head:['주의', '이유'], items:[['높이 10 m 이상', '낮게 날면 동물이 놀라요'], ['놀람 막대', '동물 근처에서 낮게 날면 차올라요'], ['가득 차면', '동물이 숨어 버려요. 최종에서는 **+10초**']] },
+      { k:'tip', icon:'fa-water', text:'연습에서는 해양 생물 **5종**을 세고 **산호초**도 점검해요.' }
+    ] },
+  { type:'guide', id:'codrone-7-g5', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 5', title:'해상 구조',
+    blocks:[
+      { k:'p', text:'미니맵의 **빨간 원** 안에서 조난자가 **해류**에 떠내려가요. 스캔하고, 위로 날아가 구명조끼를 던져요.' },
+      { k:'img', src: CD + '0057.png', cap:'해상 구조 화면', hint:'조난자에게 구명조끼를 던지는 화면', file:'0057.png', w:50 },
+      { k:'rows', g:'6% 1fr', head:['#', '순서'], items:[['', '조난자를 찾아 `F`로 스캔해요'], ['', '위로 날아가 **9 m 이내**에서 `G`로 구명조끼 투하'], ['', '구명조끼는 **3개**. 부두의 주황색 보급소에서 다시 채워요'], ['', '투하하면 **해양경찰**이 구조해요']] }
+    ] },
+  { type:'guide', id:'codrone-7-g6', theme:'codrone', no:7, crumb:'코드론 EDU 시뮬레이터 · 미션 7 · 상세 설명 6', title:'최종: 해양 순찰 전체',
+    blocks:[
+      { k:'p', text:'**쓰레기·오염**을 기록하고, **생물**을 세고, **조난자**를 구조하세요. 동물을 놀라게 하면 **+10초**예요!' },
+      { k:'img', src: CD + '0058.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0058.png', w:70 },
+      { k:'rows', g:'34% 1fr', head:['해야 할 일', '내용'], items:[['쓰레기 6곳', '떠다니는 쓰레기 스캔'], ['오염 2곳', '유류 오염 · 녹조 스캔'], ['산호초 · 생물 5종', '산호초 점검, 생물 개체수 세기'], ['조난자 1명', '구명조끼 투하로 구조']] }
+    ] },
+  { type:'detail', id:'codrone-8', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8', title:'산악 레인저 드론', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/Drone_0008.png',
+    text:'야생 동물의 종류와 개체수를 파악하고 서식지를 점검하며, 열화상 카메라로 실종된 등산객을 수색해 의료 물품을 전달합니다.',
+    tags:['#야생동물 조사','#열화상 카메라','#의료 물품 운송'] },
+  { type:'missions', id:'codrone-8-m', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8', title:'산악 레인저 드론 · 미션 구성',
+    items:[
+      ['fa-graduation-cap','튜토리얼: 레인저 기본','사슴 무리를 세고, 서식지 표지판을 읽고, 열화상 카메라를 사용해 보세요.'],
+      ['fa-bullseye','연습: 수색과 구조','열화상으로 실종 등산객을 찾고, 꺼지지 않은 모닥불을 신고하고, 의료 물품을 전달한 뒤 헬기 구조를 지켜보세요.'],
+      ['fa-bullseye','연습: 야생동물 조사','동물 4종 무리를 세고 서식지 표지판 3곳을 읽으세요.'],
+      ['fa-trophy','최종: 레인저 임무 전체, 기록 경쟁','야생동물과 서식지를 조사하고, 모닥불을 신고하고, 등산객을 구조하세요. 동물을 놀라게 하면 +10초.']
+    ] },
+
+  /* ★ 미션 8 상세 설명 (71~76페이지, 6페이지) */
+  { type:'guide', id:'codrone-8-g1', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 1', title:'튜토리얼: 레인저 기본',
+    blocks:[
+      { k:'img', src: CD + '0059.png', cap:'튜토리얼 첫 화면', hint:'산악 레인저 튜토리얼 첫 화면', file:'0059.png', w:82 },
+      { k:'p', text:'산은 매우 넓어서 **드론**으로 야생동물을 관찰하고 서식지를 조사해요.' },
+      { k:'p', text:'드론의 **열화상 카메라**로 산속에서 조난당한 사람을 찾고, 산불도 예방할 수 있어요.' },
+      { k:'tip', icon:'fa-graduation-cap', text:'튜토리얼에서는 사슴 무리를 세고, 서식지 표지판을 읽고, **열화상 카메라**를 써 봐요.' }
+    ] },
+  { type:'guide', id:'codrone-8-g2', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 2', title:'튜토리얼 6단계',
+    blocks:[
+      { k:'rows', g:'6% 42% 17% 1fr', head:['#', '이렇게 해요', '키보드', '조이스틱'], items:[['', '이륙하기', '`Space`', '{L1} 길게 누르기'], ['', 'AI 카메라 켜기', '`C`', '{L2}'], ['', '초원 북쪽에서 고라니 무리 스캔 (14 m 이상)', '`F`', '{R1}'], ['', '나무 표지판(초원) 읽기', '`F`', '{R1}'], ['', '열화상 카메라로 바꾸기', '`2`', '가운데 ▶'], ['', '일반 카메라로 돌아오기', '`1`', '가운데 ◀']] },
+      { k:'tip', icon:'fa-paw', text:'**무리 전체**가 한 번의 스캔으로 세어져요. 높이를 지켜서 놀라지 않게 해요.' }
+    ] },
+  { type:'guide', id:'codrone-8-g3', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 3', title:'야생동물과 서식지',
+    blocks:[
+      { k:'img', src: CD + '0060.png', cap:'야생동물 화면', hint:'야생동물을 스캔하는 화면', file:'0060.png', w:54 },
+      { k:'rows', g:'28% 24% 1fr', head:['대상', '장소', '방법'], items:[['**고라니**', '초원', '`F`로 무리 전체 세기'], ['**멧돼지**', '숲', '`F`로 무리 전체 세기'], ['**반달가슴곰**', '계곡', '`F`로 스캔'], ['**산양**', '암벽', '`F`로 무리 전체 세기'], ['**서식지 표지판**', '초원 · 계곡 물가 · 암벽', '`F`로 읽어 상태 확인']] },
+      { k:'tip', icon:'fa-ruler', text:'동물 근처에서는 **14 m 이상** 높이를 지켜요. 놀라서 도망가면 최종에서 **+10초**예요.' }
+    ] },
+  { type:'guide', id:'codrone-8-g4', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 4', title:'열화상 카메라',
+    blocks:[
+      { k:'p', text:'`2`를 누르면 **열화상**, `1`을 누르면 **일반** 카메라예요. 체온이 있는 것은 **나무 아래에서도 밝게** 보여요.' },
+      { k:'img', src: CD + '0061.png', cap:'열화상 화면', hint:'열화상 카메라 화면', file:'0061.png', w:52 },
+      { k:'rows', g:'30% 1fr', head:['찾는 것', '알아 두기'], items:[['동물', '숲속 동물도 밝게 보여요'], ['실종 등산객', '미니맵의 **빨간 원** 안을 수색해요'], ['모닥불', '일반 카메라에서는 연기와 희미한 불빛만 보여요']] },
+      { k:'tip', icon:'fa-temperature-half', text:'열화상으로 모닥불을 `F` 스캔하면 **열점 210°C** 신고! 레인저가 끄러 가요.' }
+    ] },
+  { type:'guide', id:'codrone-8-g5', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 5', title:'수색과 구조',
+    blocks:[
+      { k:'p', text:'열화상으로 **실종 등산객**을 찾고, 의료 물품을 전달해서 **헬기 구조**까지 지켜봐요.' },
+      { k:'img', src: CD + '0062.png', cap:'구조 화면', hint:'등산객에게 의료 물품을 내리는 화면', file:'0062.png', w:50 },
+      { k:'rows', g:'6% 1fr', head:['#', '순서'], items:[['', '`2`로 열화상을 켜고 빨간 원 안을 수색해요'], ['', '등산객을 `F`로 스캔해 **확인**해요'], ['', '**7 m 이내** 위에서 `G`로 의료 물품을 내려요'], ['', '헬리콥터가 오고, 구조대원이 로프로 내려와 구조해요']] },
+      { k:'tip', icon:'fa-triangle-exclamation', text:'등산객을 **먼저 확인**해야 의료 물품을 내릴 수 있어요.' }
+    ] },
+  { type:'guide', id:'codrone-8-g6', theme:'codrone', no:8, crumb:'코드론 EDU 시뮬레이터 · 미션 8 · 상세 설명 6', title:'최종: 레인저 임무 전체',
+    blocks:[
+      { k:'p', text:'**야생동물·서식지** 조사, **모닥불 신고**, **등산객 구조**를 모두 끝내세요. 동물을 놀라게 하면 **+10초**!' },
+      { k:'img', src: CD + '0063.png', cap:'최종 미션 화면', hint:'최종 미션 화면', file:'0063.png', w:70 },
+      { k:'rows', g:'30% 1fr', head:['연습', '해야 할 일'], items:[['**수색과 구조**', '열화상으로 등산객을 찾고 모닥불 신고, 의료 물품 전달'], ['**야생동물 조사**', '동물 4종 무리를 세고 서식지 표지판 3곳을 읽기']] },
+      { k:'tip', icon:'fa-tree', text:'연습 두 가지를 합친 것이 **최종**이에요. 하나씩 차근차근!' }
+    ] },
+  /* 77페이지: 주미 AI 시뮬레이터 소개 */
   { type:'sim', id:'zumi', theme:'zumi', no:2, title:'주미 AI 시뮬레이터', tag:'주미 AI와 함께하는\n자율주행과 AI의 세계!', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0000.png',
     text:'주미 AI 시뮬레이터에서는\n카드와 키보드로 주미 AI를\n직접 제어하고, 센서와 AI 기술을\n체험할 수 있습니다.',
     section:'주요 프로그램', cols:2, numbered:true,
@@ -546,10 +1150,11 @@ cards:[
     ],
     button:{ label:'시작하기', url:SIM.zumi } },
 
-  /* 26~44페이지: 주미 AI 프로그램 소개 + 사용 방법 (type:'manual' = 그림 + 단계/표 설명)
-     26 화면 구성 | 27~28 카드 실험실 | 29~32 심화 코딩 | 33~34 조종 모드 | 35~36 AI 학습 패널
-     37~38 비젼 | 39~40 센서 | 41~42 학습 | 43~44 SLAM */
-  /* 📷 이미지 교체 (26페이지): 시뮬레이터 전체 화면 (①~⑥ 번호를 그림 위에 표시) */
+  /* 78~104페이지: 주미 AI 프로그램 소개 + 사용 방법 (type:'manual' = 그림 + 단계/표 설명)
+     78 화면 구성 | 79~80 카드 실험실 | 81~84 심화 코딩 | 85~86 조종 모드 | 87~88 AI 학습 패널
+     (센서 · 비전 · 학습 · SLAM 은 각각 4페이지 = 소개 · 미션 따라하기 · 알아보기 2페이지)
+     89~92 센서 | 93~96 비전 | 97~100 학습 | 101~104 SLAM */
+  /* 📷 이미지 교체 (78페이지): 시뮬레이터 전체 화면 (①~⑥ 번호를 그림 위에 표시) */
   { type:'manual', id:'zumi-screen', theme:'zumi', crumb:'주미 AI 시뮬레이터 · 시작하기', title:'화면 구성 알아보기', img: IMG + '0006.png', ih:26, cap:'그림 1. 주미 AI 시뮬레이터 화면',
     head:['이름', '하는 일'], g:'30% 1fr',
     rows:[
@@ -564,7 +1169,7 @@ cards:[
   { type:'detail', id:'zumi-1', theme:'zumi', no:'1', crumb:'주미 AI 시뮬레이터 · 프로그램 1', title:'카드 실험실', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0002.png',
     text:'하단의 카드를 클릭하면 주미 AI가 카드를 즉시 카메라로 인식하며, 그에 맞는 동작을 바로 실행합니다.',
     tags:['#카메라 카드 인식','#즉시 실행'] },
-  /* 📷 이미지 교체 (28페이지): 카드 팔레트(하단 카드 7장) + 스캔 장면 */
+  /* 📷 이미지 교체 (80페이지): 카드 팔레트(하단 카드 7장) + 스캔 장면 */
   { type:'manual', id:'zumi-1-m', iw:50, theme:'zumi', crumb:'주미 AI 시뮬레이터 · 카드 실험실', title:'카드 실험실 · 사용 방법', img: IMG + '0008.png', ih:18, cap:'그림 2. 카드를 누르면 주미 AI가 카드를 스캔 하고 동작 합니다.',
     steps:[
       ['카드 누르기','아래쪽 카드(2~6번) 중 하나를 누릅니다.'],
@@ -582,7 +1187,7 @@ cards:[
   { type:'detail', id:'zumi-2', theme:'zumi', no:'2', crumb:'주미 AI 시뮬레이터 · 프로그램 2', title:'심화 코딩', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0003.png',
     text:'원하는 값(거리/각도)을 설정하여 타임라인에 순차적으로 코딩을 쌓은 뒤 한 번에 실행합니다.',
     tags:['#거리·각도 설정','#타임라인 순차 실행'] },
-  /* 📷 이미지 교체 (30페이지): 값 설정 창 + 위쪽 [코딩 명령어] 띠 */
+  /* 📷 이미지 교체 (82페이지): 값 설정 창 + 위쪽 [코딩 명령어] 띠 */
   { type:'manual', id:'zumi-2-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · 심화 코딩 ①', title:'심화 코딩 · 명령어 쌓기', img: IMG + '0009.png', ih:22, cap:'그림 3. 값 설정 창과 [입력 값]',
     steps:[
       ['심화코딩 모드 고르기','우측 상단에[모드 변경]을 선택하고, [심화 코딩]을 클릭합니다.'],
@@ -591,11 +1196,11 @@ cards:[
       ['계속 쌓기','원하는 순서대로 상단에 명령을 쌓아요. 명령은 최대 500개 까지 입력 할 수 있어요.']
     ] },
 
-  /* 📷 이미지 교체 (31페이지): 실행 중인 [코딩 명령어] 띠 (반짝이는 블록) */
+  /* 📷 이미지 교체 (83페이지): 실행 중인 [코딩 명령어] 띠 (반짝이는 블록) */
   { type:'manual', id:'zumi-2-m2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · 심화 코딩 ②', title:'심화 코딩 · 실행하고 고치기', img: IMG + '0010.png', ih:22, cap:'그림 4. 실행 중인 블록은 반짝여요',
     steps:[
       ['실행하기','우측 상단의 [실행하기 (Run)] 버튼이나 , 하단의 1번 카드(실행하기)를 누르면 왼쪽 명령부터 순서대로 주미 AI가 움직여요.'],
-      ['고치기','상단에 입력된 블록에서 ✕를 눌러 그 명령만 삭제할 수 있습니다.'],
+      ['고치기','상단에 입력된 블록에서 를 눌러 그 명령만 삭제할 수 있습니다.'],
  ['삭제하기','7번 [삭제하기]는 마지막 명령, [전체삭제]는 모두 지워요.'],
       ['실행 중 표시','지금 실행하는 블록이 반짝이면서 주미 AI의 움직임을 확인 할 수 있어요.']
     ],
@@ -620,7 +1225,7 @@ cards:[
   { type:'detail', id:'zumi-3', theme:'zumi', no:'3', crumb:'주미 AI 시뮬레이터 · 프로그램 3', title:'조종 모드', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0004.png',
     text:'방향키와 속도 조절로 주미 AI를 직접 운전합니다. 나무·돌·건물은 통과할 수 없어요!',
     tags:['#방향키 운전','#속도 조절','#충돌 물리'] },
-  /* 📷 이미지 교체 (34페이지): 하단 조종 패널(조이스틱·방향 버튼·속도 슬라이더) */
+  /* 📷 이미지 교체 (86페이지): 하단 조종 패널(조이스틱·방향 버튼·속도 슬라이더) */
   { type:'manual', id:'zumi-3-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · 조종 모드', title:'조종 모드 · 조작 방법', img: IMG + '0011.png', ih:22, cap:'그림 5. 조종 모드 화면 (방향 버튼과 속도 슬라이더)',
     head:['동작', '키보드 1', '키보드 2'], g:'24% 34% 1fr',
     rows:[
@@ -631,7 +1236,7 @@ cards:[
     ],
     tip:'속도는 마우스로 슬라이더를 클릭하여 10~80cm/s까지 설정 할 수 있습니다. 속도가 빠르더라도, (나무 · 돌 · 건물 등)은 지나갈 수 없습니다.' },
 
-  /* 📷 이미지 교체 (35페이지): AI 학습 패널 전체 (4개) */
+  /* 📷 이미지 교체 (87페이지): AI 학습 패널 전체 (4개) */
   { type:'manual', id:'zumi-ai', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드', title:'AI 학습 패널 · 패널 구성', img: IMG + '0012.png', cap:'그림 6. AI 학습 패널 (4개)',
     head:['이름','배우는 것'], g:'26% 1fr',
    rows:[
@@ -642,79 +1247,309 @@ cards:[
 ],
     tip:'조종 모드에서, [AI 학습 모드]를 선택해주세요.주미 AI를 방향키(WASD)로 운전하면서, 쉽게 AI를 학습 할 수 있습니다.' },
 
-  /* 📷 이미지 교체 (36페이지): 패널의 미션·퀴즈 영역 */
+  /* 📷 이미지 교체 (88페이지): 패널의 미션·퀴즈 영역 */
   { type:'manual', id:'zumi-ai-2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드', title:'AI 학습 패널 · 미션과 퀴즈', img: IMG + '0013.png', iw:50, cap:'그림 7. 미션 목록과 퀴즈',
     steps:[
-      ['오늘의 개념','탭마다 \'💡 오늘의 개념\'이 있습니다. 단원을 이해하는데 도움을 줍니다.'],
-      ['체크 박스','🎯 미션의 ⬜는 조건을 달성하면 ✅로 바뀝니다. \n그리고 흰색 ⬜는 클릭 하여 ✅로 바꿀 수 있습니다.'],
-      ['퀴즈 맞히기','❓ 퀴즈에 정답을 선택하면 탭에 ⭐이 생깁니다. 4개의 ⭐을 모아봅시다!'],
+      ['오늘의 개념','탭마다 \'오늘의 개념\'이 있습니다. 단원을 이해하는데 도움을 줍니다.'],
+      ['체크 박스','미션의 ⬜는 조건을 달성하면 ✅로 바뀝니다. \n그리고 흰색 ⬜는 클릭 하여 ✅로 바꿀 수 있습니다.'],
+      ['퀴즈 맞히기','퀴즈에 정답을 선택하면 탭에 별이 생깁니다. 4개의 별을 모아봅시다!'],
       ['맵은 자동으로','센서 · 비전은 숲/도시, 학습은 숲, SLAM은 도시 맵으로 바꿔 줘요.']
     ],
-    tip:'이 화면은 ▾로 접을수 있고 ✕로 닫을 수 있습니다. 만약 창을 닫았다면, 최소화 된 [학습창 열기]로 다시 열어요.' },
+    tip:'이 화면은 ▾로 접을수 있고 로 닫을 수 있습니다. 만약 창을 닫았다면, 최소화 된 [학습창 열기]로 다시 열어요.' },
 
-  { type:'detail', id:'zumi-4', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · 비젼', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0005.png',
-    text:'주미 AI의 카메라를 활용하여, 사물을 인식 시키고, 인식률을 조절 하여 확신도의 변화를 살펴 봅니다.',
-    tags:['#AI 학습 모드','#사물 인식','#확신도 변화'] },
-  /* 📷 이미지 교체 (38페이지): ZUMI CAM에 물체 상자와 확신도가 보이는 화면 */
-  { type:'manual', id:'zumi-4-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 비젼', title:'AI 비전 · 미션 따라하기', img: IMG + '0003.png', ih:22, cap:'그림 8. AI가 찾은 물체와 확신도(%)',
-    steps:[
-      ['해상도 낮추기','32px · 64px로 바꾸면 AI의 눈이 거칠어져 확신도가 낮아져요. (미션 ①)'],
-      ['확신도 90% 이상 찾기','물체에 가까이 가면 네모 상자의 확신도가 올라가요. (미션 ②)'],
-      ['정답 보기 켜기','✅를 켜면 AI가 틀린 물체에 ✗가 표시돼요. (미션 ③)']
-    ],
-    tip:'확신도 기준을 올리면, 그보다 낮은 물체는 AI가 말하지 않아요.' },
-
-  { type:'detail', id:'zumi-5', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · 센서', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0006.png',
+  { type:'detail', id:'zumi-5', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · 센서', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0005.png',
     text:'주미 AI를 주행 해보고, 센서를 사용하여 물체와의 거리가 너무 가까우면 긴급 정지를 해봅니다.',
     tags:['#AI 학습 모드','#거리 센서','#긴급 정지'] },
-  /* 📷 이미지 교체 (40페이지): 센서 탭의 레이더와 맵의 센서 빛줄기 */
-  { type:'manual', id:'zumi-5-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 센서', title:'센서 · 미션 따라하기', img: IMG + '0003.png', ih:20, cap:'그림 9. 거리 레이더와 3D 센서 빛줄기',
+  { type:'guide', id:'zumi-5-i1', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 센서 알아보기 ①', title:'센서란? 자동차의 눈과 귀',
+    blocks:[
+      { k:'p', text:'사람은 눈으로 보고 귀로 들으면서 운전해요. **자율주행 자동차**는 사람 대신 **센서**로 주변을 살펴요. 센서는 세상의 모습을 **숫자로 알아내는 장치**예요.' },
+      { k:'img', src:ZG.sensor1, alt:'자동차에 달린 센서 4가지(카메라·레이더·초음파·라이다)와 주미 AI의 거리 센서', ar:5.500, w:88 },
+      { k:'rows', g:'22% 1fr 30%', head:['센서', '하는 일', '잘하는 것'], items:[
+        ['**카메라**', '색과 모양을 알아봐요', '신호등 · 표지판 · 차선'],
+        ['**초음파 센서**', '소리를 쏘고 돌아오는 시간으로 거리를 재요', '가까운 장애물 · 주차'],
+        ['**레이더**', '전파로 앞차까지의 거리와 속도를 재요', '멀리 있는 차 · 비 오는 날'],
+        ['**라이다**', '레이저로 주변을 3D로 그려요', '사물의 정확한 위치와 모양']
+      ] },
+      { k:'p', text:'주미 AI의 **거리 센서**는 "앞에 무언가 얼마나 가까이 있는지"를 알려 주는 센서예요. 레이더 화면에는 거리가 **cm**로 나오고, 지도에는 센서의 **빛줄기**가 뻗어 나가는 모습이 보여요.' },
+      { k:'tip', icon:'fa-lightbulb', text:'카메라는 "무엇인지"를 잘 알아보고, 거리 센서는 "얼마나 가까운지"를 잘 알아요. 그래서 자율주행 자동차는 **여러 센서를 함께** 써요.' }
+    ] },
+  { type:'guide', id:'zumi-5-i2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 센서 알아보기 ②', title:'거리를 재고 멈추는 이유',
+    blocks:[
+      { k:'p', text:'미션에서 하는 일은 실제 자율주행 자동차가 안전하게 달리기 위해 하는 일과 닮았어요.' },
+      { k:'img', src:ZG.sensor2, alt:'장애물이 가까워질수록 초록, 노랑, 빨강으로 바뀌고 멈춤 거리에서 멈추는 모습', ar:6.519, w:80 },
+      { k:'rows', g:'30% 1fr', head:['미션', '왜 해 볼까요?'], items:[
+        ['**레이더 보기**', '거리를 **초록 → 노랑 → 빨강**으로 보여 줘요. 색이 변하는 건 "점점 위험해지고 있어요!"라는 신호예요.'],
+        ['**20cm 안으로 다가가기**', '센서가 위험을 **얼마나 빨리 알려 주는지** 직접 확인해요. 빨간 경고는 장애물이 아주 가깝다는 뜻이에요.'],
+        ['**긴급제동 AI 켜기**', '사람이 놓쳐도 자동차가 **스스로 브레이크**를 밟아요. 실제 자동차에도 있는 ‘자동 긴급 제동’ 기능과 같은 원리예요.'],
+        ['**자율 탐험**', '사람 없이 **센서만 보고** 운전해요. 센서가 운전의 전부가 되는 순간이에요.']
+      ] },
+      { k:'p', text:'**멈춤 거리(5~40cm)**를 바꿔 보세요. 멀리서 멈추면 안전하지만 자꾸 멈추고, 가까이서 멈추면 부딪힐 위험이 커져요. 실제 자동차도 빠를수록 더 멀리서 브레이크를 밟아야 해요.' },
+      { k:'tip', icon:'fa-triangle-exclamation', text:'센서에도 보이지 않는 곳이 있어요. 그래서 실제 자율주행 자동차는 센서를 여러 개 합쳐서 더 안전하게 판단해요.' }
+    ] },
+  /* 📷 이미지 교체 (92페이지): 센서 탭의 레이더와 맵의 센서 빛줄기 */
+  { type:'manual', id:'zumi-5-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 센서', title:'센서 · 미션 따라하기', img: IMG + '0014.png', ih:20, cap:'그림 8. 거리 레이더와 3D 센서 빛줄기',
     steps:[
-      ['레이더 보기','앞 장애물까지 거리가 cm로 나오고 초록 → 노랑 → 빨강으로 바뀌어요.'],
-      ['20cm 안으로 다가가기','빨간 경고가 뜨면 미션 ① 완료!'],
-      ['긴급제동 AI 켜기','멈춤 거리(5~40cm)를 정하고 켜면 앞이 가까울 때 스스로 멈춰요. (미션 ②)'],
-      ['자율 탐험','를 켜면 센서만 보고 운전해요. 10초 안 부딪히면 미션 ③!']
+      ['레이더 보기','장애물까지 거리가 cm로 나오고 거리에 따라 초록 → 노랑 → 빨강으로 바뀌어요.'],
+      ['20cm 안으로 다가가기','장애물에 근접하여 빨간 경고가 뜨면 미션 완료!'],
+      ['☐ 긴급제동 AI 켜기 ','멈춤 거리(5~40cm)를 정하고, 장애물이 가까울 때 스스로 멈추면 미션 완료!'],
+      ['☐ 자율 탐험','자율탐험을 켜면 센서만 보고 운전해요. 10초 안 부딪히면 미션 완료!']
     ],
-    tip:'방향키를 누르면 사람이 운전을 이어받아요.' },
+    tip:'자율 탐험 도중 방향키를 누르면 조종모드로 변환됩니다.' },
+
+  { type:'detail', id:'zumi-4', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · 비젼', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0006.png',
+    text:'주미 AI의 카메라를 활용하여, 사물을 인식 시키고, 인식률을 조절 하여 확신도의 변화를 살펴 봅니다.',
+    tags:['#AI 학습 모드','#사물 인식','#확신도 변화'] },
+  { type:'guide', id:'zumi-4-i1', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 비전 알아보기 ①', title:'컴퓨터가 사물을 알아보는 법',
+    blocks:[
+      { k:'p', text:'사람은 사진을 보면 바로 "강아지다!"라고 알아요. 하지만 컴퓨터에게 사진은 **아주 작은 점(픽셀)들의 숫자 모음**일 뿐이에요.' },
+      { k:'img', src:ZG.vision1, alt:'보기, 비교하기, 판단하기, 확신도 말하기 4단계', ar:3.667, w:88 },
+      { k:'rows', g:'26% 1fr', head:['단계', 'AI가 하는 일'], items:[
+        ['**① 보기**', '카메라가 찍은 장면을 점(픽셀)과 색의 숫자로 바꿔요.'],
+        ['**② 비교하기**', '미리 많이 배워 둔 사진들과 모양 · 색 · 무늬를 비교해요.'],
+        ['**③ 판단하기**', '"이건 아마 이 물체일 거야" 하고 가장 비슷한 답을 골라요.'],
+        ['**④ 확신도 말하기**', '그 답을 **얼마나 자신 있는지** %로 알려 줘요.']
+      ] },
+      { k:'p', text:'주미 AI의 카메라 화면(**ZUMI CAM**)에서는 AI가 찾은 물체에 **네모 상자**와 **확신도(%)**가 표시돼요.' },
+      { k:'tip', icon:'fa-lightbulb', text:'확신도는 AI가 스스로 얼마나 자신 있어 하는지를 나타내는 숫자예요. 높아도 틀릴 수 있으니, 마지막 확인은 사람이 하는 게 중요해요.' }
+    ] },
+  { type:'guide', id:'zumi-4-i2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 비전 알아보기 ②', title:'확신도 기준을 바꿔 보는 이유',
+    blocks:[
+      { k:'p', text:'미션을 하나씩 해 보면 AI의 눈이 어떻게 일하는지 알 수 있어요.' },
+      { k:'img', src:ZG.vision2, alt:'해상도를 낮추면 확신도가 낮아지고, 가까이 가면 높아지며, 틀린 물체도 표시되는 모습', ar:4.000, w:88 },
+      { k:'rows', g:'30% 1fr', head:['미션', '알 수 있는 것'], items:[
+        ['**해상도 낮추기**', '점(픽셀)이 적어지면 사진에 담긴 정보가 줄어들어 AI가 헷갈려요. 그래서 확신도가 낮아져요.'],
+        ['**확신도 90% 이상 찾기**', '물체에 가까이 가면 크고 또렷하게 보여서 단서가 많아져요. 그래서 확신도가 올라가요.'],
+        ['**정답 보기**', '확신도 70% 이하로 잘못 인식한 물체를 표시해 줘요. AI도 **틀릴 수 있다**는 걸 확인해요.']
+      ] },
+      { k:'p', text:'**확신도 기준**을 올리면 AI가 "확실한 것만" 말해요. 틀리는 일은 줄지만, 애매한 물체는 놓칠 수 있어요. 기준을 낮추면 더 많이 찾지만 틀리는 물체도 늘어나요.' },
+      { k:'tip', icon:'fa-triangle-exclamation', text:'자율주행 자동차도 확신도가 낮을 땐 속도를 줄이고 다른 센서로 한 번 더 확인해요. AI가 "잘 모르겠어요" 하고 멈출 줄 아는 것도 안전에 중요해요.' }
+    ] },
+  /* 📷 이미지 교체 (96페이지): ZUMI CAM에 물체 상자와 확신도가 보이는 화면 */
+  { type:'manual', id:'zumi-4-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 비젼', title:'AI 비전 · 미션 따라하기', img: IMG + '0015.png', ih:22, cap:'그림 9. AI가 찾은 물체와 확신도(%)',
+    steps:[
+      ['해상도 낮추기','32px · 64px로 바꾸면 주미 AI의 카메라가 거칠어져 확신도가 낮아져요'],
+      ['확신도 90% 이상 찾기','물체에 가까이 가면 네모 상자의 확신도가 올라가요.'],
+      ['정답 보기','☐ 정답 보기 를 켜면 AI가 확신도 70% 이하로 인식되는 틀린 물체를 표시해요.']
+    ],
+    tip:'확신도 기준을 올리면, 확신도가 낮은 물체는 AI가 인식하지 않아요.' },
 
   { type:'detail', id:'zumi-6', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · 학습', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0007.png',
     text:'주미 AI 가 바라보는 바닥 데이터를 운전하며 수집하고, AI 학습을 시키며, 자율 주행을 체험 해봅니다.',
     tags:['#AI 학습 모드','#바닥 데이터 수집','#머신러닝 자율주행'] },
-  /* 📷 이미지 교체 (42페이지): 학습 탭 (바닥 15칸, 데이터 막대, 학습 그래프) */
-  { type:'manual', id:'zumi-6-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 학습', title:'머신러닝 · 자율주행 따라하기', img: IMG + '0003.png', ih:18, cap:'그림 10. 바닥 15칸 · 모은 데이터 · 정확도 그래프',
+  { type:'guide', id:'zumi-6-i1', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 학습 알아보기 ①', title:'머신러닝이란? 예시로 배우는 AI',
+    blocks:[
+      { k:'p', text:'지금까지의 코딩은 사람이 "벽이 보이면 오른쪽으로 돌아라" 같은 **규칙을 직접 써 주는 일**이었어요. 그런데 길이 복잡하면 모든 규칙을 쓰기가 어려워요.' },
+      { k:'p', text:'**머신러닝**은 반대로 AI에게 **예시(데이터)**를 많이 보여 주고, 규칙을 **스스로 찾게** 하는 방법이에요.' },
+      { k:'img', src:ZG.learn1, alt:'예시 데이터를 보여 주면 AI가 학습해서 새로운 바닥에서도 스스로 운전하는 과정', ar:4.000, w:84 },
+      { k:'rows', g:'26% 1fr', head:['용어', '주미 AI에서는'], items:[
+        ['**입력**', '주미 AI가 바닥을 바라본 **15칸**의 모습'],
+        ['**정답**', '그때 내가 고른 운전 — **좌 · 직진 · 우**'],
+        ['**데이터**', '입력과 정답을 한 쌍씩 모은 예시들'],
+        ['**학습**', '"이런 바닥일 땐 이렇게 운전했구나" 하고 **둘의 관계를 찾는 일**'],
+        ['**정확도**', '학습한 AI가 정답을 **얼마나 잘 맞히는지**']
+      ] },
+      { k:'tip', icon:'fa-lightbulb', text:'학습이 끝난 AI는 배운 예시와 비슷한 바닥을 만나면 어떻게 운전할지 스스로 정해요.' }
+    ] },
+  { type:'guide', id:'zumi-6-i2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 학습 알아보기 ②', title:'데이터를 모아야 하는 이유',
+    blocks:[
+      { k:'p', text:'AI는 **본 만큼만** 배울 수 있어요. 그래서 데이터를 어떻게 모으느냐가 AI의 실력을 정해요.' },
+      { k:'img', src:ZG.learn2, alt:'데이터를 골고루 모으면 좌·직진·우를 모두 배우고, 한쪽만 모으면 커브에서도 직진하는 모습', ar:6.069, w:80 },
+      { k:'rows', g:'30% 1fr', head:['데이터 모으기', '왜 중요할까요?'], items:[
+        ['**많이 모으기**', '예시가 많을수록 다양한 바닥 모양을 배울 수 있어요.'],
+        ['**골고루 모으기**', '직진만 모으면 커브에서도 직진해요. **좌 · 우 · 직진**을 골고루 모아야 해요.'],
+        ['**바르게 운전하기**', '길을 벗어난 운전도 그대로 배워요. 좋은 선생님이 되어 길 가운데로 달려 주세요.']
+      ] },
+      { k:'p', text:'모으는 방법은 두 가지예요. **내가 운전하며 수집**은 내가 선생님이 되어 직접 가르치는 방법이고, **선생님 시범 수집**은 주미 AI가 시범을 보이며 자동으로 모아 주는 방법이에요.' },
+      { k:'p', text:'**정확도**는 AI가 배운 예시를 얼마나 잘 맞히는지를 나타내요. 정확도가 낮으면 데이터를 더 모아서 다시 학습시켜 보세요.' },
+      { k:'tip', icon:'fa-lightbulb', text:'AI 자율주행이 길을 벗어난다면, 모은 데이터가 한쪽으로 치우치지 않았는지 확인해 보세요.' }
+    ] },
+  /* 📷 이미지 교체 (100페이지): 학습 탭 (바닥 15칸, 데이터 막대, 학습 그래프) */
+  { type:'manual', id:'zumi-6-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · 학습', title:'머신러닝 · 자율주행 따라하기', img: IMG + '0016.png', ih:18, cap:'그림 10. 바닥 15칸 · 모은 데이터 · 정확도 그래프',
     steps:[
-      ['데이터 모으기','[● 내가 운전하며 수집]을 켜고 길을 따라 달려요. [선생님 시범]은 자동으로 모아 줘요. (100개 이상 미션 ①)'],
-      ['AI 학습시키기','[AI 학습시키기]를 누르고 정확도가 50%를 넘으면 미션 ②!'],
-      ['자율주행 시작','[AI 자율주행 시작]으로 25초 동안 길을 안 벗어나면 미션 ③!']
+      ['데이터 모으기','[● 내가 운전하며 수집]을 켜고 주미 AI를 주행시키며 데이터를 모아요,  \n[선생님 시범 수집]은 주미 AI가 자동으로 데이터를 모아 줍니다.'],
+      ['AI 학습시키기','데이터를 다 모았다면 [AI 학습시키기]를 눌러 학습시킵니다. \n만약 정확도가 50%를 넘으면 미션 성공!'],
+      ['자율주행 시작','[AI 자율주행 시작]으로 25초 동안 길을 안 벗어나면 미션 성공!']
     ],
     tip:'숲 맵의 흙길에서 해요. 좌 · 우 · 직진 데이터를 골고루 모아야 해요.' },
 
   { type:'detail', id:'zumi-7', theme:'zumi', no:'4', crumb:'주미 AI 시뮬레이터 · 프로그램 4', title:'AI 학습 모드 · SLAM', img:'https://zumi-ai.github.io/python/website/SIMULATOR/image/ZumiAI_0008.png',
     text:'주미 AI를 중심으로 지도를 그리는 SLAM을 체험 해보고, AI가 그린 지도와 실제 로봇의 위치를 비교해봅니다.',
     tags:['#AI 학습 모드','#실시간 SLAM 지도','#로봇 위치 비교'] },
-
-  /* 📷 이미지 교체 (44페이지): SLAM 탭의 지도 화면과 오차·지도 완성·이동 거리 숫자 */
-  { type:'manual', id:'zumi-7-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · SLAM', title:'SLAM · 지도 만들기 따라하기', img: IMG + '0003.png', ih:18, cap:'그림 11. SLAM 지도 · 진짜 위치(파랑) · 믿는 위치(빨강)',
+  { type:'guide', id:'zumi-7-i1', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · SLAM 알아보기 ①', title:'SLAM이란? 지도 + 내 위치',
+    blocks:[
+      { k:'p', text:'처음 가 보는 곳에서는 **지도**가 필요하고, 지도를 보려면 **내가 어디 있는지**도 알아야 해요. 로봇도 마찬가지예요.' },
+      { k:'p', text:'**SLAM**은 로봇이 **지도 만들기**와 **내 위치 찾기**를 **동시에** 하는 기술이에요. "지도가 있어야 위치를 알고, 위치를 알아야 지도를 그릴 수 있는" 어려운 문제를 함께 푸는 거예요.' },
+      { k:'img', src:ZG.slam1, alt:'지도 만들기와 내 위치 찾기를 합친 것이 SLAM', ar:6.069, w:80 },
+      { k:'rows', g:'30% 1fr', head:['쓰이는 곳', '왜 SLAM이 필요할까요?'], items:[
+        ['**로봇 청소기**', '처음 보는 집 안의 지도를 그리고, 어디를 청소했는지 기억해요.'],
+        ['**실내 · 터널**', '위성 위치 신호(GPS)가 약한 곳에서도 내 위치를 알 수 있어요.'],
+        ['**자율주행 · 배달 로봇**', '지도가 없는 곳에서도 주변을 살피며 스스로 길을 찾아요.']
+      ] },
+      { k:'p', text:'주미 AI는 거리 센서로 벽을 **스캔**해서 지도를 그려요. 화면에서 **파랑**은 진짜 위치, **빨강**은 AI가 믿는 위치예요.' },
+      { k:'tip', icon:'fa-lightbulb', text:'움직이면서 지도를 그리기 때문에, 지도와 위치가 서로를 도우며 점점 정확해져요.' }
+    ] },
+  { type:'guide', id:'zumi-7-i2', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · SLAM 알아보기 ②', title:'미끄러짐과 보정이 필요한 이유',
+    blocks:[
+      { k:'p', text:'로봇은 **바퀴가 얼마나 돌았는지**로 얼마나 움직였는지 계산해요. 그런데 바닥이 미끄러우면 바퀴만 헛돌아서, **실제보다 더 많이 움직였다고 착각**해요.' },
+      { k:'img', src:ZG.slam2, alt:'미끄러지면 오차가 쌓이고 SLAM 보정으로 오차를 줄이는 모습', ar:4.190, w:84 },
+      { k:'rows', g:'30% 1fr', head:['미션', '알 수 있는 것'], items:[
+        ['**지도 그리기 · 500cm 달리기**', '센서로 벽을 보며 움직이면 지도가 점점 완성돼요.'],
+        ['**오차 살펴보기**', '바퀴 미끄러짐 오차를 켜면 AI가 믿는 위치(빨강)가 진짜 위치(파랑)와 달라져요. 이 차이가 **오차**예요.'],
+        ['**SLAM 보정으로 고치기**', '센서로 본 벽 모양을 지도와 맞춰 보며 위치를 **바로잡아요**. 그러면 오차가 15cm 이하로 줄어요.']
+      ] },
+      { k:'p', text:'오차는 **조금씩 쌓여요.** 처음엔 작아도 오래 달릴수록 지도가 점점 어긋나요. 그래서 실제 로봇에는 항상 **보정**이 필요해요.' },
+      { k:'tip', icon:'fa-lightbulb', text:'일부러 오차를 켜 보는 건, 문제를 눈으로 직접 봐야 **보정이 왜 필요한지** 알 수 있기 때문이에요.' }
+    ] },
+  /* 📷 이미지 교체 (104페이지): SLAM 탭의 지도 화면과 오차·지도 완성·이동 거리 숫자 */
+  { type:'manual', id:'zumi-7-m', theme:'zumi', crumb:'주미 AI 시뮬레이터 · AI 학습 모드 · SLAM', title:'SLAM · 지도 만들기 따라하기', img: IMG + '0017.png', ih:18, cap:'그림 11. SLAM 지도 · 진짜 위치(파랑) · 믿는 위치(빨강)',
     steps:[
-      ['지도 그리기','운전하면 라이다가 벽을 스캔해 지도가 그려져요. 10%를 넘기면 미션 ①!'],
-      ['500cm 달리기','이동 거리 500cm(5m)를 넘기면 미션 ②!  자동 탐험도 쓸 수 있어요.'],
-      ['오차 살펴보기','미끄러짐 오차를 켜면 믿는 위치가 진짜 위치에서 벗어나요.'],
-      ['SLAM 보정으로 고치기','지도를 지우고  보정을 켠 채 200cm 달려 오차 15cm 이하로! (미션 ③)']
+      ['지도 그리기','운전하면 주미 AI가 벽을 스캔해 지도가 그리고, 전체 지도의 10%를 그려 봅니다'],
+      ['500cm 달리기','이동 거리 500cm(5m)를 넘기면 미션 성공! 자동 탐험을 사용해도 됩니다.'],
+      ['오차 살펴보기','바퀴 미끄러짐 오차를 켜면 AI가 믿는 위치랑 진짜 위치가 달라집니다.'],
+      ['SLAM 보정으로 고치기','지도를 지우고, 보정을 켠 채 200cm 달려서 오차가 15cm 이하로 만들어봅니다.']
     ],
-    tip:'도시 맵에서 해요. SLAM은 지도 만들기와 내 위치 찾기를 동시에 해요!' },
+    tip:'도시 맵에서 하는 것을 추천 드립니다!' },
 
-  /* 45페이지: 드론 군무 스튜디오 소개 (실제 드론 연결) */
-  { type:'sim', id:'swarm', theme:'swarm', no:3, title:'🚁 드론 군무 스튜디오', tag:'실제 드론과 함께하는\n군집 비행!', img: WEB + 'SWARM_0011.png',
-    text:'가상 드론 시뮬레이터에\n실제 드론을 연결하고 조이스틱으로\n조종할 수 있습니다. 시뮬레이터 동작에 맞춰\n회전, 좌표 이동, LED 변경을 실행해요.',
+  /* ================================================================
+     105~108페이지: 드론 군무 스튜디오 (실제 드론 연결)  ※ 2페이지(펼침면) 단위
+     105 소개 | 106 화면 구성
+     107~108 가상 드론 (소개 + 동작 쌓기) | 109~110 동작 블록 · 비행 패턴
+     111~112 실제 드론 (소개 + USB 연결) | 113~114 안전 수칙 · 예제/저장/단축키 | 115~116 실제 드론 1~5대 연결 · 주의점
+     사진 번호: 0014~0021, 0030~0031 (image 폴더에 같은 이름으로 넣어 주세요)
+     ================================================================ */
+  { type:'sim', id:'swarm', theme:'swarm', no:3, title:'드론 군무 스튜디오', tag:'실제 드론과 함께하는\n군집 비행!', img: WEB + 'SWARM_0011.png',
+    text:'실제 드론을 1대부터 최대 5대까지\n연결하고 조이스틱으로 조종합니다.\n시뮬레이터 동작에 맞춰 이동 · 회전 ·\nLED 변경을 함께 실행해요.',
     section:'주요 프로그램', cols:2, numbered:true,
     cards:[
       { t:'가상 드론 시뮬레이터', img: WEB + 'SWARM_0012.png', go:'swarm-1' },
-      { t:'실제 드론 연결 시뮬레이터', img: WEB + 'SWARM_0013.png', go:'swarm-2' }
+      { t:'실제 드론 연결 시뮬레이터', img: IMG + '0067.png' }
     ],
     button:{ label:'시작하기', url:SIM.swarmReal } },
 
-  /* 46페이지: 드론 군무 시뮬레이터 소개 (가상 대규모 군집) */
-  { type:'sim', id:'swarm-sim', theme:'swarm', no:4, title:'🛸 드론 군무 시뮬레이터', tag:'수많은 드론이 만드는\n환상적인 군무!', img: WEB + 'SWARM_0001.png',
+  /* 📷 이미지 교체 (106페이지): 스튜디오 전체 화면 (①~⑥ 번호를 그림 위에 표시) */
+  { type:'manual', id:'swarm-screen', theme:'swarm', crumb:'드론 군무 스튜디오 · 시작하기', title:'화면 구성 알아보기', img: IMG + '0064.png', iw:55, cap:'그림 1. 드론 군무 스튜디오 화면',
+    head:['이름', '하는 일'], g:'30% 1fr',
+    rows:[
+      ['① 위쪽 메뉴 줄', '재생 · 저장 · 드론 추가 같은 주요 버튼이 모여 있어요.'],
+      ['② 동작 고르기', '이륙 · 이동 · LED 같은 동작을 골라 타임라인에 추가해요.'],
+      ['③ 무대', '드론이 나는 모습을 3D로 보여줘요. 위쪽 버튼으로 시점을 바꿔요.'],
+      ['④ 로그', '드론 상태와 안내 · 경고 메시지가 나와요.'],
+      ['⑤ 타임라인', '드론마다 한 줄! 동작 블록을 시간 순서대로 쌓아요.'],
+      ['⑥ 비상 버튼', '[🛬 전부 착륙]과 [🛑 비상정지]가 오른쪽 위에 있어요.']
+    ],
+    tip:'타임라인 위쪽 경계선을 끌어서 작업창 크기를 조절할 수 있어요.' },
+
+  { type:'detail', id:'swarm-1', theme:'swarm', no:1, crumb:'드론 군무 스튜디오 · 프로그램 1', title:'가상 드론 시뮬레이터 · 1대~5대', img: WEB + 'SWARM_0012.png',
+    text:'최소 1대에서 5대까지의 가상 드론을 추가하여, 드론을 회전시키고 좌표 이동, LED 변경을 실행하면서 군집 드론 환경을 만들어 보고 편집하거나 수정할 수 있습니다.',
+    tags:['#가상 드론 군무','#군무 제작·편집'] },
+  /* 📷 이미지 교체 (108페이지): [➕ 가상 드론] 버튼 + 타임라인에 쌓인 블록 */
+  { type:'manual', id:'swarm-1-m', theme:'swarm', crumb:'드론 군무 스튜디오 · 가상 드론 ①', title:'가상 드론 · 동작 쌓기', img: IMG + '0065.png', iw:40, cap:'그림 2. 타임라인에 쌓인 동작 블록',
+    steps:[
+      ['가상 드론 추가하기','위쪽의 [➕ 가상 드론]을 누르면 드론이 한 줄 생겨요. 최대 5대예요.'],
+      ['동작 고르기','왼쪽에서 동작을 누르면 타임라인에 블록으로 쌓여요. 먼저 [이륙]부터 시작해요!'],
+      ['드론 정하기','타임라인의 드론 이름을 누르면 그 드론에 추가돼요. [모든 드론에 한꺼번에 추가]를 체크하면 모두에게 추가돼요.'],
+      ['재생하기','[▶ 재생]을 누르면 위에서부터 블록이 차례로 실행돼요. 마지막엔 [착륙]을 꼭 넣어요.']
+    ],
+    tip:'블록을 누르면 왼쪽 아래 [선택한 블록]에서 값을 고칠 수 있어요.' },
+
+  /* 📷 이미지 교체 (109페이지): 왼쪽 [동작 고르기] 패널 (6개 동작) */
+  { type:'manual', id:'swarm-blocks', theme:'swarm', crumb:'드론 군무 스튜디오 · 가상 드론 ②', title:'동작 블록 알아보기', img: IMG + '0066.png', iw:50, cap:'그림 3. 동작 고르기 패널',
+    lead:'동작 블록은 6가지예요. 블록마다 숫자를 넣어 움직임을 정해요.',
+    head:['블록','하는 일'], g:'30% 1fr',
+    rows:[
+      ['이륙','땅에서 떠올라요. 높이(cm)를 정해요. (기본 100cm)'],
+      ['착륙','천천히 내려와요.'],
+      ['이동','앞뒤 · 좌우 · 위아래(cm)로 움직이고 회전(도)도 해요.'],
+      ['좌표 이동','X(좌우) · Y(높이) · Z(앞뒤) 좌표로 이동해요.'],
+      ['LED','드론의 LED 색을 바꿔요.'],
+      ['비행 패턴','여러 대가 V자 · 원 같은 대형을 만들어요.']
+    ],
+    tip:'이동과 좌표 이동은 [속도 단계]도 정할 수 있어요. 0이면 그대로예요.' },
+
+  /* 📷 이미지 교체 (110페이지): 비행 패턴 블록을 선택했을 때 모양 목록과 입력칸 */
+  { type:'manual', id:'swarm-pattern', theme:'swarm', crumb:'드론 군무 스튜디오 · 가상 드론 ③', title:'비행 패턴 · 대형 만들기', img: IMG + '0068.png', iw:50, cap:'그림 4. 비행 패턴 모양 고르기',
+    lead:'[비행 패턴] 블록을 만들고, 모양을 고르면 드론들이 그 대형으로 모여요.',
+    head:['모양','대형'], g:'42% 1fr',
+    rows:[
+      ['일렬 (가로) · 일렬 (세로)','한 줄로 나란히'],
+      ['V자 · 거꾸로 V자','기러기 편대처럼'],
+      ['삼각형 · 사각형 · 다이아몬드','도형으로 모여요'],
+      ['원 · 2줄','동그랗게 또는 두 줄로'],
+      ['십자 + · X자','가로세로 또는 대각선으로'],
+      ['물결 지그재그 · 계단','출렁이거나 비스듬하게']
+    ],
+    tip:'[간격] · [높이] · [중심 앞쪽] · [층 간격]은 cm 숫자로 고쳐서 대형의 크기를 조절해요.' },
+
+  { type:'detail', id:'swarm-2', theme:'swarm', no:2, crumb:'드론 군무 스튜디오 · 프로그램 2', title:'실제 드론 연결 시뮬레이터 · 1대~5대', img: IMG + '0067.png',
+    text:'시뮬레이터의 가상 드론 프로그램에 페어링된 실제 드론을 연결하고 조이스틱으로 조종합니다. 시뮬레이터 동작에 맞춰 드론을 회전시키고 좌표 이동 및 LED 변경을 실행하면서 군집 드론 환경을 만들어 보고 편집하거나 수정할 수 있습니다.',
+    tags:['#실제 드론 군무','#군무 제작·편집'] },
+  /* 📷 이미지 교체 (112페이지): [🔌 실제 드론(USB)] 연결 창 (드론 번호 + 포트 선택) */
+  { type:'manual', id:'swarm-2-m', theme:'swarm', crumb:'드론 군무 스튜디오 · 실제 드론 ①', title:'실제 드론 · USB 연결하기', img: IMG + '0069.png', iw:40, cap:'그림 5. 드론 번호와 포트(COM) 고르기',
+    steps:[
+      ['준비하기','조이스틱을 USB 케이블로 PC에 꽂고 전원을 켜요. \n조이스틱과 드론은 미리 페어링(연결)되어 있어야 해요.'],
+      ['가상 드론 바꾸기','가상 드론 번호 중 하나를 선택하고  위쪽의 [🔌 실제 드론(USB)]을 눌러요'],
+      ['실제 드론 (USB) 클릭','① [USB 포트 고르기]을 누르고, ② 포트(COM)를 골라요.'],
+      ['드론 연결 확인','정상적으로 연결이 되면, 가상 드론이 아니라, 배터리 표시가 생겨요'],
+      
+    ],
+    tip:'5개의 페어링 된 조종기를 PC에 연결 할 수 있다면, 실제 드론도 가상 드론과 합쳐서 최대 5대까지 연결할 수 있어요.' },
+
+  /* 📷 이미지 교체 (113페이지): 재생 전 안전 확인 창 + 위쪽 [전부 착륙] [비상정지] */
+  { type:'manual', id:'swarm-safe', theme:'swarm', crumb:'드론 군무 스튜디오 · 실제 드론 ②', title:'실제 드론 · 안전하게 날리기', img: IMG + '0070.png', iw:40, cap:'그림 6. 재생 전 확인 창과 비상 버튼 안내',
+    steps:[
+      ['먼저 가상으로 연습','가상 드론으로 동선을 충분히 확인한 뒤 실제 드론으로 바꿔요.'],
+      ['주변 확인하기','재생하면 [주변에 사람 · 물건이 없는지 확인했나요?] 창이 떠요. \n확인한 뒤에 눌러요.'],
+      ['문제가 생기면','[🛬 전부 착륙]을 누르면 모든 드론이 내려와요.\n 위험할 땐 [🛑 비상정지]로 멈춰요.'],
+      ['연결 · 배터리 확인','배터리 아이콘 우측에 ⓘ를 눌러,스크롤 하단의 [빨강][초록] 등의 버튼으로 연결된 드론의 LED를 바꿔서 연결을 확인합니다. 배터리도 확인해요.']
+    ],
+    tip:'드론 상태가 이상하면 조종을 멈추고 로그에 이유를 알려 줘요. 로그를 꼭 확인해요!' },
+
+  /* 📷 이미지 교체 (114페이지): [🎆 군집 비행 예제] 메뉴 */
+  { type:'manual', id:'swarm-extra', theme:'swarm', crumb:'드론 군무 스튜디오 · 더 알아보기', title:'예제 · 저장 · 단축키', img: IMG + '0071.png', iw:50, cap:'그림 7. 군집 비행 예제 메뉴',
+    head:['기능','하는 일'], g:'34% 1fr',
+    rows:[
+      ['군집 비행 예제','30초 · 1분 · 2분 예제를 불러와요. (V자 편대, 대형 변신 쇼 등)'],
+      ['저장 · 불러오기','만든 군무를 파일로 저장하고 다시 불러와요.'],
+      ['드론 전부 보이게','무대에서 모든 드론이 한눈에 보이도록 맞춰 줘요.'],
+      ['감상','내가 만든 군무를 크게 구경해요.'],
+      ['Ctrl+C · Ctrl+V','복사 · 붙여넣기 (재생바 위치에 붙어요)'],
+      ['Ctrl+D · Delete','바로 뒤에 복제 · 삭제']
+    ],
+    tip:'예제를 불러오면 지금 만든 블록이 예제로 바뀌어요. 먼저 [💾 저장]해 두세요!' },
+
+  /* 📷 이미지 교체 (115페이지): 드론 3~5대가 연결된 타임라인 (드론마다 색이 다른 줄 + ⓘ · ✕ 버튼) */
+  { type:'manual', id:'swarm-multi', theme:'swarm', crumb:'드론 군무 스튜디오 · 실제 드론 ③', title:'실제 드론 1대~5대 연결하기', img: IMG + '0072.png', iw:30, cap:'그림 8. 배터리 아이콘 우측 ⓘ 를 누르면 나오는 상태창 ',
+    lead:'스튜디오는 실제 드론을 1대부터 최대 5대까지 한꺼번에 연결해서 군무를 만드는 프로그램이에요.',
+    head:['알아두기','설명'], g:'30% 1fr',
+    rows:[
+      ['연결 상태 확인 (1) ','정상적으로 연결 되었다면, 정상/오류 패킷 부분에 숫자가 계속 변해요'],
+      ['드론 1대 = 장치 1세트','드론 한 대마다 조이스틱 한 개와 USB 포트 하나가 필요해요.'],
+      ['ⓘ 세부 정보','연결 된 드론의 LED · 배터리 값 등을 보거나, 움직임 보정 등을 할 수 있어요.'],
+      ['연결 상태 확인 (2)','[빨강][초록]등의 버튼을 누르면, 조이스틱과 연결 된 드론 LED가 색상이 변해요'],
+      ['가상 드론과 섞기','실제 드론 2대 + 가상 드론 3대처럼 함께 쓸 수 있어요.'],
+     
+      ['ⓧ 연결 해제 버튼  ','날고 있는 드론은 먼저 착륙시킬지 물어봐요.']
+    ],
+    tip:'연결이 끊기면 로그와 알림으로 알려 주고 재생이 멈춰요.' },
+
+  /* 📷 이미지 교체 (116페이지): 드론끼리 가까울 때 타임라인에 표시되는 경고 + 재생 전 확인 창의 ⚠ 목록 */
+  { type:'manual', id:'swarm-multi-safe', theme:'swarm', crumb:'드론 군무 스튜디오 · 실제 드론 ④', title:'여러 대가 함께 날 때 주의할 점', img: IMG + '0073.png', iw:44, cap:'그림 9. 드론끼리 너무 가까울 때의 경고',
+    steps:[
+      ['드론 간격 지키기','두 드론이 160cm 안으로 가까워지는 구간은 타임라인에 표시돼요. 바람에 밀리면 부딪힐 수 있어요.'],
+      ['높이 확인하기','170cm보다 높이 날면 고도 센서 보정이 꺼져요. 높이는 이보다 낮게 정해요.'],
+      ['회전 속도 보기','회전이 너무 빠르면 재생 전 확인 창에서 알려 줘요.'],
+      ['출발 자리 정하기','출발한 자리가 (0, 0, 0)이에요. 이륙 블록으로 드론마다 출발 자리를 정해요.']
+    ],
+    tip:'재생 전 확인 창의 목록을 꼭 읽어 보고, 문제가 있으면 블록을 고친 뒤에 날려요.' },
+
+  /* ================================================================
+     117~121페이지: 드론 군무 시뮬레이터 (가상 대규모 군집)  ※ 2페이지(펼침면) 단위
+     117 소개 | 118 화면 구성
+     119~120 대규모 군집 | 121~122 속도·색상·모양 | 123~124 코드 · 그림 동작
+     125~126 음악 싱크 | 127~128 전체화면 감상 | 129 배경 · 저장
+     사진 번호: 0022~0029
+     ================================================================ */
+  { type:'sim', id:'swarm-sim', theme:'swarm', no:4, title:'드론 군무 시뮬레이터', tag:'수많은 드론이 만드는\n환상적인 군무!', img: WEB + 'SWARM_0001.png',
     text:'최소 20대부터 수천 대의 드론까지,\n직접 군무를 만들고 편집하며,\n음악과 함께 멋진 공연을 연출할 수 있습니다.',
     section:'주요 프로그램', cols:2, numbered:true,
     cards:[
@@ -725,27 +1560,116 @@ cards:[
     ],
     button:{ label:'시작하기', url:SIM.swarmVirtual } },
 
-  /* 47~52페이지: 드론 군무 스튜디오·시뮬레이터 프로그램 소개 */
-  { type:'detail', id:'swarm-1', theme:'swarm', no:1, crumb:'드론 군무 스튜디오 · 프로그램 1', title:'가상 드론 시뮬레이터 · 1대~5대', img: WEB + 'SWARM_0012.png',
-    text:'최소 1대에서 5대까지의 가상 드론을 추가하여, 드론을 회전시키고 좌표 이동, LED 변경을 실행하면서 군집 드론 환경을 만들어 보고 편집하거나 수정할 수 있습니다.',
-    tags:['#가상 드론 군무','#군무 제작·편집'] },
-  { type:'detail', id:'swarm-2', theme:'swarm', no:2, crumb:'드론 군무 스튜디오 · 프로그램 2', title:'실제 드론 연결 시뮬레이터 · 1대~5대', img: WEB + 'SWARM_0013.png',
-    text:'시뮬레이터의 가상 드론 프로그램에 페어링된 실제 드론을 연결하고 조이스틱으로 조종합니다. 시뮬레이터 동작에 맞춰 드론을 회전시키고 좌표 이동 및 LED 변경을 실행하면서 군집 드론 환경을 만들어 보고 편집하거나 수정할 수 있습니다.',
-    tags:['#실제 드론 군무','#군무 제작·편집'] },
+  /* 📷 이미지 교체 (118페이지): 시뮬레이터 전체 화면 (①~⑥ 번호를 그림 위에 표시) */
+  { type:'manual', id:'swarm-sim-screen', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 시작하기', title:'화면 구성 알아보기', img: IMG + '0074.png', iw:56, cap:'그림 8. 드론 군무 시뮬레이터 화면',
+    head:['이름', '하는 일'], g:'30% 1fr',
+    rows:[
+      ['① 위쪽 메뉴 줄', '노래 · 저장 · 재생 · BPM · 드론 수를 정해요.'],
+      ['② 동작 라이브러리', '하트 · 별 · 불꽃놀이 같은 모양 동작이 모여 있어요.'],
+      ['③ 무대', '드론 군무가 3D로 펼쳐져요. 시점 및 배경을 바꿀 수 있어요.'],
+      ['④ 선택한 동작', '고른 동작의 색 · 크기 · 회전을 고쳐요.'],
+      ['⑤ 타임라인', '노래 파형 아래에 동작 블록을 쌓아요.'],
+      ['⑥ 감상 모드', '전체화면으로 공연을 관람해요.']
+    ],
+    tip:'무대의 [정면] · [위에서] · [옆에서] 버튼으로 시점을 바꾸고, [🎯]를 누르면 시점이 처음으로 돌아가요.' },
+
   { type:'detail', id:'swarm-3', theme:'swarm', no:1, crumb:'드론 군무 시뮬레이터 · 프로그램 1', title:'대규모 군집 편대 · 최소 20대~수천 대', img: WEB + 'SWARM_0002.png',
     text:'최소 20대의 드론부터 수천 대의 드론까지, 프로그램을 통하여 드론의 군무를 직접 만들어보고 편집하거나 수정할 수 있습니다.',
     tags:['#20~수천 대 드론','#군무 제작·편집'] },
+  /* 📷 이미지 교체 (120페이지): 왼쪽 [동작 라이브러리] + 위쪽 [드론 수] 슬라이더 */
+  { type:'manual', id:'swarm-3-m', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 대규모 군집', title:'동작 라이브러리 · 군무 쌓기', img: IMG + '0075.png', iw:38, cap:'그림 9. 드론의 갯수에 따른 시각적 변화',
+    lead:'하트 · 별 · 불꽃놀이 · 나비 등 20여 가지 동작이 있어요.',
+    steps:[
+     
+      ['동작 추가하기','라이브러리에서 [＋ 추가]를 누르면 타임라인에 블록이 생겨요. 먼저 [이륙]부터!'],
+      ['이어서 쌓기','하트 → 별 → 불꽃놀이처럼 원하는 순서로 쌓고, 마지막은 [착륙]이에요.'],
+      ['재생하기','[▶] 버튼이나 스페이스바로 재생해요.'],
+      ['드론 수 정하기','도형이 잘 안보이면, 위쪽 [드론] 슬라이더로 20~5000대를 조절해요.'] 
+   ],
+    tip:'처음에는 100대로 시작하고, 완성한 뒤에 드론 수를 늘려 보세요.' },
+
   { type:'detail', id:'swarm-4', theme:'swarm', no:2, crumb:'드론 군무 시뮬레이터 · 프로그램 2', title:'드론 속도 · 색상 · 모양 정밀 조절', img: WEB + 'SWARM_0003.png',
     text:'드론의 비행 속도와 다채로운 LED 색상, 입체적인 대형 모양 등을 세밀하게 조절하며 나만의 군무를 디자인합니다.',
     tags:['#속도 제어','#LED 색상','#입체 대형 모양'] },
+  /* 📷 이미지 교체 (122페이지): 오른쪽 [선택한 동작] 패널 */
+  { type:'manual', id:'swarm-4-m', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 속도 · 색상 · 모양', title:'선택한 동작 · 값 조절하기', img: IMG + '0076.png', iw:44, cap:'그림 10. 선택한 동작 패널',
+    head:['항목','하는 일'], g:'32% 1fr',
+    rows:[
+      ['드론 이동 속도','위쪽 슬라이더로 4~30m/s까지 정해요.'],
+      ['재생 시작 · 블록 길이','동작이 시작하는 시간과 길이(초)예요.'],
+      ['자리 잡는 시간','이 시간 동안은 불을 끄고 자리만 잡아요. [지금 맞추기]를 누르면 알아서 계산해요.'],
+      ['색','단색 · 무지개 · 색상 코드(부분별 색)'],
+      ['시작 · 끝 크기','0.3~2배로 모양이 커지거나 작아져요.'],
+      ['세로축 회전 · 시작 각도','1 = 동작 동안 한 바퀴예요. 각도는 0 정면 · 90 옆 · 180 뒤예요.'],
+      ['LED 타이밍','불 켜짐 · 켜지는 시간 · 끝나기 전 꺼짐을 정해요.']
+    ],
+    tip:'타임라인에서 동작을 먼저 눌러야 이 패널에서 고칠 수 있어요.' },
+
+  /* 📷 이미지 교체 (123페이지): [모양 코드 수정] 창 */
+  { type:'manual', id:'swarm-code', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 모양 만들기 ①', title:'코드로 나만의 모양 만들기', img: IMG + '0077.png', iw:52, cap:'그림 11. 모양 코드 수정 창',
+    lead:'동작을 고르고 [모양 코드 수정]을 눌러요. 코드를 고치면 무대에서 바로 미리 볼 수 있어요.',
+    head:['글자','뜻'], g:'22% 1fr',
+    rows:[
+      ['i','드론 번호예요.'],
+      ['n','드론의 전체 수예요.'],
+      ['t · u','동작 안에서 흐른 시간(초) · 진행도(0~1)예요.'],
+      ['return','[x, y, z] 위치를 돌려줘요. y는 높이(m)이고 땅은 -12예요.']
+    ],
+    tip:'a = i / n * 2 * PI 처럼 드론마다 각도를 다르게 주면 원 모양으로 늘어서요!' },
+
+  /* 📷 이미지 교체 (124페이지): [🖼 그림 편집] 창 (칸 · 붓 · 미리보기) */
+  { type:'manual', id:'swarm-pixel', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 모양 만들기 ②', title:'그림 동작 · 픽셀이 드론이 돼요', img: IMG + '0078.png', iw:50, cap:'그림 12. 그림 편집 창',
+    steps:[
+      ['칸 수 고르기','12 · 16 · 20 · 24 · 32 · 48 · 64칸 중에서 골라요. 칸이 많을수록 드론이 많이 필요해요.'],
+      ['그림 그리기','색과 붓 크기를 골라 칠하거나 [🖼 이미지 불러오기]로 그림을 가져와요. [예시: 깜빡이는 스마일]도 있어요.'],
+      ['여러 장 만들기','그림을 여러 장 만들면 차례로 바뀌어요. 바뀌는 속도(장/초)를 정해요.'],
+      ['드론 수 맞추기','[점 수에 드론 수 맞추기]를 누르고 [적용]을 눌러요.']
+    ],
+    tip:'[흰 배경 지우기]를 켜면 흰색 부분에는 드론이 생기지 않아요.' },
+
   { type:'detail', id:'swarm-5', theme:'swarm', no:3, crumb:'드론 군무 시뮬레이터 · 프로그램 3', title:'음악에 알맞은 동작 군무 연출', img: WEB + 'SWARM_0004.png',
     text:'배경 음악의 리듬과 분위기에 알맞은 동작과 대형 전환을 배치하여 완성도 높은 드론 라이트쇼를 만듭니다.',
     tags:['#음악 비트 싱크','#맞춤형 동작 연출'] },
+  /* 📷 이미지 교체 (126페이지): 위쪽 노래 · BPM 줄 + 노래 파형이 보이는 타임라인 */
+  { type:'manual', id:'swarm-5-m', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 음악 싱크', title:'음악에 맞춰 동작 배치하기', img: IMG + '0079.png', iw:40, cap:'그림 13. 노래 파형과 타임라인',
+    steps:[
+      ['노래 고르기','위쪽 노래 상자에서 고르거나 [🎵 곡 추가]로 내 음악을 불러와요.'],
+      ['BPM 맞추기','BPM(40~220)을 노래에 맞추고 [박자 눈금에 맞추기]를 켜면 블록이 박자에 딱 붙어요.'],
+      ['블록 옮기기','블록을 끌어서 옮기고, 오른쪽 끝을 끌어서 길이를 조절해요. [확대]로 눈금을 크게 볼 수 있어요.'],
+      ['원하는 곳부터 듣기','눈금을 누르면 그 자리로 이동해요. [초] 칸에 숫자를 넣고 [초부터 재생]도 돼요.']
+    ],
+    tip:'파형이 크게 튀는 곳에 불꽃놀이 같은 큰 동작을 놓아 보세요!' },
+
   { type:'detail', id:'swarm-6', theme:'swarm', no:4, crumb:'드론 군무 시뮬레이터 · 프로그램 4', title:'전체화면 모드 & 배경 전환 관람', img: WEB + 'SWARM_0005.png',
     text:'전체화면 모드로 전환하고 다양한 배경을 바꿔가며 내가 직접 만든 드론 군무를 실감 나게 관람할 수 있습니다.',
     tags:['#전체화면 모드','#배경 무대 전환','#군무 관람'] },
+  /* 📷 이미지 교체 (128페이지): 감상 모드 화면과 아래쪽 버튼 줄 */
+  { type:'manual', id:'swarm-6-m', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 전체화면 관람', title:'감상 모드 · 관람하기', img: IMG + '0080.png', iw:60, cap:'그림 14. 감상 모드 화면',
+    lead:'위쪽의 [🎬 감상 모드]를 누르면 전체화면으로 바뀌어요.',
+    head:['버튼','하는 일'], g:'34% 1fr',
+    rows:[
+      ['▶ 재생','군무를 재생하고 멈춰요.'],
+      ['자동 회전','카메라가 군무 주위를 천천히 돌아요.'],
+      ['－ · ＋','화면을 멀리 · 가까이 봐요.'],
+      ['새 창으로 열기','전체화면이 막힌 창에서는 새 창으로 열어요.'],
+      ['나가기','감상 모드를 끝내요.']
+    ],
+    tip:'감상 모드에서도 화면을 끌어서 보는 각도를 바꿀 수 있어요.' },
 
-  /* 53페이지: 로고 (뒷표지) */
+  /* 📷 이미지 교체 (129페이지): 배경 선택 상자 + [🔊 환호 소리] 버튼 */
+  { type:'manual', id:'swarm-bg', theme:'swarm', crumb:'드론 군무 시뮬레이터 · 마무리', title:'배경 · 저장하기', img: IMG + '0081.png', iw:50, cap:'그림 15. 배경 선택과 환호 소리',
+    head:['기능','하는 일'], g:'34% 1fr',
+    rows:[
+      ['배경 고르기','기본 하늘 · 광안리 · DDP · 롯데월드타워 · 여의도 · 페스티벌 축제장 중에서 골라요.'],
+      ['환호 소리','공연이 끝날 때 나는 환호 소리를 켜고 꺼요.'],
+      ['저장 · 불러오기','만든 군무를 파일로 저장하고 다시 불러와요.'],
+      ['↶ · ↷','방금 한 일을 되돌리거나 다시 해요.'],
+      ['▼ 메뉴','왼쪽 위 이름을 누르면 드론 군무 스튜디오로 이동해요.']
+    ],
+    tip:'완성한 군무는 꼭 [💾 저장]해 두고, 감상 모드에서 친구들에게 보여 주세요!' },
+
+
+  /* 130페이지: 로고 (뒷표지) */
   { type:'back', logo: LOGO }
 ];
 /* ================================================================
@@ -753,8 +1677,26 @@ cards:[
    ================================================================ */
 
 const $ = id => document.getElementById(id);
+/* ===== 아이콘 (파일 안에 내장 · 인터넷 연결이 없어도 보여요) =====
+   <i class="fa-solid fa-이름"></i> 을 쓰면 아래 그림으로 자동으로 바뀝니다 */
+const FA = {"ban":["0 0 512 512","M367.2 412.5 99.5 144.8C77.1 176.2 64 214.6 64 256c0 106 86 192 192 192 41.5 0 79.9-13.1 111.2-35.5m45.3-45.3C434.9 335.8 448 297.4 448 256c0-106-86-192-192-192-41.5 0-79.9 13.1-111.2 35.5zM0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0"],"bars":["0 0 448 512","M0 96c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32m448 160c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32"],"binoculars":["0 0 512 512","M128 32h32c17.7 0 32 14.3 32 32v32H96V64c0-17.7 14.3-32 32-32m64 96v320c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32v-59.1c0-34.6 9.4-68.6 27.2-98.3C40.9 267.8 49.7 242.4 53 216l7.5-60c2-16 15.6-28 31.8-28h99.8zm227.8 0c16.1 0 29.8 12 31.8 28l7.4 60c3.3 26.4 12.1 51.8 25.8 74.6 17.8 29.7 27.2 63.7 27.2 98.3V448c0 17.7-14.3 32-32 32H352c-17.7 0-32-14.3-32-32V128zM320 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32v32h-96zm-32 64v160h-64V128z"],"book-open":["0 0 512 512","M256 141.3v309.3l.5-.2A449 449 0 0 1 428.8 416H448V96h-19.2c-42.2 0-84.1 8.4-123.1 24.6-16.8 7-33.4 13.9-49.7 20.7m-25.1-79.8L256 72l25.1-10.5C327.9 42 378.1 32 428.8 32H464c26.5 0 48 21.5 48 48v352c0 26.5-21.5 48-48 48h-35.2c-50.7 0-100.9 10-147.7 29.5l-12.8 5.3c-7.9 3.3-16.7 3.3-24.6 0l-12.8-5.3C184.1 490 133.9 480 83.2 480H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h35.2c50.7 0 100.9 10 147.7 29.5"],"border-all":["0 0 448 512","M384 96v128H256V96zm0 192v128H256V288zm-192-64H64V96h128zM64 288h128v128H64zm0-256C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64z"],"box":["0 0 448 512","m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"],"brain":["0 0 512 512","M120 56c0-30.9 25.1-56 56-56h24c17.7 0 32 14.3 32 32v448c0 17.7-14.3 32-32 32h-32c-29.8 0-54.9-20.4-62-48h-2c-44.2 0-80-35.8-80-80 0-18 6-34.6 16-48-19.4-14.6-32-37.8-32-64 0-30.9 17.6-57.8 43.2-71.1-7.1-12-11.2-26-11.2-40.9 0-44.2 35.8-80 80-80zm272 0v24c44.2 0 80 35.8 80 80 0 15-4.1 29-11.2 40.9C486.5 214.2 504 241 504 272c0 26.2-12.6 49.4-32 64 10 13.4 16 30 16 48 0 44.2-35.8 80-80 80h-2c-7.1 27.6-32.2 48-62 48h-32c-17.7 0-32-14.3-32-32V32c0-17.7 14.3-32 32-32h24c30.9 0 56 25.1 56 56"],"bridge":["0 0 512 512","M32 32C14.3 32 0 46.3 0 64s14.3 32 32 32h8v64H0v112c37.6 9.4 64 43.2 64 82v94c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-64c0-53 43-96 96-96s96 43 96 96v64c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32v-94c0-38.8 26.4-72.6 64-82V160h-40V96h8c17.7 0 32-14.3 32-32s-14.3-32-32-32zm392 64v64h-80V96zm-128 0v64h-80V96zM88 96h80v64H88z"],"bullseye":["0 0 512 512","M448 256a192 192 0 1 0-384 0 192 192 0 1 0 384 0M0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0m256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160m0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288m-32 144a32 32 0 1 1 64 0 32 32 0 1 1-64 0"],"burst":["0 0 512 512","M37.6 4.2C28-2.3 15.2-1.1 7 7s-9.3 21-2.8 30.6l112 163.3-99.6 32.3C6.7 236.4 0 245.6 0 256s6.7 19.6 16.6 22.8l103.1 33.4-52.9 100.6c-4.9 9.3-3.2 20.7 4.3 28.1s18.8 9.2 28.1 4.3l100.6-52.9 33.4 103.1c3.2 9.9 12.4 16.6 22.8 16.6s19.6-6.7 22.8-16.6l33.4-103.1 100.6 52.9c9.3 4.9 20.7 3.2 28.1-4.3s9.2-18.8 4.3-28.1l-52.9-100.6 103.1-33.4c9.9-3.2 16.6-12.4 16.6-22.8s-6.7-19.6-16.6-22.8l-106.5-34.5 25.7-70.4c3.2-8.8 1-18.6-5.6-25.2s-16.4-8.8-25.2-5.6l-70.4 25.7-34.5-106.5C275.6 6.7 266.4 0 256 0s-19.6 6.7-22.8 16.6l-32.3 99.6z"],"car":["0 0 512 512","M135.2 117.4 109.1 192h293.8l-26.1-74.6c-4.5-12.8-16.6-21.4-30.2-21.4H165.4c-13.6 0-25.7 8.6-30.2 21.4m-95.6 79.4L74.8 96.3C88.3 57.8 124.6 32 165.4 32h181.2c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2v192c0 17.7-14.3 32-32 32h-32c-17.7 0-32-14.3-32-32v-32H96v32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256c0-26.7 16.4-49.6 39.6-59.2M128 304a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"],"chart-line":["0 0 512 512","M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64v336c0 44.2 35.8 80 80 80h400c17.7 0 32-14.3 32-32s-14.3-32-32-32H80c-8.8 0-16-7.2-16-16zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.3c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l73.4-73.4 57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"],"circle-check":["0 0 512 512","M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512m118-366.3c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8l135.9-187c7.8-10.7 5.4-25.7-5.3-33.5"],"circle-nodes":["0 0 512 512","M418.4 157.9c35.3-8.3 61.6-40 61.6-77.9 0-44.2-35.8-80-80-80-43.4 0-78.7 34.5-80 77.5l-183.8 73.6C121.7 136.8 101.9 128 80 128c-44.2 0-80 35.8-80 80s35.8 80 80 80c12.2 0 23.8-2.7 34.1-7.6l145.6 127.4c-2.4 7.6-3.7 15.8-3.7 24.2 0 44.2 35.8 80 80 80s80-35.8 80-80c0-27.7-14-52.1-35.4-66.4zm-262.1 74.3c2.2-6.9 3.5-14.2 3.7-21.7L343.8 137c3.6 3.5 7.4 6.7 11.6 9.5l-37.8 207.6c-5.5 1.3-10.8 3.1-15.8 5.5z"],"city":["0 0 576 512","M320 0c-35.3 0-64 28.7-64 64v32h-48V24c0-13.3-10.7-24-24-24s-24 10.7-24 24v72H96V24C96 10.7 85.3 0 72 0S48 10.7 48 24v74c-27.6 7.1-48 32.2-48 62v288c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64h-64V64c0-35.3-28.7-64-64-64zm64 112v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-16 80c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm16 112v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m112-16c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zm-240 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-16-112c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16zM128 304v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16m-16-112c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16z"],"clipboard-list":["0 0 384 512","M311.4 32h8.6c35.3 0 64 28.7 64 64v352c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96c0-35.3 28.7-64 64-64h8.6c11-19.1 31.7-32 55.4-32h128c23.7 0 44.4 12.9 55.4 32M248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24H136c-13.3 0-24 10.7-24 24s10.7 24 24 24zM128 256a32 32 0 1 0-64 0 32 32 0 1 0 64 0m32 0c0 13.3 10.7 24 24 24h112c13.3 0 24-10.7 24-24s-10.7-24-24-24H184c-13.3 0-24 10.7-24 24m0 128c0 13.3 10.7 24 24 24h112c13.3 0 24-10.7 24-24s-10.7-24-24-24H184c-13.3 0-24 10.7-24 24m-64 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64"],"clone":["0 0 512 512","M288 448H64V224h48v-64H64c-35.3 0-64 28.7-64 64v224c0 35.3 28.7 64 64 64h224c35.3 0 64-28.7 64-64v-48h-64zm-64-96h224c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H224c-35.3 0-64 28.7-64 64v224c0 35.3 28.7 64 64 64"],"code":["0 0 576 512","M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z"],"cubes":["0 0 512 512","M284-1.3c-17.3-10-38.7-10-56 0l-84.2 48.6c-17.3 10-28 28.5-28 48.5v101.9l-88.3 51c-17.3 10-28 28.5-28 48.5v97.3c0 20 10.7 38.5 28 48.5l84.3 48.6c17.3 10 38.7 10 56 0l88.3-51 88.3 51c17.3 10 38.7 10 56 0l84.1-48.6c17.3-10 28-28.5 28-48.5v-97.3c0-20-10.7-38.5-28-48.5l-88.3-51V95.8c0-20-10.7-38.5-28-48.5zm-52 293.9v106.5l-88.3 51c-1.2.7-2.6 1.1-4 1.1V345.9zm231.4.6c.7 1.2 1.1 2.6 1.1 4v97.3c0 2.9-1.5 5.5-4 6.9L376.2 450c-1.2.7-2.6 1.1-4 1.1V345.8zM348.3 95.8v101.9L256 251V144.5l91.2-52.6c.7 1.2 1.1 2.6 1.1 4z"],"display":["0 0 512 512","M448 96v256H64V96zM64 32C28.7 32 0 60.7 0 96v256c0 35.3 28.7 64 64 64h144l-16 48h-72c-13.3 0-24 10.7-24 24s10.7 24 24 24h272c13.3 0 24-10.7 24-24s-10.7-24-24-24h-72l-16-48h144c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64z"],"download":["0 0 448 512","M256 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v210.7l-41.4-41.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 242.7zM64 320c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64v-32c0-35.3-28.7-64-64-64h-46.9l-56.6 56.6c-31.2 31.2-81.9 31.2-113.1 0L110.9 320zm304 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48"],"envelope":["0 0 512 512","M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"],"eye":["0 0 576 512","M288 32c-80.8 0-145.5 36.8-192.6 80.6-46.8 43.5-78.1 95.4-93 131.1-3.3 7.9-3.3 16.7 0 24.6 14.9 35.7 46.2 87.7 93 131.1C142.5 443.1 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1C433.5 68.9 368.8 32 288 32M144 256a144 144 0 1 1 288 0 144 144 0 1 1-288 0m144-64c0 35.3-28.7 64-64 64-11.5 0-22.3-3-31.7-8.4-1 10.9-.1 22.1 2.9 33.2 13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-12.2-45.7-55.5-74.8-101.1-70.8 5.3 9.3 8.4 20.1 8.4 31.7"],"film":["0 0 448 512","M0 96c0-35.3 28.7-64 64-64h320c35.3 0 64 28.7 64 64v320c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm48 272v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m304-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM48 240v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m304-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM48 112v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m304-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16z"],"fire":["0 0 448 512","M160.5-26.4c9.3-7.8 23-7.5 31.9.9 12.3 11.6 23.3 24.4 33.9 37.4 13.5 16.5 29.7 38.3 45.3 64.2 5.2-6.8 10-12.8 14.2-17.9 1.1-1.3 2.2-2.7 3.3-4.1C297 44.3 306.8 32 319.9 32c13.4 0 22.8 11.9 30.8 22.1q1.95 2.55 3.9 4.8c10.3 12.4 24 30.3 37.7 52.4 27.2 43.9 55.6 106.4 55.6 176.6 0 123.7-100.3 224-224 224S0 411.7 0 288c0-91.1 41.1-170 80.5-225 19.9-27.7 39.7-49.9 54.6-65.1 8.2-8.4 16.5-16.7 25.5-24.2zM225.7 416c25.3 0 47.7-7 68.8-21 42.1-29.4 53.4-88.2 28.1-134.4-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5-17.3-22.1-49.1-62.4-65.3-83-5.4-6.9-15.2-8-21.5-1.9-18.3 17.8-51.5 56.8-51.5 104.3 0 68.6 50.6 109.2 113.7 109.2z"],"floppy-disk":["0 0 448 512","M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V173.3c0-17-6.7-33.3-18.7-45.3L352 50.7c-12-12-28.3-18.7-45.3-18.7zm32 96c0-17.7 14.3-32 32-32h160c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32H128c-17.7 0-32-14.3-32-32zm128 160a64 64 0 1 1 0 128 64 64 0 1 1 0-128"],"gamepad":["0 0 640 512","M448 64c106 0 192 86 192 192s-86 192-192 192H192C86 448 0 362 0 256S86 64 192 64zM192 176c-13.3 0-24 10.7-24 24v32h-32c-13.3 0-24 10.7-24 24s10.7 24 24 24h32v32c0 13.3 10.7 24 24 24s24-10.7 24-24v-32h32c13.3 0 24-10.7 24-24s-10.7-24-24-24h-32v-32c0-13.3-10.7-24-24-24m240 96a32 32 0 1 0 0 64 32 32 0 1 0 0-64m64-96a32 32 0 1 0 0 64 32 32 0 1 0 0-64"],"gear":["0 0 512 512","M195.1 9.5c3-14.8 16.1-25.5 31.3-25.5h59.8c15.2 0 28.3 10.7 31.3 25.5l14.5 70c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9L477 417.9c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5h-59.8c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8l-68.1 22.5c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7l-53.4-47.5C.9 175.7-1.7 159 5.8 145.9l29.9-51.8c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8zM256.3 336a80 80 0 1 0-.6-160 80 80 0 1 0 .6 160"],"graduation-cap":["0 0 576 512","m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"],"hand":["0 0 512 512","M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v208c0 8.8-7.2 16-16 16s-16-7.2-16-16V64c0-17.7-14.3-32-32-32s-32 14.3-32 32v272c0 1.5 0 3.1.1 4.6L67.6 283c-16-15.2-41.3-14.6-56.6 1.4s-14.6 41.3 1.4 56.6l112.4 107c43.1 41.1 100.4 64 160 64H304c97.2 0 176-78.8 176-176V128c0-17.7-14.3-32-32-32s-32 14.3-32 32v112c0 8.8-7.2 16-16 16s-16-7.2-16-16V64c0-17.7-14.3-32-32-32s-32 14.3-32 32v176c0 8.8-7.2 16-16 16s-16-7.2-16-16z"],"hand-point-right":["0 0 512 512","M480 96c17.7 0 32 14.3 32 32s-14.3 32-32 32H272V96zM320 288c17.7 0 32 14.3 32 32s-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32s14.3-32 32-32zm64-64c0 17.7-14.3 32-32 32h-48c-17.7 0-32-14.3-32-32s14.3-32 32-32h48c17.7 0 32 14.3 32 32m-96 160c17.7 0 32 14.3 32 32s-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32s14.3-32 32-32zm-88-96h.6c-5.4 9.4-8.6 20.3-8.6 32 0 13.2 4 25.4 10.8 35.6-24.9 8.7-42.8 32.5-42.8 60.4 0 11.7 3.1 22.6 8.6 32H160C71.6 448 0 376.4 0 288v-61.7c0-42.4 16.9-83.1 46.9-113.1l11.6-11.6C82.5 77.5 115.1 64 149 64h27c35.3 0 64 28.7 64 64v88c0 22.1-17.9 40-40 40s-40-17.9-40-40v-56c0-8.8-7.2-16-16-16s-16 7.2-16 16v56c0 39.8 32.2 72 72 72"],"helicopter":["0 0 576 512","M176 32c-13.3 0-24 10.7-24 24s10.7 24 24 24h152v48H107.2L74.4 88.6C69.9 83.2 63.1 80 56 80H24c-8.3 0-16 4.3-20.4 11.4s-4.8 15.9-1.1 23.4l48 96C54.6 218.9 62.9 224 72 224h107.8l104 143.1c15.1 20.7 39.1 32.9 64.7 32.9H424c75.1 0 136-60.9 136-136s-60.9-136-136-136h-48V80h152c13.3 0 24-10.7 24-24s-10.7-24-24-24zm200 160h48c39.8 0 72 32.2 72 72s-32.2 72-72 72h-48zm176 224c-13.3 0-24 10.7-24 24 0 4.4-3.6 8-8 8H248c-13.3 0-24 10.7-24 24s10.7 24 24 24h272c30.9 0 56-25.1 56-56 0-13.3-10.7-24-24-24"],"house":["0 0 512 512","M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"],"image":["0 0 448 512","M64 80c-8.8 0-16 7.2-16 16v320c0 8.8 7.2 16 16 16h320c8.8 0 16-7.2 16-16V96c0-8.8-7.2-16-16-16zM0 96c0-35.3 28.7-64 64-64h320c35.3 0 64 28.7 64 64v320c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm128 32a32 32 0 1 1 0 64 32 32 0 1 1 0-64m136 72c8.5 0 16.4 4.5 20.7 11.8l80 136c4.4 7.4 4.4 16.6.1 24.1S352.6 384 344 384H104c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l17.2 24.6 46.5-79c4.3-7.3 12.2-11.8 20.7-11.8z"],"keyboard":["0 0 576 512","M64 112c-8.8 0-16 7.2-16 16v256c0 8.8 7.2 16 16 16h448c8.8 0 16-7.2 16-16V128c0-8.8-7.2-16-16-16zM0 128c0-35.3 28.7-64 64-64h448c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm176 192h224c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16m-72-72c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16zm16-96h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16m64 96c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16zm16-96h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16m64 96c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16zm16-96h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16m64 96c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16zm16-96h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16m64 96c0-8.8 7.2-16 16-16h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16zm16-96h16c8.8 0 16 7.2 16 16v16c0 8.8-7.2 16-16 16h-16c-8.8 0-16-7.2-16-16v-16c0-8.8 7.2-16 16-16"],"life-ring":["0 0 512 512","M367.2 412.5C335.9 434.9 297.5 448 256 448s-79.9-13.1-111.2-35.5l58-58c15.8 8.6 34 13.5 53.3 13.5s37.4-4.9 53.3-13.5l58 58zm90.7.8c33.8-43.4 54-98 54-157.3S491.8 142.1 458 98.7c9-12.5 7.9-30.1-3.4-41.3S425.8 45 413.3 54C369.9 20.2 315.3 0 256 0S142.1 20.2 98.7 54c-12.5-9-30.1-7.9-41.3 3.4S45 86.2 54 98.7C20.2 142.1 0 196.7 0 256s20.2 113.9 54 157.3c-9 12.5-7.9 30.1 3.4 41.3S86.2 467 98.7 458c43.4 33.8 98 54 157.3 54s113.9-20.2 157.3-54c12.5 9 30.1 7.9 41.3-3.4s12.4-28.8 3.4-41.3zm-45.5-46.1-58-58c8.6-15.8 13.5-34 13.5-53.3s-4.9-37.4-13.5-53.3l58-58C434.9 176.1 448 214.5 448 256s-13.1 79.9-35.5 111.2zM367.2 99.5l-58 58c-15.8-8.6-34-13.5-53.3-13.5s-37.4 4.9-53.3 13.5l-58-58C176.1 77.1 214.5 64 256 64s79.9 13.1 111.2 35.5M157.5 309.3l-58 58C77.1 335.9 64 297.5 64 256s13.1-79.9 35.5-111.2l58 58c-8.6 15.8-13.5 34-13.5 53.3s4.9 37.4 13.5 53.3zM208 256a48 48 0 1 1 96 0 48 48 0 1 1-96 0"],"lightbulb":["0 0 384 512","M292.9 384c7.3-22.3 21.9-42.5 38.4-59.9C364 289.7 384 243.2 384 192 384 86 298 0 192 0S0 86 0 192c0 51.2 20 97.7 52.7 132.1 16.5 17.4 31.2 37.6 38.4 59.9h201.7zm-4.9 48H96v16c0 44.2 35.8 80 80 80h32c44.2 0 80-35.8 80-80zM184 112c-39.8 0-72 32.2-72 72 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3 53.7-120 120-120 13.3 0 24 10.7 24 24s-10.7 24-24 24"],"link":["0 0 576 512","M419.5 96c-16.6 0-32.7 4.5-46.8 12.7-15.8-16-34.2-29.4-54.5-39.5 28.2-24 64.1-37.2 101.3-37.2C505.9 32 576 102 576 188.5c0 41.5-16.5 81.3-45.8 110.6l-71.1 71.1C429.8 399.5 390 416 348.5 416 262.1 416 192 346 192 259.5c0-1.5 0-3 .1-4.5.5-17.7 15.2-31.6 32.9-31.1s31.6 15.2 31.1 32.9v2.6c0 51.1 41.4 92.5 92.5 92.5 24.5 0 48-9.7 65.4-27.1l71.1-71.1c17.3-17.3 27.1-40.9 27.1-65.4 0-51.1-41.4-92.5-92.5-92.5zm-144.3 77.3c-1.9-.8-3.8-1.9-5.5-3.1-12.6-6.5-27-10.2-42.1-10.2-24.5 0-48 9.7-65.4 27.1l-71.1 71.1C73.8 275.5 64 299.1 64 323.6c0 51.1 41.4 92.5 92.5 92.5 16.5 0 32.6-4.4 46.7-12.6 15.8 16 34.2 29.4 54.6 39.5-28.2 23.9-64 37.2-101.3 37.2C70.1 480.2 0 410.2 0 323.7c0-41.5 16.5-81.3 45.8-110.6l71.1-71.1c29.3-29.3 69.1-45.8 110.6-45.8 86.6 0 156.5 70.6 156.5 156.9v3.9c-.4 17.7-15.1 31.6-32.8 31.2s-31.6-15.1-31.2-32.8v-2.3c0-33.7-18-63.3-44.8-79.6z"],"location-dot":["0 0 384 512","M0 188.6C0 84.4 86 0 192 0s192 84.4 192 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0C120.1 450.9-.1 307.9-.1 188.6zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128"],"magnifying-glass":["0 0 512 512","M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.1-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208M208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288"],"map":["0 0 512 512","M512 48c0-11.1-5.7-21.4-15.2-27.2s-21.2-6.4-31.1-1.4L349.5 77.5 170.1 17.6c-8.1-2.7-16.8-2.1-24.4 1.7l-128 64C6.8 88.8 0 99.9 0 112v352c0 11.1 5.7 21.4 15.2 27.2s21.2 6.4 31.1 1.4l116.1-58.1 179.4 59.8c8.1 2.7 16.8 2.1 24.4-1.7l128-64c10.8-5.4 17.7-16.5 17.7-28.6V48zM192 376.9V92.4l128 42.7v284.5z"],"map-location-dot":["0 0 640 512","M576 48c0-11.1-5.7-21.4-15.2-27.2s-21.2-6.4-31.1-1.4L413.5 77.5 234.1 17.6c-8.1-2.7-16.8-2.1-24.4 1.7l-128 64C70.8 88.8 64 99.9 64 112v352c0 11.1 5.7 21.4 15.2 27.2s21.2 6.4 31.1 1.4l116.1-58.1 173.3 57.8c-4.3-6.4-8.5-13.1-12.6-19.9-11-18.3-21.9-39.3-30-61.8l-101.2-33.7V92.4l128 42.7v99.3c31-35.8 77-58.4 128-58.4 22.6 0 44.2 4.4 64 12.5zm-64 176c-66.3 0-120 52.8-120 117.9 0 68.9 64.1 150.4 98.6 189.3 11.6 13 31.3 13 42.9 0 34.5-38.9 98.6-120.4 98.6-189.3 0-65.1-53.7-117.9-120-117.9zm-40 120a40 40 0 1 1 80 0 40 40 0 1 1-80 0"],"mountain":["0 0 512 512","M256.5 0c14.7 0 28.2 8.1 35.2 21l216 400c6.7 12.4 6.4 27.4-.8 39.5S486.6 480 472.6 480h-432c-14.1 0-27.1-7.4-34.3-19.5s-7.5-27.1-.8-39.5l216-400 2.9-4.6C231.7 6.2 243.6 0 256.5 0m-86.1 249.9 26.8 26.8c6.2 6.2 16.4 6.2 22.6 0l43.3-43.3c6-6 14.1-9.4 22.6-9.4h42.8L256.4 90.5l-86.1 159.4z"],"music":["0 0 512 512","M468 7c7.6 6.1 12 15.3 12 25v304c0 44.2-43 80-96 80s-96-35.8-96-80 43-80 96-80c11.2 0 22 1.6 32 4.6V143.9l-224 49.8V400c0 44.2-43 80-96 80S0 444.2 0 400s43-80 96-80c11.2 0 22 1.6 32 4.6V96c0-15 10.4-28 25.1-31.2l288-64c9.5-2.1 19.4.2 27 6.3z"],"palette":["0 0 512 512","M512 256v2.7c-.4 36.5-33.6 61.3-70.1 61.3H344c-26.5 0-48 21.5-48 48 0 3.4.4 6.7 1 9.9 2.1 10.2 6.5 20 10.8 29.9 6.1 13.8 12.1 27.5 12.1 42 0 31.8-21.6 60.7-53.4 62-3.5.1-7 .2-10.6.2-141.4 0-256-114.6-256-256S114.6 0 256 0s256 114.6 256 256m-384 32a32 32 0 1 0-64 0 32 32 0 1 0 64 0m0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64m160-96a32 32 0 1 0-64 0 32 32 0 1 0 64 0m96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64"],"paw":["0 0 512 512","M234.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5.3-86.2 32.6-96.8 70.1 15.6 84.4 58.5M100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3-14.3-70.1 10.2-84.1 59.7.9 78.5 33.3M69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2-25.8 0-46.7-20.9-46.7-46.7v-1.6c0-10.4 1.6-20.8 5.2-30.5m352.6-118.5c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3 29.1 51.7 10.2 84.1-54 47.3-78.5 33.3m-111.7-93c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5 46.9 53.9 32.6 96.8-52.1 69.1-84.4 58.5"],"plane":["0 0 576 512","M520 200c30.9 0 56 25.1 56 56s-25.1 56-56 56H392.7L233.5 485.6c-6.1 6.6-14.6 10.4-23.6 10.4h-43.7c-10.9 0-18.6-10.7-15.2-21.1L205.3 312h-99.7l-52.8 66c-3 3.8-7.6 6-12.5 6H20.5c-10.4 0-18-9.8-15.5-19.9L32 256 5 147.9C2.4 137.8 10.1 128 20.5 128h19.8c4.9 0 9.5 2.2 12.5 6l52.8 66h99.7L151 37.1c-3.4-10.4 4.3-21.1 15.2-21.1h43.7c9 0 17.5 3.8 23.6 10.4L392.7 200z"],"plane-departure":["0 0 576 512","M372 143.9 172.7 40.2c-8-4.1-17.3-4.8-25.7-1.7l-41.1 15c-10.3 3.7-13.8 16.4-7.1 25l101.5 127.9-100.2 36.4L40 206.2c-6.2-3.8-13.8-4.5-20.7-2.1l-16.3 6c-9.4 3.4-13.4 14.5-8.3 23.1L48.3 325c15.6 26.7 48.1 38.4 77.1 27.8l12.9-4.7 398.4-145c29.1-10.6 44-42.7 33.5-71.8s-42.7-44-71.8-33.5zM32.2 448c-17.7 0-32 14.3-32 32s14.3 32 32 32h512c17.7 0 32-14.3 32-32s-14.3-32-32-32z"],"plug":["0 0 448 512","M128-32c17.7 0 32 14.3 32 32v96h128V0c0-17.7 14.3-32 32-32s32 14.3 32 32v96h64c17.7 0 32 14.3 32 32s-14.3 32-32 32v64c0 95.1-69.2 174.1-160 189.3V480c0 17.7-14.3 32-32 32s-32-14.3-32-32v-66.7C101.2 398.1 32 319.1 32 224v-64c-17.7 0-32-14.3-32-32s14.3-32 32-32h64V0c0-17.7 14.3-32 32-32"],"puzzle-piece":["0 0 512 512","M224 0c35.3 0 64 21.5 64 48 0 10.4-4.4 20-12 27.9-6.6 6.9-12 15.3-12 24.9 0 15 12.2 27.2 27.2 27.2H336c26.5 0 48 21.5 48 48v44.8c0 15 12.2 27.2 27.2 27.2 9.5 0 18-5.4 24.9-12 7.9-7.5 17.5-12 27.9-12 26.5 0 48 28.7 48 64s-21.5 64-48 64c-10.4 0-20.1-4.4-27.9-12-6.9-6.6-15.3-12-24.9-12-15 0-27.2 12.2-27.2 27.2V464c0 26.5-21.5 48-48 48h-56.8c-12.8 0-23.2-10.4-23.2-23.2 0-9.2 5.8-17.3 13.2-22.8 11.6-8.7 18.8-20.7 18.8-34 0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34 7.4 5.5 13.2 13.5 13.2 22.8 0 12.8-10.4 23.2-23.2 23.2H48c-26.5 0-48-21.5-48-48V343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2 8.7 11.6 20.7 18.8 34 18.8 26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8-5.5 7.4-13.5 13.2-22.8 13.2C10.4 256 0 245.6 0 232.8V176c0-26.5 21.5-48 48-48h108.8c15 0 27.2-12.2 27.2-27.2 0-9.5-5.4-18-12-24.9-7.5-7.9-12-17.5-12-27.9 0-26.5 28.7-48 64-48"],"robot":["0 0 640 512","M352 0c0-17.7-14.3-32-32-32s-32 14.3-32 32v64h-96c-53 0-96 43-96 96v224c0 53 43 96 96 96h256c53 0 96-43 96-96V160c0-53-43-96-96-96h-96zM160 368c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24m120 0c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24m120 0c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24M224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96m144 48a48 48 0 1 1 96 0 48 48 0 1 1-96 0m-304 0c0-17.7-14.3-32-32-32S0 206.3 0 224v96c0 17.7 14.3 32 32 32s32-14.3 32-32zm544-32c-17.7 0-32 14.3-32 32v96c0 17.7 14.3 32 32 32s32-14.3 32-32v-96c0-17.7-14.3-32-32-32"],"route":["0 0 512 512","M512 96c0 50.2-59.1 125.1-84.6 155-3.8 4.4-9.4 6.1-14.5 5H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c53 0 96 43 96 96s-43 96-96 96H139.6c8.7-9.9 19.3-22.6 30-36.8 6.3-8.4 12.8-17.6 19-27.2H416c17.7 0 32-14.3 32-32s-14.3-32-32-32h-96c-53 0-96-43-96-96s43-96 96-96h39.8c-21-31.5-39.8-67.7-39.8-96 0-53 43-96 96-96s96 43 96 96M117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8C59.8 473 0 402.5 0 352c0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9-10.7 14.7-21.7 28-30.8 38.5zM128 352a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288-224a32 32 0 1 0 0-64 32 32 0 1 0 0 64"],"ruler":["0 0 576 512","M209.1 516.2c-18.7 18.7-49.1 18.7-67.9 0L28.1 403.1c-18.7-18.7-18.7-49.1 0-67.9l17-17 73.5 73.5c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L79 284.3l33.9-33.9 50.9 50.9c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-50.9-50.9 33.9-33.9 73.5 73.5c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-73.5-73.5 33.9-33.9 50.9 50.9c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-50.9-50.9L316.3 47l73.5 73.5c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-73.5-73.5 17-17c18.7-18.7 49.1-18.7 67.9 0l113.4 112.8c18.7 18.7 18.7 49.1 0 67.9z"],"satellite-dish":["0 0 512 512","M232 0c154.6 0 280 125.4 280 280 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-128.1-103.9-232-232-232-13.3 0-24-10.7-24-24s10.7-24 24-24m-24 120c0-13.3 10.7-24 24-24 101.6 0 184 82.4 184 184 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-75.1-60.9-136-136-136-13.3 0-24-10.7-24-24M26.4 142.7c8.8-17.9 32.4-19.9 46.5-5.8l128.5 128.5 32-32c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-32 32 128.5 128.5c14.1 14.1 12 37.6-5.8 46.5-34.2 16.9-72.6 26.4-113.3 26.4-141.4 0-256-114.6-256-256 0-40.7 9.5-79.2 26.4-113.3z"],"stopwatch":["0 0 448 512","M168.5 0c-13.3 0-24 10.7-24 24s10.7 24 24 24h32v25.3C92.5 85.2 8.5 176.8 8.5 288c0 119.3 96.7 216 216 216s216-96.7 216-216c0-39.8-10.8-77.1-29.6-109.2l28.2-28.2c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-23.4 23.4c-32.9-30.2-75.2-50.3-122-55.5V47.9h32c13.3 0 24-10.7 24-24s-10.7-24-24-24h-112zm80 184v104c0 13.3-10.7 24-24 24s-24-10.7-24-24V184c0-13.3 10.7-24 24-24s24 10.7 24 24"],"temperature-half":["0 0 320 512","M160 0c-53 0-96 43-96 96v164.7C34.5 287 16 325.4 16 368c0 79.5 64.5 144 144 144s144-64.5 144-144c0-42.6-18.5-81-48-107.3V96c0-53-43-96-96-96m64 368c0 35.3-28.7 64-64 64s-64-28.7-64-64c0-26.9 16.5-49.9 40-59.3V216c0-13.3 10.7-24 24-24s24 10.7 24 24v92.7c23.5 9.5 40 32.5 40 59.3"],"tower-broadcast":["0 0 576 512","M87.9 11.5c-11.3-6.9-26.1-3.2-33 8.1-24.8 41-39 89.1-39 140.4s14.2 99.4 39 140.4c6.9 11.3 21.6 15 33 8.1s15-21.6 8.1-33C75.7 241.9 64 202.3 64 160S75.7 78.1 96.1 44.4c6.9-11.3 3.2-26.1-8.1-33zm400.1 0c-11.3 6.9-15 21.6-8.1 33 20.4 33.7 32.1 73.3 32.1 115.6s-11.7 81.9-32.1 115.6c-6.9 11.3-3.2 26.1 8.1 33s26.1 3.2 33-8.1c24.8-41 39-89.1 39-140.4s-14.2-99.6-39-140.6c-6.9-11.3-21.6-15-33-8.1M320 215.4c19.1-11.1 32-31.7 32-55.4 0-35.3-28.7-64-64-64s-64 28.7-64 64c0 23.7 12.9 44.4 32 55.4V480c0 17.7 14.3 32 32 32s32-14.3 32-32zM180.2 91c7.2-11.2 3.9-26-7.2-33.2s-26-3.9-33.2 7.2c-17.6 27.4-27.8 60-27.8 95s10.2 67.6 27.8 95c7.2 11.2 22 14.4 33.2 7.2s14.4-22 7.2-33.2c-12.8-19.9-20.2-43.6-20.2-69s7.4-49.1 20.2-69m256-26c-7.2-11.2-22-14.4-33.2-7.2s-14.4 22-7.2 33.2c12.8 19.9 20.2 43.6 20.2 69s-7.4 49.1-20.2 69c-7.2 11.2-3.9 26 7.2 33.2s26 3.9 33.2-7.2c17.6-27.4 27.8-60 27.8-95s-10.2-67.6-27.8-95"],"tree":["0 0 448 512","M224-32c7 0 13.7 3.1 18.3 8.5l136 160c6.1 7.1 7.4 17.1 3.5 25.6S369.4 176 360 176h-24.9l75.2 88.5c6.1 7.1 7.4 17.1 3.5 25.6S401.4 304 392 304h-38.5l88.8 104.5c6.1 7.1 7.4 17.1 3.5 25.6S433.4 448 424 448H256v64c0 17.7-14.3 32-32 32s-32-14.3-32-32v-64H24c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6L94.5 304H56c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6l75.2-88.5H88c-9.4 0-17.9-5.4-21.8-13.9s-2.6-18.5 3.5-25.6l136-160C210.3-28.9 217-32 224-32"],"triangle-exclamation":["0 0 512 512","M256 0c14.7 0 28.2 8.1 35.2 21l216 400c6.7 12.4 6.4 27.4-.8 39.5S486.1 480 472 480H40c-14.1 0-27.2-7.4-34.4-19.5s-7.5-27.1-.8-39.5l216-400c7-12.9 20.5-21 35.2-21m0 352a32 32 0 1 0 0 64 32 32 0 1 0 0-64m0-192c-18.2 0-32.7 15.5-31.4 33.7l7.4 104c.9 12.5 11.4 22.3 23.9 22.3 12.6 0 23-9.7 23.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z"],"trophy":["0 0 512 512","M144.3 0h224c26.5 0 48.1 21.8 47.1 48.2-.2 5.3-.4 10.6-.7 15.8h49.6c26.1 0 49.1 21.6 47.1 49.8-7.5 103.7-60.5 160.7-118 190.5-15.8 8.2-31.9 14.3-47.2 18.8-20.2 28.6-41.2 43.7-57.9 51.8V448h64c17.7 0 32 14.3 32 32s-14.3 32-32 32h-192c-17.7 0-32-14.3-32-32s14.3-32 32-32h64v-73.1c-16-7.7-35.9-22-55.3-48.3-18.4-4.8-38.4-12.1-57.9-23.1C57 273.2 8.2 216.1 1.2 113.6c-1.9-28.1 21-49.7 47.1-49.7h49.6c-.3-5.2-.5-10.4-.7-15.8-1-26.5 20.6-48.2 47.1-48.2zm-42.8 112H49.1c6.2 84.7 45.1 127.1 85.2 149.6-14.4-37.3-26.3-86-32.8-149.6M380 256.8c40.5-23.8 77.1-66.1 83.3-144.8H411c-6.2 60.9-17.4 108.2-31 144.8"],"users":["0 0 640 512","M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208M96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144M0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4C132 330.2 112 378.8 112 432v16c0 11.4 2.4 22.2 6.7 32H32c-17.7 0-32-14.3-32-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32v-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128v32c0 17.7-14.3 32-32 32zM472 160a72 72 0 1 1 144 0 72 72 0 1 1-144 0M160 432c0-88.4 71.6-160 160-160s160 71.6 160 160v16c0 17.7-14.3 32-32 32H192c-17.7 0-32-14.3-32-32z"],"wand-magic-sparkles":["0 0 576 512","m263.4-27 14.8 36.8L315 24.6c3 1.2 5 4.2 5 7.4s-2 6.2-5 7.4l-36.8 14.8L263.4 91c-1.2 3-4.2 5-7.4 5s-6.2-2-7.4-5l-14.8-36.8L197 39.4c-3-1.2-5-4.2-5-7.4s2-6.2 5-7.4l36.8-14.8L248.6-27c1.2-3 4.2-5 7.4-5s6.2 2 7.4 5M110.7 41.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7l-21.5-50.1-50.1-21.5C3.8 140.2 0 134.4 0 128s3.8-12.2 9.7-14.7l50.1-21.5 21.5-50.1C83.8 35.8 89.6 32 96 32s12.2 3.8 14.7 9.7M464 304c6.4 0 12.2 3.8 14.7 9.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7l-21.5-50.1-50.1-21.5c-5.9-2.5-9.7-8.3-9.7-14.7s3.8-12.2 9.7-14.7l50.1-21.5 21.5-50.1c2.5-5.9 8.3-9.7 14.7-9.7M460 0c11 0 21.6 4.4 29.5 12.2l42.3 42.3C539.6 62.4 544 73 544 84s-4.4 21.6-12.2 29.5l-88.2 88.2-101.3-101.3 88.2-88.2C438.4 4.4 449 0 460 0M44.2 398.5l264.2-264.2 101.3 101.3-264.2 264.2C137.6 507.6 127 512 116 512s-21.6-4.4-29.5-12.2l-42.3-42.3C36.4 449.6 32 439 32 428s4.4-21.6 12.2-29.5"],"water":["0 0 512 512","M410.6 124.1c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0C54 99.7 36.7 108.9 20.8 111 7.7 112.8-1.6 124.8.2 138s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0m0 144c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0C54 243.7 36.7 252.9 20.8 255 7.7 256.7-1.6 268.8.2 282s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0m-71.2 144c21.3-16.1 49.9-16.1 71.2 0 20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0C54 387.7 36.7 396.9 20.8 399 7.7 400.8-1.6 412.8.2 426s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9"],"wheat-awn":["0 0 576 512","M79.7 234.6c6.2-4.1 14.7-3.4 20.1 2.1l46.1 46.1 6.1 6.7c19.7 23.8 26.3 55 19.2 83.9 31.7-7.7 66.2 1 90.6 25.3l46.1 46.1c6.2 6.2 6.2 16.4 0 22.6l-7.4 7.4c-37.5 37.5-98.3 37.5-135.8 0l-30.6-30.5L49.4 529c-9.4 9.4-24.5 9.4-33.9 0s-9.4-24.6 0-33.9l84.7-84.7-30.5-30.5c-37.5-37.5-37.5-98.3 0-135.7l7.4-7.4 2.5-2.1zm104-104c6.2-4.1 14.7-3.4 20.1 2.1l46.1 46.1 6.1 6.7c19.7 23.8 26.3 55 19.2 83.9 31.7-7.7 66.2 1 90.6 25.3l46.1 46.1c6.2 6.2 6.2 16.4 0 22.6l-7.4 7.4c-37.5 37.5-98.3 37.5-135.8 0l-94.9-94.9c-37.5-37.5-37.5-98.3 0-135.7l7.4-7.4 2.5-2.1zM495.2 15c9.4-9.4 24.6-9.4 34 0 8.8 8.8 9.3 22.7 1.6 32.2l-1.6 1.8-114.5 114.4c7.7 1 15.2 3 22.5 5.9l58.3-58.3c9.4-9.4 24.6-9.4 34 0 8.8 8.8 9.3 22.7 1.6 32.1l-1.7 1.8-52.7 52.7 39 39c6.2 6.2 6.2 16.4 0 22.6l-7.4 7.4c-37.5 37.5-98.3 37.5-135.8 0l-94.9-94.9c-37.5-37.5-37.5-98.3 0-135.7l7.4-7.4 2.5-2.1c6.2-4.1 14.7-3.4 20.1 2.1l39 39 52.7-52.7c9.4-9.4 24.6-9.4 34 0 8.8 8.8 9.3 22.7 1.6 32.1l-1.7 1.8-58.3 58.3c2.8 7.1 4.7 14.5 5.7 22.1z"]};
+
+(function(){
+  const fill = el => {
+    if (el.dataset.fa) return;
+    const m = /\bfa-([a-z0-9-]+)/.exec(el.className.replace(/fa-(solid|regular|brands)/g, ''));
+    const d = m && FA[m[1]];
+    el.dataset.fa = '1';
+    if (d) el.innerHTML = '<svg viewBox="' + d[0] + '" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d[1] + '"/></svg>';
+  };
+  const scan = root => (root.querySelectorAll ? root.querySelectorAll('i.fa-solid,i.fa-regular') : []).forEach(fill);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('i.fa-solid,i.fa-regular')) fill(n); scan(n); } }))).observe(document.documentElement, { childList:true, subtree:true });
+  scan(document);
+})();
+
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nl = s => esc(s).replace(/\n/g, '<br>');
+const ico = n => /^fa-/.test(n || '') ? `<i class="fa-solid ${n}"></i>` : '';
 const mixw = (hex, a) => { const n = parseInt(hex.slice(1), 16), f = v => Math.round(255 - (255 - v) * a).toString(16).padStart(2, '0'); return '#' + f(n >> 16 & 255) + f(n >> 8 & 255) + f(n & 255); };
 const mixb = (hex, a) => { const n = parseInt(hex.slice(1), 16), f = v => Math.round(v * a).toString(16).padStart(2, '0'); return '#' + f(n >> 16 & 255) + f(n >> 8 & 255) + f(n & 255); };
 const thm = k => { const c = THEMES[k] || k; return /^#[0-9a-f]{6}$/i.test(c) ? `--c:${c};--cs:${mixw(c,.1)};--cm:${mixw(c,.2)};--cl:${mixw(c,.62)};--cd:${mixb(c,.7)};` : ''; };
@@ -776,7 +1718,7 @@ const setInd = n => { $('pgIn').value = n; };
 $('pgN').textContent = N;
 
 /* 페이지 만들기 */
-const ph = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '이미지';
+const ph = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" onerror="this.style.visibility='hidden'">` : '이미지';
 const btn = (b, big) => !b ? '' : (b.url
   ? `<a class="go${big?' big':''}" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.label || '시작하기')} ›</a>`
   : `<button class="go${big?' big':''}" data-go="${pageNo(b.go)}">${esc(b.label || '다음 페이지')} ›</button>`);
@@ -802,24 +1744,47 @@ const PAD = `<svg viewBox="0 0 600 285" xmlns="http://www.w3.org/2000/svg" role=
 <text x="300" y="264" fill="#cfd6e6" font-size="12">가운데 버튼</text>
 </svg>`;
 const kk = s => esc(s).replace(/:(fa-[a-z-]+):/g, '<i class="fa-solid $1"></i>').replace(/\{([^}]+)\}/g, '<i class="pd">$1</i>').replace(/\n/g, '<br>');
+const kkc = s => esc(s).replace(/`([^`]+)`/g, '<kbd>$1</kbd>').replace(/:(fa-[a-z-]+):/g, '<i class="fa-solid $1"></i>').replace(/\{([^}]+)\}/g, '<i class="pd">$1</i>').replace(/\n/g, '<br>');
+/* 상세 설명 페이지 블록 */
+const fm = t => kkc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const gimg = (b) => {
+  const w = b.w ? `style="width:${+b.w}cqw"` : 'style="width:88cqw"';
+  const dims = b.size || '1920×900';
+  const ar = b.ar ? ` style="aspect-ratio:${+b.ar}"` : '';
+  const alt = b.alt != null ? b.alt : b.cap;
+  return `<figure class="gfig" ${w}><div class="gimg${b.src ? '' : ' empty'}"${ar}>${b.src ? `<img src="${esc(b.src)}" alt="${esc(alt)}" onerror="this.parentNode.classList.add('miss');this.remove()">` : ''}<div class="gph"><span><i class="fa-regular fa-image"></i></span>${esc(b.hint || '이미지를 넣어 주세요')}<small>${esc(dims)}${b.file ? ' · ' + esc(b.file) : ''}</small></div></div>${b.cap ? `<figcaption class="gcap">${esc(b.cap)}</figcaption>` : ''}</figure>`;
+};
+const gblock = b => ({
+  p:    b => `<p class="gp">${fm(b.text)}</p>`,
+  tip:  b => `<div class="gt"><i>${ico(b.icon || 'fa-lightbulb')}</i><div>${fm(b.text)}</div></div>`,
+  img:  gimg,
+  srow: b => `<div class="srow"><div class="sx"><h5><i class="n">${esc(b.n)}</i>${esc(b.t)}</h5><p>${fm(b.text)}</p></div>${gimg(Object.assign({ w:b.w || 50 }, b.img, b.img && b.img.w ? {} : {}))}</div>`,
+  chips: b => `<div class="chips"><h6>${esc(b.label)}</h6><div class="chrow">${b.items.map(c => `<div><i style="background:${c[0] || 'conic-gradient(#e8412f 0 50%,#1a1a1a 0)'}"></i>${esc(c[1])}</div>`).join('')}</div></div>`,
+  rows: b => `<div class="gtb" style="--g:${b.g}"><div class="th2">${b.head.map(h => `<span>${esc(h)}</span>`).join('')}</div>${b.items.map((r, k) => `<div class="tr2">${r.map((c, j) => {
+      if (j === 0 && b.head[0] === '#') return `<span><i class="n">${k+1}</i></span>`;
+      const q = String(c).split('\n');
+      const dm = /^●(#[0-9a-f]{6})\s*(.*)$/i.exec(String(c)); if (dm) return `<span><i class="dot" style="background:${dm[1]}"></i><b style="display:inline">${fm(dm[2])}</b></span>`;
+      return j === 1 && b.head[0] === '#' ? `<span><b class=\"tt\">${fm(q[0])}</b>${q[1] ? `<small>${fm(q.slice(1).join('\n'))}</small>` : ''}</span>` : `<span>${fm(c)}</span>`;
+    }).join('')}</div>`).join('')}</div>`
+}[b.k] || (() => ''))(b);
 const T = {
   cover: p => { const t = p.showText !== false; return `<div class="pg cover"${p.img ? ` style="background-image:url('${esc(p.img)}')"` : ''}>
-    ${t ? `<div class="ctop">${p.logoImg ? '' : `<b class="brand">${esc(p.brand)}</b>`}<span class="badge">📖 ${esc(p.badge)}</span></div>
+    ${t ? `<div class="ctop">${p.logoImg ? '' : `<b class="brand">${esc(p.brand)}</b>`}<span class="badge"><i class="fa-solid fa-book-open"></i> ${esc(p.badge)}</span></div>
     <h2>${nl(p.title)}<em>${esc(p.highlight)}</em></h2><p>${nl(p.sub)}</p>
-    <div class="cft"><span>🖥 ${esc(p.footer)}</span><span>${esc(p.tagline)}</span></div>` : ''}
+    <div class="cft"><span>${esc(p.footer)}</span><span>${esc(p.tagline)}</span></div>` : ''}
     ${p.logoImg ? `<img class="logo" src="${esc(p.logoImg)}" alt="${esc(p.brand)}" style="width:${+p.logoSize || 18}cqw">` : ''}
     ${p.floatImg ? `<img class="flt" src="${esc(p.floatImg)}" alt="" style="width:${+p.floatSize || 22}cqw">` : ''}</div>`; },
   contents: p => `<div class="pg contents"><h3>${esc(p.title)}</h3><div class="sub">${esc(p.sub)}</div>
     <div class="list">${p.items.map((it, k) => `<button class="ci2" data-go="${pageNo(it.go)}" style="${thm(it.theme)}">
       <span class="th">${ph(it.img, it.t)}</span>
       <span class="tx"><b><i class="n">${k+1}</i>${esc(it.t)}</b><small>${nl(it.d)}</small></span><span class="ar">›</span></button>`).join('')}</div></div>`,
-  check: p => `<div class="pg check"><div class="hd"><h3>💡 ${esc(p.title)}</h3><span class="tag">${nl(p.side)}</span></div>
+  check: p => `<div class="pg check"><div class="hd"><h3>${esc(p.title)}</h3><span class="tag">${nl(p.side)}</span></div>
     <div class="list">${p.items.map(it => `<div class="row"><span class="ck">✓</span><div><b>${esc(it.t)}</b><small>${nl(it.d)}</small></div>${it.img ? `<span class="rimg">${ph(it.img, it.t)}</span>` : ''}</div>`).join('')}</div>
     ${p.button ? `<div class="cta">${btn(p.button, true)}</div>` : ''}</div>`,
   sim: (p, i) => `<div class="pg sim" style="${thm(p.theme)}"><div class="hd">${p.no ? `<i class="n">${esc(p.no)}</i>` : ''}<h3>${esc(p.title)}</h3><span class="tag">${nl(p.tag)}</span></div>
     <div class="hero"><div class="fr">${ph(p.img, p.title)}</div><div class="hx">${btn(p.button)}<p>${nl(p.text)}</p></div></div>
     <div class="prog"><h4>★ ${esc(p.section)}</h4><div class="grid" style="--cols:${p.cols || 4}">${(p.cards || []).map((c, k) =>
-      `<div class="cd${c.icon ? ' ico' : ''}"${c.go ? ` data-go="${pageNo(c.go)}"` : ''}><div class="ci">${c.icon ? `<span>${esc(c.icon)}</span>` : ph(c.img, c.t)}${p.numbered ? `<i class="n">${k+1}</i>` : ''}</div><div class="ct">${nl(c.t)}</div></div>`).join('')}</div></div>${foot(i)}</div>`,
+      `<div class="cd${c.icon ? ' ico' : ''}"${c.go ? ` data-go="${pageNo(c.go)}"` : ''}><div class="ci">${c.icon ? `<span>${ico(c.icon)}</span>` : ph(c.img, c.t)}${p.numbered ? `<i class="n">${k+1}</i>` : ''}</div><div class="ct">${nl(c.t)}</div></div>`).join('')}</div></div>${foot(i)}</div>`,
   detail: (p, i) => `<div class="pg detail" style="${thm(p.theme)}">
     ${p.crumb ? `<div class="crumb">${esc(p.crumb)}</div>` : ''}
     <div class="hd">${p.no ? `<i class="n">${esc(p.no)}</i>` : ''}<h3>${esc(p.title)}</h3></div>
@@ -832,8 +1797,8 @@ const T = {
     <div class="hd"><h3>${esc(p.title)}</h3></div>
     ${p.diagram ? `<div class="cdia">${PAD}</div>` : ''}
     ${p.note ? `<p class="cnote">${nl(p.note)}</p>` : ''}
-    <div class="chd"><span>동작</span><span>⌨ 키보드</span><span>🎮 조이스틱</span></div>
-    ${p.groups.map(g => `<div class="cgh">${esc(g.h)}</div>${g.rows.map(r => `<div class="cr"><b>${nl(r[0])}</b><span>${kk(r[1])}</span><span>${kk(r[2])}</span></div>`).join('')}`).join('')}
+    <div class="chd"><span>동작</span><span><i class="fa-regular fa-keyboard"></i> 키보드</span><span><i class="fa-solid fa-gamepad"></i> 조이스틱</span></div>
+    ${p.groups.map(g => `<div class="cgh">${esc(g.h)}</div>${g.rows.map(r => `<div class="cr"><b>${nl(r[0])}</b><span>${kkc(r[1])}</span><span>${kkc(r[2])}</span></div>`).join('')}`).join('')}
     ${foot(i)}</div>`,
   manual: (p, i) => `<div class="pg manual" style="${thm(p.theme)}">
     ${p.crumb ? `<div class="crumb">${esc(p.crumb)}</div>` : ''}
@@ -846,16 +1811,32 @@ const T = {
   howto: (p, i) => `<div class="pg howto"><div class="hd"><h3>${esc(p.title)}</h3><span class="tag">${nl(p.side)}</span></div>
     <div class="steps">${p.steps.map((x, k) => `${k ? '<span class="sa">›</span>' : ''}<div class="st"><i>${k+1}</i><b>${esc(x.t)}</b><small>${nl(x.d)}</small></div>`).join('')}</div>
     <h4 class="ht">★ ${esc(p.colsTitle)}</h4>
-    <div class="hcols">${p.cols.map(c => `<div class="hc" style="${thm(c.theme)}"><div class="top"><span>${esc(c.icon)}</span>${esc(c.t)}</div><ul>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="hcols">${p.cols.map(c => `<div class="hc" style="${thm(c.theme)}"><div class="top"><span>${ico(c.icon)}</span>${esc(c.t)}</div><ul>${c.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>
     ${foot(i)}</div>`,
   missions: (p, i) => `<div class="pg missions" style="${thm(p.theme)}">
     ${p.crumb ? `<div class="crumb">${esc(p.crumb)}</div>` : ''}
     <div class="hd">${p.no ? `<i class="n">${esc(p.no)}</i>` : ''}<h3>${esc(p.title)}</h3></div>
-    <div class="mlist">${p.items.map((m, k) => `<div class="mi${m[0] === '🏆' ? ' fin' : ''}"><span class="mic">${esc(m[0])}</span><div><b>${k+1}. ${esc(m[1])}</b><small>${nl(m[2])}</small></div></div>`).join('')}</div>${foot(i)}</div>`,
+    <div class="mlist">${p.items.map((m, k) => `<div class="mi${m[0] === 'fa-trophy' ? ' fin' : ''}"><span class="mic">${ico(m[0])}</span><div><b>${k+1}. ${esc(m[1])}</b><small>${nl(m[2])}</small></div></div>`).join('')}</div>${foot(i)}</div>`,
+  guide: (p, i) => `<div class="pg guide" style="${thm(p.theme)}">
+    ${p.crumb ? `<div class="crumb">${esc(p.crumb)}</div>` : ''}
+    <div class="hd">${p.no ? `<i class="n">${esc(p.no)}</i>` : ''}<h3>${esc(p.title)}</h3></div>
+    <div class="gb">${(p.blocks || []).map(gblock).join('')}</div>${foot(i)}</div>`,
   back: p => `<div class="pg endp">${p.logo ? `<img class="elogo" src="${esc(p.logo)}" alt="ROBOLINK" onerror="this.outerHTML='<h3>ROBOLINK</h3>'">` : '<h3>ROBOLINK</h3>'}</div>`,
   blank: () => `<div class="pg"></div>`
 };
-const H = pages.map((p, i) => (T[p.type] || T.detail)(p, i));
+/* 미션별 색과 구분 라벨 */
+const MCOL = { 1:['#7c3aed','비행 학교'], 2:['#d97706','물류 창고'], 3:['#dc2626','산불 구조'], 4:['#8b5e3c','교각 점검'], 5:['#3f9b3a','스마트 농업'], 6:['#2563ea','물품 배송'], 7:['#0891b2','해양 드론'], 8:['#c026d3','산악 레인저'] };
+const secOf = p => {
+  const m = /^codrone-(\d)(?:-|$)/.exec(p.id || '');
+  if (m && MCOL[m[1]]) return { color:MCOL[m[1]][0], label:'MISSION ' + m[1] + ' · ' + MCOL[m[1]][1] };
+  if (/^codrone-ctl/.test(p.id || '')) return { color:'#475569', label:'기본 조작' };
+  return null;
+};
+pages.forEach(p => { const sc = secOf(p); if (sc) { p.theme = sc.color; p._lab = sc.label; } });
+const H = pages.map((p, i) => {
+  const h = (T[p.type] || T.detail)(p, i);
+  return p._lab ? h.replace('<div class="pg ', `<div data-lab="${esc(p._lab)}" data-side="${i % 2 ? 'r' : 'l'}" class="pg `) : h;
+});
 const sheet = h => `<div class="sheet">${h}</div>`;
 
 $('print').innerHTML = H.map(sheet).join('');
@@ -870,8 +1851,9 @@ let mode = 'book', s = 0, cur = 1, single = false;
 function sync(){
   const a = pages[cur-1], b = (mode === 'book' && !single) ? pages[cur] : null;
   const t = (a && a.theme) || (b && b.theme), st = document.querySelector('.stage');
-  if (t && THEMES[t]) { st.style.setProperty('--sc', THEMES[t]); st.classList.add('th'); } else st.classList.remove('th');
-  try { history.replaceState(null, '', '#' + mode + '/' + cur); } catch (e) {} }
+  const col = t && (THEMES[t] || (/^#[0-9a-f]{6}$/i.test(t) ? t : null)); if (col) { st.style.setProperty('--sc', col); st.classList.add('th'); } else st.classList.remove('th');
+  try { history.replaceState(null, '', '#' + mode + '/' + cur); } catch (e) {}
+  if (typeof updWhere === 'function') updWhere(); }
 
 
 function size(){
@@ -976,7 +1958,8 @@ $('mBook').onclick = () => setMode('book');
 $('mScroll').onclick = () => setMode('scroll');
 $('toc').onclick = () => go(1);
 $('pv').onclick = () => step(-1); $('nx').onclick = () => step(1);
-$('pdf').onclick = () => window.print();
+$('pdf').href = PDF_URL;
+$('logo').src = LOGO_URL;
 $('scroll').addEventListener('scroll', onScroll);
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); });
 addEventListener('keydown', e => {
@@ -1007,12 +1990,145 @@ const lbClose = () => { lb.hidden = true; };
 document.addEventListener('click', e => {
   if (!lb.hidden) { lbClose(); e.stopPropagation(); return; }
   const im = e.target.closest('img');
-  if (im && im.closest('.fr,.ci,.rimg') && im.getAttribute('src')) {
+  if (im && im.closest('.fr,.ci,.rimg,.gimg') && im.getAttribute('src')) {
     e.stopPropagation(); e.preventDefault();
     lb.querySelector('img').src = im.src; lb.querySelector('img').alt = im.alt; lb.hidden = false;
   }
 }, true);
 addEventListener('keydown', e => { if (!lb.hidden) { e.stopPropagation(); if (e.key === 'Escape') lbClose(); } }, true);
+
+/* ===== 목차 · 책갈피 · 검색 ===== */
+const M = n => MCOL[n][0];
+const NAV = [
+  { t:'코드론 EDU 시뮬레이터', short:'코드론', icon:'fa-helicopter', d:'드론으로 배우는 AI와 다양한 미션!', col:THEMES.codrone, subs:[
+    ['fa-house','소개','codrone','codrone'],
+    ['fa-gamepad','기본 조작','codrone-ctl','codrone-ctl-3','#475569'],
+    ['fa-plug','튜토리얼 조종기 연결','codrone-1-c1','codrone-1-c2',M(1),0],
+    ['fa-plane-departure','비행학교','codrone-1','codrone-1-g8',M(1),1],
+    ['fa-box','물류 창고 비전','codrone-2','codrone-2-g6',M(2),2],
+    ['fa-fire','산불 구조','codrone-3','codrone-3-g6',M(3),3],
+    ['fa-bridge','교각 점검','codrone-4','codrone-4-g6',M(4),4],
+    ['fa-wheat-awn','스마트 농업','codrone-5','codrone-5-g6',M(5),5],
+    ['fa-envelope','물품 배송','codrone-6','codrone-6-g6',M(6),6],
+    ['fa-water','해양 드론','codrone-7','codrone-7-g6',M(7),7],
+    ['fa-mountain','산악 레인저','codrone-8','codrone-8-g6',M(8),8] ] },
+  { t:'주미 AI 시뮬레이터', short:'주미 AI', icon:'fa-car', d:'자율주행과 AI를 직접 체험하는 공간!', col:THEMES.zumi, subs:[
+    ['fa-house','소개','zumi','zumi'],
+    ['fa-display','화면 구성','zumi-screen','zumi-screen'],
+    ['fa-clone','카드 실험실','zumi-1','zumi-1-m'],
+    ['fa-puzzle-piece','심화 코딩','zumi-2','zumi-2-m3'],
+    ['fa-gamepad','조종 모드','zumi-3','zumi-3-m'],
+    ['fa-robot','AI 학습 패널','zumi-ai','zumi-ai-2'],
+    ['fa-satellite-dish','센서','zumi-5','zumi-5-m'],
+    ['fa-eye','비전','zumi-4','zumi-4-m'],
+    ['fa-chart-line','학습','zumi-6','zumi-6-m'],
+    ['fa-map','SLAM','zumi-7','zumi-7-m'] ] },
+  { t:'드론 군무 스튜디오', short:'군무 스튜디오', icon:'fa-wand-magic-sparkles', d:'실제 드론과 함께하는 군집 비행!', col:THEMES.swarm, subs:[
+    ['fa-house','소개','swarm','swarm'],
+    ['fa-display','화면 구성','swarm-screen','swarm-screen'],
+    ['fa-robot','가상 드론','swarm-1','swarm-1-m'],
+    ['fa-cubes','동작 블록','swarm-blocks','swarm-blocks'],
+    ['fa-route','비행 패턴','swarm-pattern','swarm-pattern'],
+    ['fa-plug','실제 드론 연결','swarm-2','swarm-2-m'],
+    ['fa-life-ring','안전하게 날리기','swarm-safe','swarm-safe'],
+    ['fa-floppy-disk','예제 · 저장','swarm-extra','swarm-extra'],
+    ['fa-users','여러 대 연결','swarm-multi','swarm-multi-safe'] ] },
+  { t:'드론 군무 시뮬레이터', short:'군무 시뮬레이터', icon:'fa-burst', d:'수많은 드론이 만드는 환상적인 군무!', col:THEMES.swarm, subs:[
+    ['fa-house','소개','swarm-sim','swarm-sim'],
+    ['fa-display','화면 구성','swarm-sim-screen','swarm-sim-screen'],
+    ['fa-circle-nodes','대규모 군집','swarm-3','swarm-3-m'],
+    ['fa-palette','속도·색상·모양','swarm-4','swarm-4-m'],
+    ['fa-code','코드로 모양','swarm-code','swarm-code'],
+    ['fa-image','그림 동작','swarm-pixel','swarm-pixel'],
+    ['fa-music','음악 싱크','swarm-5','swarm-5-m'],
+    ['fa-film','감상 모드','swarm-6','swarm-6-m'],
+    ['fa-gear','배경 · 저장','swarm-bg','swarm-bg'] ] }
+];
+const FLAT = [];
+NAV.forEach((g, gi) => g.subs.forEach(s => FLAT.push({ g, gi, icon:s[0], t:s[1], a:pageNo(s[2]), b:pageNo(s[3]), col:s[4] || g.col, n:s[5] == null ? null : s[5] })));
+const lab = s => (s.n != null ? s.n + '. ' : '') + s.t;   /* 미션은 번호를 붙여 보여줘요 */
+const pageSub = Array(N).fill(null);        /* 페이지 → 소제목 번호 (가장 좁은 범위 우선) */
+for (let p = 1; p <= N; p++) {
+  let best = null;
+  FLAT.forEach((s, i) => { if (p >= s.a && p <= s.b && (best == null || s.b - s.a < FLAT[best].b - FLAT[best].a)) best = i; });
+  pageSub[p-1] = best;
+}
+$('nvAcc').innerHTML = NAV.map((g, gi) => {
+  const subs = FLAT.map((s, si) => [s, si]).filter(x => x[0].gi === gi);
+  return `<section class="ng" style="--gc:${g.col}" data-g="${gi}"><button class="gh" aria-expanded="false" aria-controls="nb${gi}"><span class="gi">${ico(g.icon)}</span><span class="gtx"><b>${esc(g.t)}</b><small>${esc(g.d)}</small><small class="gcnt">${subs.length}개 단원</small></span><span class="gc" aria-hidden="true"></span></button><div class="nvb" id="nb${gi}"><div class="nvbi"><div class="tiles">${subs.map((x, k) => `<button class="tl" data-si="${x[1]}" style="--tc:${x[0].col};--i:${k}"><span class="ti">${ico(x[0].icon)}</span><span class="tn">${esc(lab(x[0]))}</span><span class="tp">${x[0].a}쪽</span></button>`).join('')}</div></div></div></section>`;
+}).join('');
+
+let navOpen = false;
+function openNav(){ navOpen = true; $('nav').hidden = false; $('navBtn').setAttribute('aria-expanded', 'true'); setTimeout(() => $('nvX').focus(), 30); }
+function closeNav(){ if (!navOpen) return; navOpen = false; $('nav').hidden = true; $('navBtn').setAttribute('aria-expanded', 'false'); $('navBtn').focus(); }
+$('navBtn').onclick = () => navOpen ? closeNav() : openNav();
+$('where').onclick = openNav;
+$('nvX').onclick = closeNav;
+$('nvBd').onclick = closeNav;
+$('nvAcc').addEventListener('click', e => {
+  const gh = e.target.closest('.gh'), tl = e.target.closest('.tl');
+  if (gh) {
+    const sec = gh.parentNode, was = sec.classList.contains('open');
+    document.querySelectorAll('.ng').forEach(x => { x.classList.remove('open'); x.querySelector('.gh').setAttribute('aria-expanded', 'false'); });
+    if (!was) { sec.classList.add('open'); gh.setAttribute('aria-expanded', 'true'); setTimeout(() => sec.scrollIntoView({ block:'nearest', behavior:'smooth' }), 120); }
+  } else if (tl) { const s = FLAT[+tl.dataset.si]; closeNav(); go(s.a); }
+});
+addEventListener('keydown', e => {            /* 목차가 열려 있을 땐 방향키로 책이 넘어가지 않게 */
+  if (!navOpen) return;
+  if (e.key === 'Escape') { closeNav(); e.stopPropagation(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.stopPropagation();
+}, true);
+
+/* 지금 위치 표시 (모바일에서도 어디쯤인지 알 수 있어요) */
+function updWhere(){
+  const si = pageSub[cur-1], w = $('where');
+  if (si == null) w.innerHTML = `<span class="wt"><span class="wdot" style="background:var(--mut)"></span><b>처음 안내</b></span><span class="wm"><i class="fa-solid fa-bars"></i> 메뉴</span>`;
+  else { const s = FLAT[si]; w.innerHTML = `<span class="wt"><span class="wdot" style="background:${s.col}"></span><b>${esc(s.g.short)}</b> › ${esc(lab(s))}</span><span class="wm"><i class="fa-solid fa-bars"></i> 메뉴</span>`; }
+  document.querySelectorAll('.tl.cur').forEach(x => x.classList.remove('cur'));
+  document.querySelectorAll('.ng.here').forEach(x => x.classList.remove('here'));
+  if (si != null) {
+    const tl = document.querySelector(`.tl[data-si="${si}"]`); if (tl) tl.classList.add('cur');
+    const sec = document.querySelector(`.ng[data-g="${FLAT[si].gi}"]`); if (sec) sec.classList.add('here');
+  }
+}
+
+/* 검색 */
+let IDX = null;
+function buildIdx(){
+  const dp = new DOMParser();
+  IDX = H.map(h => { const d = dp.parseFromString(h, 'text/html'); const ti = ((d.querySelector('h3,h2') || {}).textContent || '').trim(); const tx = (d.body.textContent || '').replace(/\s+/g, ' ').trim(); return { ti, tx, lo:tx.toLowerCase() }; });
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let qt = null;
+$('nvQ').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(doSearch, 120); });
+$('nvQ').addEventListener('keydown', e => e.stopPropagation());
+function doSearch(){
+  const q = $('nvQ').value.trim(), res = $('nvRes'), acc = $('nvAcc');
+  if (!q) { res.hidden = true; acc.hidden = false; return; }
+  if (!IDX) buildIdx();
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const out = [];
+  IDX.forEach((d, i) => {
+    const si = pageSub[i], path = si == null ? '' : (FLAT[si].g.short + ' ' + FLAT[si].t).toLowerCase();
+    if (!toks.every(t => (d.lo + ' ' + path).includes(t))) return;
+    const tl = d.ti.toLowerCase(); let sc = 0;
+    toks.forEach(t => { if (tl.includes(t)) sc += 10; if (path.includes(t)) sc += 3; sc += Math.min(5, d.lo.split(t).length - 1); });
+    out.push({ i, sc });
+  });
+  out.sort((a, b) => b.sc - a.sc || a.i - b.i);
+  const re = new RegExp('(' + toks.map(t => reEsc(esc(t))).join('|') + ')', 'gi');
+  const hl = s => esc(s).replace(re, '<mark>$1</mark>');
+  acc.hidden = true; res.hidden = false;
+  if (!out.length) { res.innerHTML = `<div class="nvempty">“${esc(q)}” 에 대한 내용을 찾지 못했어요.<br>다른 단어로 다시 검색해 보세요!</div>`; return; }
+  res.innerHTML = `<div class="rc">검색 결과 ${out.length}쪽${out.length > 40 ? ' (앞의 40쪽만 보여요)' : ''}</div>` + out.slice(0, 40).map(o => {
+    const d = IDX[o.i], si = pageSub[o.i];
+    let pos = -1; toks.some(t => (pos = d.lo.indexOf(t)) >= 0);
+    const st = pos < 0 ? 0 : Math.max(0, pos - 24), sn = (st ? '…' : '') + d.tx.slice(st, st + 96) + (st + 96 < d.tx.length ? '…' : '');
+    const path = si == null ? '처음 안내' : FLAT[si].g.short + ' › ' + lab(FLAT[si]);
+    return `<button class="sr" data-p="${o.i+1}"><span class="sn">${o.i+1}쪽</span><span class="sx"><b>${hl(d.ti || path)}</b><em>${esc(path)}</em><small>${hl(sn)}</small></span></button>`;
+  }).join('');
+}
+$('nvRes').addEventListener('click', e => { const b = e.target.closest('.sr'); if (b) { closeNav(); go(+b.dataset.p); } });
 
 /* 링크 복사: 주소#읽기방식/페이지  예) robolink-manual.html#scroll/4 */
 $('copy').onclick = () => {
