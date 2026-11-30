@@ -93,14 +93,22 @@
         </div>
       </a>
 
-      <!-- 우측: 로보링크 공식 홈페이지 이동 버튼 -->
+      <!-- 우측: 매뉴얼 + 로보링크 공식 홈페이지 이동 버튼 -->
+      <div class="flex items-center gap-2">
+      <a href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-700 transition-all duration-200">
+        <i class="fa-solid fa-book-open text-[11px]"></i>
+        <span>매뉴얼</span>
+      </a>
       <a href="https://www.robolink.co.kr/web/"
          target="_blank"
          rel="noopener noreferrer"
          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-950 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/60 transition-all duration-200">
-        <span>로보링크 홈페이지로 바로가기</span>
+        <span class="hidden sm:inline">로보링크 홈페이지로 바로가기</span>
+        <span class="sm:hidden">홈페이지</span>
         <span aria-hidden="true" class="text-slate-400">↗</span>
       </a>
+      </div>
     </div>
   </header>
 
@@ -148,6 +156,15 @@
             <span>드론 군무 스튜디오</span>
           </a>
         </div>
+
+        <!-- 통합 매뉴얼 안내 -->
+        <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white/90 border border-slate-200 shadow-sm">
+          <span class="text-xs sm:text-[15px] font-bold text-slate-800"><i class="fa-solid fa-book-open mr-1.5 text-slate-500"></i>처음이신가요? 통합 매뉴얼로 시작해 보세요</span>
+          <a href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-700 transition">
+            <i class="fa-solid fa-book-open text-[10px] sm:text-xs"></i>매뉴얼 보기
+          </a>
+        </div>
       </div>
     </section>
 
@@ -175,6 +192,8 @@
           </div>
 
           <!-- [시뮬레이터 1 실행 링크 수정 위치] href="" 안의 주소를 변경하세요 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a id="manual-sim1" href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold text-violet-800 border-violet-200 hover:bg-violet-50 bg-white border transition-all duration-200 hover:-translate-y-0.5"><i class="fa-solid fa-book-open text-xs"></i><span>매뉴얼</span></a>
           <a href="https://zumi-ai.github.io/python/website/CoDroneEDU_Plus_simulator/CoDrone%20EDU%20AI%20Vision%20Flight%20Lab.html"
              target="_blank"
              rel="noopener noreferrer"
@@ -183,6 +202,7 @@
             <span>시뮬레이터 실행하기</span>
             <span aria-hidden="true" class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </a>
+        </div>
         </div>
 
         <!-- 중단: 좌측 메인 이미지 + 8개 미니 썸네일 / 우측 상단 설명 + 8개 미션 버튼 -->
@@ -273,6 +293,8 @@
           </div>
 
           <!-- [시뮬레이터 2 실행 링크 수정 위치] href="" 안의 주소를 변경하세요 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a id="manual-sim2" href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold text-blue-800 border-blue-200 hover:bg-blue-50 bg-white border transition-all duration-200 hover:-translate-y-0.5"><i class="fa-solid fa-book-open text-xs"></i><span>매뉴얼</span></a>
           <a href="https://zumi-ai.github.io/python/website/zumi_ai_simulator.html"
              target="_blank"
              rel="noopener noreferrer"
@@ -281,6 +303,7 @@
             <span>시뮬레이터 실행하기</span>
             <span aria-hidden="true" class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </a>
+        </div>
         </div>
 
         <!-- 중단: 좌측 메인 이미지 + 7개 미니 썸네일 / 우측 상단 설명 + 4개 모드(및 AI 4개 세부 버튼) -->
@@ -418,6 +441,8 @@
                 class="swarm-mode-btn px-3.5 py-2 rounded-xl border text-base sm:text-lg font-extrabold transition-all duration-200">🛸 드론 군무 시뮬레이터</button>
             </div>
           </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a id="manual-sim3" href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold text-emerald-800 border-emerald-200 hover:bg-emerald-50 bg-white border transition-all duration-200 hover:-translate-y-0.5"><i class="fa-solid fa-book-open text-xs"></i><span>매뉴얼</span></a>
           <a id="sim3-launch-link" href="https://zumi-ai.github.io/python/website/Drone_SWRM_Studio/Drone_SWRM_Studio.html"
              target="_blank" rel="noopener noreferrer"
              class="group inline-flex items-center justify-center gap-2.5 shrink-0 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold text-white bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-600 hover:from-emerald-700 hover:to-emerald-800 ring-4 ring-emerald-500/20 hover:ring-emerald-500/35 shadow-lg shadow-emerald-600/30 hover:shadow-xl hover:shadow-emerald-600/40 transition-all duration-200 hover:-translate-y-0.5">
@@ -425,6 +450,7 @@
             <span>시뮬레이터 실행하기</span>
             <span aria-hidden="true" class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </a>
+        </div>
         </div>
 
         <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -493,12 +519,10 @@
         <span class="text-slate-300">|</span>
         <span>AI · 스마트 교육 웹 시뮬레이터</span>
       </div>
-      <a href="https://www.robolink.co.kr/web/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="font-medium text-slate-600 hover:text-violet-600 transition-colors">
-        로보링크 홈페이지로 바로가기 ↗
-      </a>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html#book/1" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 hover:text-violet-600 transition-colors"><i class="fa-solid fa-book-open mr-1"></i>매뉴얼 보기</a>
+        <a href="https://www.robolink.co.kr/web/" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 hover:text-violet-600 transition-colors">로보링크 홈페이지로 바로가기 ↗</a>
+      </div>
     </div>
   </footer>
 
@@ -537,6 +561,13 @@
   <!-- JAVASCRIPT: 데이터 설정 (이미지 링크 수정 주석) & 상태/썸네일 연동     -->
   <!-- ===================================================================== -->
   <script>
+    // =========================================================================
+    // [매뉴얼 설정] 통합 매뉴얼 파일 위치 / 시뮬레이터별 시작 페이지
+    // =========================================================================
+    const MANUAL_URL = 'https://zumi-ai.github.io/python/website/SIMULATOR_E_manual/manual.html';   // 매뉴얼 뷰어(E-Book) 주소
+    const MANUAL_PAGE = { sim1: 5, sim2: 77, swarmReal: 105, swarmVirtual: 117 }; // 각 시뮬레이터 소개 페이지 번호
+    const manualLink = (page) => MANUAL_URL + '#book/' + page;
+
     // 로컬 이미지 파일이 아직 업로드되지 않았을 때도 깨지지 않고 선명하게 보이도록 SVG 데이터 URI 폴백 생성
     function makeSvgDataUri(theme, code, title, sub) {
       const palettes = {
@@ -1058,6 +1089,7 @@ icon: 'fa-solid fa-boxes-stacked',
       launchLink.href = mode === 'virtual'
         ? 'https://zumi-ai.github.io/python/website/Drone_SWRM_Studio/Drone_SWRM_SIMULATOR.html'
         : 'https://zumi-ai.github.io/python/website/Drone_SWRM_Studio/Drone_SWRM_Studio.html';
+      document.getElementById('manual-sim3').href = manualLink(mode === 'virtual' ? MANUAL_PAGE.swarmVirtual : MANUAL_PAGE.swarmReal);
       const realBtn = document.getElementById('swarm-mode-real');
       const virtualBtn = document.getElementById('swarm-mode-virtual');
       [realBtn, virtualBtn].forEach(btn => btn.className = 'swarm-mode-btn px-3.5 py-2 rounded-xl border text-base sm:text-lg font-extrabold transition-all duration-200 bg-white border-emerald-200 text-slate-600 hover:bg-emerald-50');
@@ -1160,6 +1192,8 @@ icon: 'fa-solid fa-boxes-stacked',
 
     // 초기화 실행 (모든 시뮬레이터 초기 미선택 상태 + 기본 설명 표시 + 썸네일 스트립 생성)
     window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('manual-sim1').href = manualLink(MANUAL_PAGE.sim1);
+      document.getElementById('manual-sim2').href = manualLink(MANUAL_PAGE.sim2);
       renderStandardButtons('sim1');
       renderThumbnails('sim1');
       updateDescriptionBox('sim1');
