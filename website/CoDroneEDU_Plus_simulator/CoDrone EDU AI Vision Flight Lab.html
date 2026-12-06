@@ -1078,11 +1078,144 @@ body:not(.m) #gameRobolinkLogo{display:block}
 /* yellow notice for the Flight School stage hints */
 .stg small.pt-rec{display:block;margin-top:7px;padding:7px 10px;border:1.5px solid #f0b72f;border-radius:9px;background:#fff1b8;color:#5a3d00;font-weight:800;font-size:12.5px;line-height:1.45}
 </style>
+<style id="hud-redesign">
+/* ===== 좌측 상단 상태 창(HUD) 개편: 읽기 쉬운 카드형 ===== */
+body #hud{width:clamp(272px,23vw,332px);max-width:calc(100vw - 24px);padding:0;box-sizing:border-box;border:1px solid #ffffff24;border-radius:16px;background:rgba(8,15,30,.9);box-shadow:0 12px 32px #0007;font-size:14px;line-height:1.5;max-height:calc(100vh - 190px)!important;overflow-y:auto!important;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+body #hud h3{display:flex;align-items:center;gap:8px;margin:0;padding:12px 14px 10px;font:800 16px/1.3 Sora,'Noto Sans KR',sans-serif;letter-spacing:-.01em;cursor:pointer}
+body #hud h3::after{margin-left:auto;font-size:12px;opacity:.7}
+body #hud .tm{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1px;margin:0 14px;border-radius:10px;overflow:hidden;background:#ffffff1c}
+body #hud .tm>div{display:flex;flex-direction:column;gap:2px;padding:7px 10px;background:#0d1a33;min-width:0}
+body #hud .tm span{font-size:11.5px;color:#8fa6c9}
+body #hud .tm b{font:700 14px/1.25 Sora,'Noto Sans KR',sans-serif;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #hud #mis{margin:0;padding:12px 14px 14px;border:0}
+
+/* 단계 배너: 튜토리얼 / 연습 / 도전을 색으로 구분 */
+#mis .sg{margin:0 0 12px;padding:10px 12px 12px;border-radius:12px;background:#ffffff0d;border-left:4px solid var(--kc,#5aa0ff)}
+#mis .sg.k-tut{--kc:#4da3ff}#mis .sg.k-prc{--kc:#35c28a}#mis .sg.k-fin{--kc:#ffb020}
+#mis .sh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:800 14px/1.35 Sora,'Noto Sans KR',sans-serif;color:#fff}
+#mis .kb{flex:none;padding:2px 9px;border-radius:999px;background:var(--kc);color:#08101f;font-size:12px;font-weight:800}
+#mis .st{min-width:0}
+#mis .tmr{margin:6px 0 0;font:800 32px/1.1 Sora,sans-serif;font-variant-numeric:tabular-nums;color:#ffd24d}
+#mis .pen{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;background:#d83a3a;font-size:12.5px;font-weight:700}
+#mis .stp{height:6px;margin:8px 0 5px;border-radius:3px;background:#ffffff24;overflow:hidden}
+#mis .stp i{display:block;height:100%;border-radius:3px;background:var(--kc);transition:width .3s}
+#mis .sm{margin-bottom:6px;font-size:12.5px;color:#b9cae6}#mis .sm b{color:#fff}
+
+/* 버튼형 칩, 막대 */
+body #hud .ch{display:inline-flex;align-items:center;gap:4px;margin:3px 6px 3px 0;padding:6px 11px;border-radius:9px;background:#ffffff14;border:1px solid #ffffff2a;font-size:13px;font-weight:600;color:#fff;line-height:1.2;cursor:pointer}
+body #hud .ch:hover{background:#ffffff28}
+body #hud .ch.on{background:#ffb020;border-color:#ffb020;color:#111}
+body #hud .bar{width:min(140px,50%);height:10px;border-radius:5px;background:#ffffff26}
+#mis .zh{font-size:13.5px;line-height:1.8;color:#c3d1ea}
+#mis .zh b{color:#fff;font-variant-numeric:tabular-nums}
+#mis .zh small{font-size:12.5px;line-height:1.5}
+
+/* 스마트 농업 패널 */
+.fm .md{margin-bottom:6px}
+.fm .kv{display:flex;align-items:center;gap:8px;margin:4px 0;color:#9fb3d4;font-size:13px}
+.fm .kv>span:first-child{width:48px;flex:none}
+.fm .kv b{color:#fff}.fm .kv .sp2{margin-left:auto}
+.fm .td{margin:10px 0 8px;padding:8px 10px;border-radius:10px;background:#1c3b78;color:#fff;font-weight:700;font-size:13px;line-height:1.4}
+.fm .pl{display:grid;gap:5px}
+.fm .pr{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#ffffff0c;border:1px solid transparent}
+.fm .pr.ok{background:#1d4d36;border-color:#35c28a66}
+.fm .pr>b{font:800 15px Sora,sans-serif;color:#fff}
+.fm .pc{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;line-height:1.35}
+.fm .pc .v{color:#e8f2ff;font-weight:600}.fm .pc .x{color:#ffcf66}
+.fm .pr>i{font-style:normal}
+
+/* 접었을 때: 단계 배너(도전은 타이머)만 남김 */
+body #hud.min .tm,body #hud.min .zh,body #hud.min .stp,body #hud.min .sm,body #hud.min .ch{display:none}
+body #hud.min #mis{display:block;padding:0 14px 12px}
+body #hud.min h3{padding-bottom:8px}
+body #hud.min .sg{margin:0}
+
+/* 가이드 박스가 좌측 HUD와 겹치지 않도록 (데스크톱) */
+@media (min-width:901px){#tip{max-width:min(760px,calc(100vw - 720px))}}
+
+@media (max-width:700px),(max-height:480px){
+ body #hud{width:min(262px,56vw);font-size:12.5px;max-height:calc(100vh - 150px)!important}
+ body #hud h3{padding:9px 11px 8px;font-size:14px}
+ body #hud .tm{margin:0 11px}body #hud .tm b{font-size:13px}
+ body #hud #mis{padding:10px 11px 12px}
+ #mis .tmr{font-size:24px}
+ body #hud .ch{padding:5px 9px;font-size:12px}
+}
+
+/* ===== 모바일: 시작 버튼 항상 보이게 + 단계 선택창 잘림 수정 ===== */
+.bc{box-sizing:border-box}
+#mobStart{display:none}
+@media (max-width:900px){
+ #menu #mobStart{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;padding:14px 16px;border:0;border-radius:14px;background:linear-gradient(110deg,#23baff,#1768dc);color:#fff;font:800 16px 'Noto Sans KR',sans-serif;box-shadow:0 5px 0 #0b4a9b,0 12px 28px #0008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mobStart:disabled{opacity:.55}
+ #menu{padding-bottom:84px;box-sizing:border-box}
+}
+@media (max-width:600px){
+ #stm .bc{width:calc(100vw - 24px);max-height:92vh}
+ .stg{flex-wrap:wrap;row-gap:8px}
+ .stg div{flex:1 1 calc(100% - 44px)}
+ .stg>button{flex:1 1 calc(50% - 8px);padding:11px 12px}
+}
+/* ===== 모바일 터치 UI 간소화: 버튼은 작고 반투명하게, 화면은 넓게 ===== */
+@media (pointer:coarse),(max-width:900px){
+ :root{--tb:40px;--ah:34px}
+ body #tl,body #tr,body #ta{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body #tl::after,body #tr::after,body #ta::before{display:none!important}
+ body #tl{gap:3px!important;left:calc(8px + env(safe-area-inset-left,0px))!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+ body #tr{gap:3px!important;right:calc(8px + env(safe-area-inset-right,0px))!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+ body .tb{border-radius:10px!important;background:rgba(9,30,59,.58)!important;border:1px solid rgba(173,211,255,.35)!important;font-size:12px!important;opacity:1!important;box-shadow:none!important;padding:0 3px!important;line-height:1.1}
+ body .tb.a{background:rgba(27,105,218,.7)!important}
+ body .tb.f{background:rgba(208,58,51,.7)!important}
+ body #ta{gap:4px!important}
+ body #ta .tb{height:var(--ah)!important;min-width:0!important;width:auto;padding:0 8px!important;font-size:11.5px!important}
+}
+
+/* 세로 폰: 이동·회전 버튼 위에 기능 버튼 한 줄, 그 위에 가이드 */
+@media (max-width:900px) and (orientation:portrait){
+ body #ta{left:8px!important;right:8px!important;transform:none!important;width:auto!important;max-width:none!important;flex-wrap:nowrap!important;justify-content:center;gap:3px!important;bottom:calc(14px + 3*var(--tb) + 6px + env(safe-area-inset-bottom,0px))!important}
+ body #ta .tb{flex:1 1 0!important;max-width:64px;padding:0 2px!important;font-size:11px!important}
+ body #tip{top:auto;bottom:calc(14px + 3*var(--tb) + 6px + var(--ah) + 8px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px);width:max-content;padding:6px 10px 7px;font-size:12.5px;line-height:1.4;border-radius:12px}
+ body #tip:not(:empty)::before{display:none}
+ body #hud{top:calc(50px + env(safe-area-inset-top,0px))}
+ body #pip{top:calc(50px + env(safe-area-inset-top,0px));width:min(26vw,200px)}
+ body #mm{top:calc(50px + env(safe-area-inset-top,0px) + min(26vw,200px)*.625 + 6px);width:min(26vw,150px);height:min(26vw,150px)}
+}
+
+/* 가로 폰(높이 작음): 버튼을 코너로, 가이드는 위쪽 가운데 */
+@media (max-height:520px) and (orientation:landscape){
+ :root{--tb:clamp(30px,11vh,42px);--ah:clamp(28px,9vh,34px);--ph:min(30vh,125px);--mmw:min(20vh,110px)}
+ body #ta{left:50%!important;transform:translateX(-50%)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:calc(100vw - 2*(3*var(--tb) + 30px))!important;flex-wrap:nowrap!important}
+ body #hud{width:min(210px,32vw)}
+ body #tip{top:calc(46px + env(safe-area-inset-top,0px));bottom:auto;left:232px;transform:none;animation:none;width:max-content;min-width:0;max-width:calc(100vw - 232px - var(--ph)*1.6 - 40px);padding:5px 10px 6px;font-size:12px;line-height:1.35;border-radius:10px}
+ body #tip:not(:empty)::before{display:none}
+ body #pip{top:calc(46px + env(safe-area-inset-top,0px));width:calc(var(--ph)*1.6)}
+ body #mm{top:calc(46px + env(safe-area-inset-top,0px) + var(--ph) + 6px);width:var(--mmw);height:var(--mmw)}
+ body #toast{top:calc(46px + 44px + env(safe-area-inset-top,0px))}
+ body #wn{top:calc(46px + 80px + env(safe-area-inset-top,0px))}
+}
+@media (max-height:300px) and (orientation:landscape){
+ body #tip{max-width:calc(100vw - 232px - var(--ph)*1.6 - 150px)}
+ body #mm{top:calc(46px + env(safe-area-inset-top,0px));right:calc(12px + var(--ph)*1.6 + 8px);width:min(34vh,90px);height:min(34vh,90px)}
+ body #hud.min .sh .st{display:none}
+ body #hud.min h3{padding:6px 10px 4px;font-size:13px}
+ body #hud.min #mis{padding:0 10px 8px}
+ body #hud.min .sg{padding:4px 8px}
+ body #hud.min .tmr{margin:0;font-size:18px}
+}
+/* 회전·고도 버튼: 글자가 줄바꿈되지 않게 가로를 넓히고, 로고는 버튼 위로 */
+@media (pointer:coarse),(max-width:900px){
+ body #tr{grid-template-columns:repeat(3,calc(var(--tb)*1.3))!important}
+ body #tr .tb{width:auto!important;min-width:0!important;font-size:10.5px!important;white-space:nowrap;padding:0 1px!important}
+}
+@media (max-height:520px) and (orientation:landscape){
+ #gameRobolinkLogo{bottom:calc(8px + 2*var(--tb) + 22px + env(safe-area-inset-bottom,0px))!important;width:84px!important;max-height:34px!important}
+}
+@media (max-height:300px) and (orientation:landscape){#gameRobolinkLogo{display:none!important}}
+</style>
 </head>
 <body class="m">
-<img id="gameRobolinkLogo" src="https://zumi-ai.github.io/python/website/SIMULATOR/image/logo.png" alt="Robolink" aria-hidden="true">
-<div id="hud" class="pn"><h3 id="zn"></h3><div class="s" id="stat"></div>
-<div class="r">Altitude <b id="alt"></b></div><div class="r">Speed <b id="spd"></b></div>
+<img id="gameRobolinkLogo" src="https://zumi-ai.github.io/python/website/SIMULATOR/image/logo.png" alt="Robolink" aria-hidden="true" onerror="this.remove()">
+<div id="hud" class="pn"><h3 id="zn"></h3><div class="tm"><div><span id="lblSt">상태</span><b id="stat"></b></div><div><span id="lblAlt">고도</span><b id="alt"></b></div><div><span id="lblSpd">속도</span><b id="spd"></b></div></div>
 <div id="mis"></div></div><div id="tip" class="pn"></div>
 <div id="ctl"><button class="ib" id="bg" title="Sound">⚙</button><button class="ib" id="bcdr" title="CoDrone EDU Controller" aria-label="CoDrone EDU 조종기 연결">🎮</button><button class="ib" id="bq" title="Mission info">?</button><button class="ib" id="bl"></button><button class="ib" id="bp" title="Pause (Esc)">⏸</button><button class="ib" id="br" title="Restart this space">↻</button><button class="ib" id="bh" title="Back to start">⌂</button></div>
 <div id="pip"><canvas id="ov"></canvas><span id="pipl">● AI camera</span></div>
@@ -1103,10 +1236,66 @@ body:not(.m) #gameRobolinkLogo{display:block}
 <div class="hb"><button id="cdHomeBtn" type="button" aria-label="조종기 연결" title="조종기 연결">🎮 연결</button><button id="gm" class="pill" aria-label="Sound settings">⚙</button><button id="lgb" class="pill"></button></div>
 <div id="intro"><p class="sub" id="sub"></p><p class="lead" id="lead"></p><div class="pg"><span id="plbl"></span><div class="pgb"><i id="pgi"></i></div><b id="pgt"></b></div></div>
 <div id="sel"><div id="missionLabel"><span id="ml"></span><small>SELECT YOUR FLIGHT MISSION</small></div><div id="tabs"></div><div id="gcard"><button class="nv" id="gp" aria-label="Previous">◀</button><div class="gb" id="gbody"></div><button class="nv" id="gn" aria-label="Next">▶</button></div></div>
-</div></div>
+</div><button id="mobStart" type="button"></button></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+/* iOS/Safari: three r128 GLTFLoader의 ImageBitmap 텍스처 로딩이 멈추는 문제를 피하고, 로딩이 지연되면 원인을 화면에 표시 */
+(function(){
+ var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),saf=/^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+ window.createImageBitmap=undefined; /* 텍스처를 <img> 방식으로만 읽게 함 (blob/fetch 방식이 막힌 환경 대비) */
+ /* 내장 GLTF의 JPEG 텍스처를 data: URI 이미지로 바꿔 전달 (plain=true 이면 텍스처 없는 어두운 단색 모델) */
+ window.codroneShrink=function(root){
+  try{
+   if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;
+   var seen=new Set();
+   root.traverse(function(o){var m=o.material;if(!m)return;(Array.isArray(m)?m:[m]).forEach(function(mm){
+    ['map','normalMap','metalnessMap','roughnessMap','aoMap','emissiveMap'].forEach(function(k){
+     var t=mm[k];if(!t||seen.has(t))return;seen.add(t);
+     var im=t.image,w=im&&(im.naturalWidth||im.width),h=im&&(im.naturalHeight||im.height);
+     if(!w||!h||Math.max(w,h)<=1024)return;
+     var s=1024/Math.max(w,h),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+     c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;
+    })})});
+  }catch(e){console.warn('texture shrink failed',e)}
+ };
+ window.codroneGltf=function(plain){
+  var k=plain?'p':'t',c=window.codroneGltf;if(c[k])return c[k];
+  var j=JSON.parse(GLTF_JSON);
+  if(plain){delete j.textures;delete j.images;(j.materials||[]).forEach(function(m){m.pbrMetallicRoughness={baseColorFactor:[.62,.64,.68,1],metallicFactor:.3,roughnessFactor:.55};delete m.normalTexture;delete m.emissiveTexture;delete m.occlusionTexture})}
+  else try{
+   var u=j.buffers[0].uri,bin=atob(u.slice(u.indexOf(',')+1)),n=bin.length,by=new Uint8Array(n);
+   for(var i=0;i<n;i++)by[i]=bin.charCodeAt(i);
+   j.images.forEach(function(im){
+    if(im.bufferView==null)return;
+    var bv=j.bufferViews[im.bufferView],o=bv.byteOffset||0,e=o+bv.byteLength,s='';
+    for(var p=o;p<e;p+=8192)s+=String.fromCharCode.apply(null,by.subarray(p,Math.min(e,p+8192)));
+    im.uri='data:'+(im.mimeType||'image/jpeg')+';base64,'+btoa(s);delete im.bufferView;
+   });
+  }catch(err){console.warn('texture inline failed',err)}
+  return c[k]=JSON.stringify(j);
+ };
+ var errs=[];
+ addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' (line '+e.lineno+')':''))});
+ addEventListener('unhandledrejection',function(e){errs.push(String(e.reason&&e.reason.message||e.reason))});
+ setTimeout(function(){
+  if(typeof ready!=='undefined'&&ready)return;
+  var d=document.createElement('div');d.id='loadDiag';
+  d.textContent='3D 모델 로딩이 지연되고 있어요. 새로고침하거나 최신 Chrome/Safari로 열어 보세요.'+(errs.length?' [오류: '+errs[0].slice(0,120)+']':'')+(window.THREE?'':' [three.js를 불러오지 못했어요: 인터넷 연결을 확인하세요]');
+  d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;padding:10px 14px;border-radius:12px;background:#b3261e;color:#fff;font:600 13px/1.5 "Noto Sans KR",sans-serif;box-shadow:0 6px 20px #0006';
+  d.onclick=function(){d.remove()};document.body.appendChild(d);
+  var t=setInterval(function(){if(typeof ready!=='undefined'&&ready){d.remove();clearInterval(t)}},500);
+ },20000);
+ setTimeout(function(){
+  if(window.THREE||document.getElementById('loadDiag'))return;
+  var d=document.createElement('div');d.id='loadDiag';
+  d.textContent='3D 엔진(three.js)을 불러오지 못했어요. 인터넷 연결 또는 학교 네트워크가 cdn.jsdelivr.net 을 막고 있는지 확인해 주세요.';
+  d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;padding:10px 14px;border-radius:12px;background:#b3261e;color:#fff;font:600 13px/1.5 "Noto Sans KR",sans-serif;box-shadow:0 6px 20px #0006';
+  d.onclick=function(){d.remove()};document.body.appendChild(d);
+ },6000);
+})();
+</script>
 <script>
 // Main menu 3D product preview.
 // Reuse the exact GLTF_JSON asset embedded for the missions, so the menu does not
@@ -1164,10 +1353,9 @@ body:not(.m) #gameRobolinkLogo{display:block}
 
       // GLTF_JSON is the same CoDrone model data used by the mission scenes.
       // Parsing embedded data avoids local-file CORS/path failures.
-      new THREE.GLTFLoader().parse(
-        GLTF_JSON,
-        '',
-        (gltf) => {
+      const heroOk = (gltf) => {
+          if (model) return;
+          codroneShrink(gltf.scene);
           model = gltf.scene;
           model.traverse(o => { if (o.isMesh && o.material) {
             o.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>',
@@ -1201,12 +1389,16 @@ body:not(.m) #gameRobolinkLogo{display:block}
           model.position.y = 0;
           model.rotation.set(-0.08, 0.48, 0.04);
           scene.add(model);
-        },
-        (error) => {
-          console.warn('Main menu CoDrone EDU embedded GLB parse failed:', error);
-          // Intentionally leave the preview blank on failure.
-        }
-      );
+        };
+      let heroPlain = false;
+      const heroFail = (error) => {
+        console.warn('Main menu CoDrone EDU embedded GLB parse failed:', error);
+        if (heroPlain || model) return;
+        heroPlain = true;
+        try { new THREE.GLTFLoader().parse(codroneGltf(true), '', heroOk, (e) => console.warn(e)); } catch (e) { console.warn(e); }
+      };
+      try { new THREE.GLTFLoader().parse(codroneGltf(false), '', heroOk, heroFail); } catch (e) { heroFail(e); }
+      setTimeout(() => { if (!model) heroFail('timeout'); }, 10000);
 
       // Mouse/touch orbit and wheel zoom for the hero model.
       // The camera orbits the model, preserving the model's own three-quarter pose.
@@ -1265,6 +1457,7 @@ body:not(.m) #gameRobolinkLogo{display:block}
         frameId = requestAnimationFrame(animate);
         const dt = previous ? Math.min((time - previous) / 1000, 0.05) : 0;
         previous = time;
+        if (!document.body.classList.contains('m')) return; /* 미션 중에는 메인 화면 3D를 그리지 않음 */
         if (model && !dragging && time > interactingUntil) {
           spherical.theta += dt * 0.18; // Resume slow automatic orbit when the user stops interacting.
           applyOrbit();
@@ -1361,23 +1554,37 @@ function build(gltf){
 const P=new THREE.Vector3(0,REST,6),V=new THREE.Vector3(),look=new THREE.Vector3(),clock=new THREE.Clock(),K={},PAD={roll:0,pitch:0,yaw:0,throttle:0,camTilt:0,camPan:0};
 let bt=0,holdH=0,orbit=0,elev=.526,camYaw=Math.PI,zoom=1,zoomT=1,state='loading',st=0,om=0,yaw=Math.PI,pitch=0,roll=0,targetY=0,y0=0,time=0,tilt=0,cameraPan=0,muted=false,fpvMode=false,toastT=0;
 const LABEL={loading:'Loading…',landed:'Landed · ready',spinup:'Starting motors',takeoff:'Taking off…',flying:'Flying',landing:'Landing…',spindown:'Motors stopping'};
-const toast=(m,c)=>{const e=$('toast');e.textContent=m;e.className='on '+(c||'');toastT=2.8;SND.play(c==='g'?'ok':c==='r'?'warn':'info')};
+/* ===== stall hint: shown in 'final' challenges when no progress for a while ===== */
+var SH={t:0,show:0,el:null},SH_STALL=30,SH_SHOW=14;
+function shHide(){if(SH.el)SH.el.classList.remove('on');SH.show=0}
+function shShow(){let txt='';try{txt=Z&&Z.coach?Z.coach():''}catch(e){}if(!txt)return;
+ if(!SH.el){const st=document.createElement('style');st.textContent='#stallHint{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:8;width:min(380px,88vw);box-sizing:border-box;padding:12px 14px;border-radius:14px;background:rgba(8,15,30,.94);border:2px solid #ffb020;color:#fff;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;font-family:Sora,"Noto Sans KR",sans-serif}#stallHint.on{opacity:1;transform:translate(-50%,0);visibility:visible}#stallHint b{display:block;font-size:14px;color:#ffb020;margin-bottom:4px}#stallHint p{margin:0;font-size:14px;line-height:1.5;word-break:keep-all}#stallHint button{pointer-events:auto;margin-top:8px;float:right;min-height:34px;padding:6px 16px;border:0;border-radius:9px;background:#ffb020;color:#111;font:800 13px Sora,"Noto Sans KR",sans-serif;cursor:pointer}#stallHint:after{content:"";display:block;clear:both}@media (pointer:coarse),(max-width:900px){#stallHint{padding:7px 12px;border-width:1px;border-radius:12px;background:rgba(8,15,30,.88)}#stallHint.on{pointer-events:auto}#stallHint b,#stallHint button{display:none}#stallHint p{font-size:12px;line-height:1.4}}';document.head.appendChild(st);
+  const d=document.createElement('div');d.id='stallHint';d.setAttribute('role','status');d.innerHTML='<b></b><p></p><button type="button"></button>';d.onclick=shHide;document.body.appendChild(d);SH.el=d}
+ const e=SH.el,mob=matchMedia('(pointer:coarse),(max-width:900px)').matches;
+ e.querySelector('b').textContent='💡 '+tr('Stuck? Here is a hint','막혔나요? 힌트예요');e.querySelector('p').textContent=(mob?'💡 ':'')+txt;e.querySelector('button').textContent=tr('Got it','확인');
+ /* on touch layouts sit just above the on-screen action buttons, between the two side pads, so the drone and the HUD stay visible */
+ e.style.bottom='';e.style.width='';
+ try{const ta=$('ta');if(mob&&ta&&getComputedStyle(ta).display!=='none'){const r=ta.getBoundingClientRect(),a=$('tl').getBoundingClientRect(),b=$('tr').getBoundingClientRect();
+  e.style.bottom=Math.max(8,innerHeight-r.top+8)+'px';
+  if(r.top>=Math.min(a.top,b.top)){e.style.width=Math.max(150,Math.min(380,b.left-a.right-16))+'px'}}}catch(x){}
+ e.classList.add('on');SH.show=SH_SHOW;SND.play('info')}
+const toast=(m,c)=>{const e=$('toast');e.textContent=m;e.className='on '+(c||'');toastT=2.8;if(c==='g'){SH.t=0;if(SH.show>0)shHide()}SND.play(c==='g'?'ok':c==='r'?'warn':'info')};
 function toggle(){if(state==='landed'){state='spinup';st=0}else if(state==='flying')state='landing'}
 function resetPose(){P.set(Z.sx,REST+(Z.sy||0),Z.sz);V.set(0,0,0);yaw=Z.yaw;camYaw=yaw;state='landed';om=0;tilt=(Z&&Z.tilt0)||0;orbit=0;look.copy(P);cam.position.set(P.x-Math.sin(yaw)*9.5,P.y+5.5,P.z-Math.cos(yaw)*9.5)}
 function once(c){if(zi<0)return;if(c==='Escape')return pause();if(paused)return;audio();
- if(c==='Space')toggle();else if(c==='KeyC'){SND.play('click');fpvMode=!fpvMode;PAD.camTilt=0;PAD.camPan=0;if(fpvMode)cameraPan=0;$('pip').className=fpvMode?'full':'';if(fpvMode)tutEv('cam')}else if(c==='KeyZ'){ZM=ZM%3+1;SND.play('click');toast(tr('Camera zoom ×'+ZM,'카메라 확대 ×'+ZM));tutEv('zoom')}
+ if(c==='Space')toggle();else if(c==='KeyC'){SND.play('click');fpvMode=!fpvMode;PAD.camTilt=0;PAD.camPan=0;if(fpvMode)cameraPan=0;$('pip').className=fpvMode?'full':'';if(fpvMode)tutEv('cam');else tutEv('camoff')}else if(c==='KeyZ'){ZM=ZM%3+1;SND.play('click');toast(tr('Camera zoom ×'+ZM,'카메라 확대 ×'+ZM));tutEv('zoom')}
  else if(c==='KeyF'){if(Z.scan)SND.play('shutter');$('fl').className='';void $('fl').offsetWidth;$('fl').className='on';Z.scan&&Z.scan(lock)}
  else if(c==='KeyM')muted=!muted;else Z.key&&Z.key(c)}
 const kd=c=>{if(K[c])return;K[c]=true;once(c)},ku=c=>K[c]=false;
 addEventListener('keydown',e=>{if(zi<0)return;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat)kd(e.code)});
 addEventListener('keyup',e=>ku(e.code));addEventListener('blur',()=>{for(const k in K)K[k]=false});
-addEventListener('wheel',e=>{e.preventDefault();zoomT=clamp(zoomT*Math.exp(e.deltaY*.0012),.35,3)},{passive:false});
+addEventListener('wheel',e=>{if(zi<0||paused||brief||(e.target.closest&&e.target.closest('#stm,#rsl,#bf,#ps,#sp,#help,#hud,#padTut,#cdLink,.bc,#menu')))return;e.preventDefault();zoomT=clamp(zoomT*Math.exp(e.deltaY*.0012),.35,3)},{passive:false});
 (function(){const c=renderer.domElement;let dr=false;c.addEventListener('pointerdown',e=>{dr=true;c.setPointerCapture(e.pointerId)});
  c.addEventListener('pointermove',e=>{if(!dr)return;orbit-=e.movementX*.006;elev=clamp(elev+e.movementY*.005,.05,1.45)});
  const up=()=>dr=false;c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('dblclick',()=>{orbit=0;elev=.526;zoomT=1})})();
 const mkb=(id,t,c,k)=>{const b=document.createElement(t||c?'button':'span');if(t||c){b.className='tb '+(k||'');b.textContent=t;b.dataset.c=c;b.addEventListener('pointerdown',e=>{e.preventDefault();kd(c)});['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,()=>ku(c)));b.addEventListener('contextmenu',e=>e.preventDefault())}$(id).appendChild(b)};
 [['','',0],['▲','ArrowUp'],['','',0],['◀','ArrowLeft'],['','',0],['▶','ArrowRight'],['','',0],['▼','ArrowDown']].forEach(a=>mkb('tl',...a));
-[['⟲','KeyA'],['Up','KeyW'],['⟳','KeyD'],['Cam ▾','KeyQ'],['Down','KeyS'],['Cam ▴','KeyE']].forEach(a=>mkb('tr',...a));
+[['⟲','KeyA'],['Up','KeyW'],['⟳','KeyD'],['Tilt ▾','KeyQ'],['Down','KeyS'],['Tilt ▴','KeyE']].forEach(a=>mkb('tr',...a));
 [['Take off','Space','a'],['SCAN','KeyF','f'],['View','KeyC'],['Zoom','KeyZ'],['Grip','Digit1','z12'],['Water','Digit2','z12'],['Grab','KeyG','zg'],['Spray','KeyX','zx']].forEach(a=>mkb('ta',...a));
 let AC;function audio(){SND.init()}
 const lerpAng=(a,b,t)=>a+(((b-a+Math.PI*3)%(Math.PI*2))-Math.PI)*t;
@@ -1829,6 +2036,21 @@ const WLN={deer:['Water deer','고라니'],boar:['Wild boar','멧돼지'],bear:[
 function heliM(){const g=new THREE.Group();pb(g,2.2,2,5,0xe8412f,0,1.2,0);pb(g,.5,.5,5,0xe8412f,0,1.6,-4.5);pb(g,.1,1.6,.6,0xffffff,0,2.2,-7);pb(g,2.3,.3,2.2,0x9fd0ff,0,1.5,1.6);pb(g,.1,.1,3.5,0x222222,-1.1,0,0);pb(g,.1,.1,3.5,0x222222,1.1,0,0);const r=new THREE.Group();r.position.y=2.4;g.add(r);pb(r,10,.08,.4,0x333333,0,0,0);pb(r,.4,.08,10,0x333333,0,0,0);g.userData.rotor=r;return g}
 
 /* ===== stages, tutorial, timer, scoreboard ===== */
+function disposeTree(o){const seen=new Set();o.traverse(n=>{if(n.geometry&&!seen.has(n.geometry)){seen.add(n.geometry);n.geometry.dispose()}
+ const m=n.material;if(!m)return;(Array.isArray(m)?m:[m]).forEach(mm=>{if(seen.has(mm))return;seen.add(mm);for(const k in mm){const v=mm[k];if(v&&v.isTexture&&!seen.has(v)){seen.add(v);v.dispose()}}mm.dispose()})})}
+function farmOk(p){return !p.need||p.cells.filter(c=>c.bad).length<=Math.floor(p.bad0*.1)}
+function farmInfo(){const f=F5,PS=f.plots.slice().sort((a,b)=>Math.hypot(P.x-a.px,P.z-a.pz)-Math.hypot(P.x-b.px,P.z-b.pz)),todo=PS.filter(p=>!(p.logC&&p.logH)),spray=PS.filter(p=>p.need&&!farmOk(p)),rem=p=>p.cells.filter(c=>c.bad).length,
+ miss=p=>{const a=[];if(!p.logC)a.push(tr('crop','작물'));if(!p.logH)a.push(tr('health '+p.nSeen+'/2','건강 '+p.nSeen+'/2'));return a.join(' + ')};
+ let msg='';
+ if(todo.length){const p=todo[0];msg=tr('Next: plot '+p.L+' ('+miss(p)+').','다음: '+p.L+'구역 ('+miss(p)+').')}
+ else if(spray.length){const p=spray[0];msg=tr('All fields scanned! Spray plot '+p.L+' ('+rem(p)+' damaged patches left).','모든 밭 스캔 완료! '+p.L+'구역에 살포하세요 (피해 구역 '+rem(p)+'곳 남음).')+(fpvMode?tr(' Press C to return to the drone view so you can see the spray.',' C로 드론 시점으로 돌아오면 살포 모습이 잘 보여요.'):'')}
+ return{todo,spray,msg,rem}}
+function farmSfx(pl){let s='';
+ if(pl.logC&&pl.logH)s=tr(' · Plot '+pl.L+' scan complete ✅',' · '+pl.L+'구역 조사 완료 ✅')+(pl.need&&!farmOk(pl)?tr(' · now spray it',' · 이제 살포하세요'):'');
+ else if(pl.logH)s=tr(' · now record the crop (press 1)',' · 이제 1을 눌러 작물을 기록하세요');
+ else if(pl.nSeen>0)s=' ('+pl.nSeen+'/2)';
+ else if(pl.logC)s=tr(' · next: Health view (press 2)',' · 다음: 2를 눌러 건강 확인');
+ $('toast').textContent+=s}
 var STG=null,PROG={done:{},best:{},name:''},ZM=1,inStg=-1;
 try{const s=JSON.parse(localStorage.getItem('cd_prog')||'null');if(s)PROG=Object.assign(PROG,s)}catch(e){}
 /* v2: a new first stage (controller tutorial) was added to Flight School -> shift old progress by one slot, once */
@@ -1841,12 +2063,13 @@ function pruneZoom(){const s=STG;if(!controllerConnected||!s||s.zi!==0||!s.steps
 function tutEv(n){pruneZoom();const s=STG;if(!s||!s.steps||s.fin)return;const st=s.steps[s.step];if(st&&st.ev===n){s.step++;SND.play('ok');if(s.step>=s.steps.length)stageClear();else toast(tr('Step done! ','단계 완료! ')+stepText(s.steps[s.step]),'g')}}
 function penalty(sec,why){if(STG&&STG.def.k==='final'&&!STG.fin){STG.pen+=sec;toast((why||'')+' +'+sec+tr(' s penalty',' 초 페널티'),'r')}}
 function stageClear(){const s=STG;if(!s||s.fin)return;s.fin=true;const z=s.zi;(PROG.done[z]=PROG.done[z]||[])[s.idx]=1;saveProg();SND.play('win');if(s.idx===ZONES[z].stages.length-1)cleared[z]=1;
- if(s.def.k==='final')setTimeout(openResult,900);else setTimeout(()=>{goHome();openStages(z,tr('Stage cleared! ','스테이지 클리어! '))},1600)}
-function stageHud(){const s=STG;if(!s)return'';const d=s.def,ic=d.k==='tut'?'🎓':d.k==='final'?'🏆':'🎯';let h=`<div class="sh">${ic} ${T2(d.t)}</div>`;
- if(d.k==='tut'&&s.steps&&!s.fin)h+=`<small>${tr('Step','단계')} ${Math.min(s.step+1,s.steps.length)}/${s.steps.length} · ${s.steps.slice(0,s.step).length} ✅</small><span class="ch" data-k="Skip">⏭ ${tr('Skip tutorial','튜토리얼 건너뛰기')}</span><br>`;
- if(d.k==='prac'&&!s.fin)h+=`<span class="ch" data-k="Skip">⏭ ${tr('Skip practice','연습 건너뛰기')}</span><br>`;
- if(d.k==='final')h+=`⏱ <b>${fmtT(s.t+s.pen)}</b>${s.pen?` <small style="display:inline">(+${s.pen}s ${tr('penalty','페널티')})</small>`:''}<br>`;
- return h}
+ if(s.def.k==='final')setTimeout(openResult,900);else setTimeout(()=>{if(STG!==s)return;goHome();openStages(z,tr('Stage cleared! ','스테이지 클리어! '))},1600)}
+function stageHud(){const s=STG;if(!s)return'';const d=s.def,kn=d.k==='tut'?tr('Tutorial','튜토리얼'):d.k==='final'?tr('Challenge','도전'):d.k==='pad'?tr('Controller','조종기'):tr('Practice','연습'),kc=d.k==='tut'?'tut':d.k==='final'?'fin':'prc';
+ let h=`<div class="sg k-${kc}"><div class="sh"><span class="kb">${kn}</span><span class="st">${T2(d.t).replace(/^[^:：]*[:：]\s*/,'')}</span></div>`;
+ if(d.k==='tut'&&s.steps&&!s.fin){const n=s.steps.length,c=Math.min(s.step+1,n);h+=`<div class="stp"><i style="width:${Math.round(s.step/n*100)}%"></i></div><div class="sm">${tr('Step','단계')} <b>${c}</b> / ${n}</div><span class="ch" data-k="Skip">⏭ ${tr('Skip tutorial','튜토리얼 건너뛰기')}</span>`}
+ if(d.k==='prac'&&!s.fin)h+=`<span class="ch" data-k="Skip">⏭ ${tr('Skip practice','연습 건너뛰기')}</span>`;
+ if(d.k==='final')h+=`<div class="tmr">⏱ ${fmtT(s.t+s.pen)}</div>${s.pen?`<div class="pen">+${s.pen}s ${tr('penalty','페널티')}</div>`:''}`;
+ return h+'</div>'}
 function bestHtml(z){const L=PROG.best[z]||[];return L.length?'<small>🥇 '+L.slice(0,3).map(b=>b.n+' '+fmtT(b.t)).join(' · ')+'</small>':'<small>'+tr('No records yet','아직 기록이 없어요')+'</small>'}
 function openStages(zi,msg){try{padFirstSeen()}catch(e){}const z=ZONES[zi];inStg=zi;$('stt').textContent=zname(zi);$('stmsg').textContent=msg||'';
  $('stl').innerHTML=z.stages.map((s,i)=>{const done=stDone(zi,i),pj=(()=>{let j=i-1;while(j>=0&&z.stages[j].k==='pad')j--;return j})(),lock=pj>=0&&!stDone(zi,pj)&&!done;
@@ -2063,7 +2286,7 @@ const ZONES=[
 
 {stages:[{k:'tut',n:1,t:['Tutorial: find and move one box','튜토리얼: 상자 1개 찾아 옮기기'],d:['Take off, use the AI camera, scan a barcode, hook the box and deliver it. One step at a time.','이륙, AI 카메라, 바코드 스캔, 상자 걸기, 배송까지 한 단계씩 따라 해요.'],tut:[
   {t:['Press Space to take off.','Space로 이륙하세요.'],ev:'takeoff'},
-  {t:['Press C to switch to the AI camera view (tap View on a phone).','C 키로 AI 카메라 화면으로 전환하세요 (모바일: 화면 버튼).'],ev:'cam'},
+  {t:['Press C to switch to the AI camera view (tap Camera on a phone).','C 키로 AI 카메라 화면으로 전환하세요 (모바일: 카메라 버튼).'],ev:'cam'},
   {t:()=>{const b=PICK[0];return b?tr('Your box is '+b.code+' ('+pn(b.pr)+'). Fly to '+loc(b)+'. Signs A–H hang above the racks.','찾을 상자는 '+b.code+' ('+pn(b.pr)+')예요. '+loc(b)+'로 이동하세요. 선반 위에 A~H 표지판이 있어요.'):''},ev:'near'},
   {t:['Aim the center ring at the barcode. A green label means it is on your order. Get closer until confidence passes 80%.','가운데 원을 바코드에 맞추세요. 초록 라벨은 주문서에 있는 상자예요. 신뢰도가 80%를 넘을 때까지 가까이 가세요.'],ev:'lock80:bar'},
   {t:['Press F to take the photo (SCAN). The AI reads the barcode.','F 키로 사진을 찍으세요(스캔). AI가 바코드를 읽어요.'],ev:'scan'},
@@ -2303,6 +2526,7 @@ const ZONES=[
   {t:['Crop view (1): press F to record which crop grows here.','작물 화면(1): F를 눌러 어떤 작물인지 기록하세요.'],ev:'scanC'},
   {t:['Press 2 for the Health (NDVI) view. Green = healthy, orange / purple = damage.','2를 눌러 건강(NDVI) 화면으로 바꾸세요. 초록=건강, 주황·보라=피해.'],ev:'mode2'},
   {t:['Aim at a patch and press F to check its health. Check at least 2 patches.','한 구역에 맞추고 F를 눌러 건강을 확인하세요. 2곳 이상 확인하세요.'],ev:'scanH'},
+  {t:['Press C to turn the AI camera off and go back to the drone view, so you can watch the spray animation.','C를 눌러 AI 카메라를 끄고 드론 시점으로 돌아오세요. 그래야 살포되는 모습이 잘 보여요.'],ev:'camoff'},
   {t:['Hold X over the yellow or brown patches to spray. The wind pushes the spray: watch the wind arrow.','노랗거나 갈색인 곳 위에서 X를 길게 눌러 살포하세요. 바람이 살포액을 밀어내니 바람 화살표를 보세요.'],ev:'clean'}]},
  {k:'prac',n:2,t:['Practice: 2 fields','연습: 밭 2곳'],d:['Survey 2 fields. One is healthy: do not spray it!','밭 2곳을 조사하세요. 한 곳은 건강해요. 뿌리면 안 돼요!']},
  {k:'prac',n:3,t:['Practice: 3 fields','연습: 밭 3곳'],d:['Healthy, pests, and drought: pick the right treatment for each.','건강, 병해충, 가뭄: 각 밭에 알맞은 처방을 고르세요.']},
@@ -2374,23 +2598,36 @@ const ZONES=[
    tr('<b>Crop view</b> (<kbd>1</kbd>): aim at the plants until confidence passes 80%, then press <kbd>F</kbd> to record the crop. Use <kbd>Z</kbd> to zoom.','<b>작물 화면</b> (<kbd>1</kbd>): 신뢰도가 80%를 넘을 때까지 작물에 맞추고 <kbd>F</kbd>로 작물을 기록하세요. <kbd>Z</kbd>로 확대할 수 있어요.'),
    tr('<b>Health view</b> (<kbd>2</kbd>): each patch is colored like a plant-health (NDVI) scan: green is healthy, orange or purple is damage. Press <kbd>F</kbd> on at least 2 patches to confirm the diagnosis.','<b>건강 화면</b> (<kbd>2</kbd>): 구역마다 식물 건강(NDVI) 영상처럼 색이 나와요. 초록은 건강, 주황·보라는 피해예요. 최소 2곳에 <kbd>F</kbd>를 눌러 진단을 확정하세요.'),
    tr('Hold <kbd>X</kbd> to spray, only on damaged patches of fields with pests or disease. Wind pushes the spray, so aim upwind. Stop if people are below. Refill at the blue REFILL pad.','병해충이나 곰팡이병이 있는 밭의 피해 구역에만 <kbd>X</kbd>를 눌러 살포하세요. 바람이 살포액을 밀어내니 바람을 고려하세요. 아래에 사람이 있으면 멈추세요. 파란 REFILL 패드에서 보충합니다.')],x:''}},
- coach(){const f=F5,l=lock&&lock.t.cls==='cell'?lock:null;if(f.fin)return tr('Survey complete! Use the ⌂ button to pick another space.','조사 완료! 홈 버튼으로 다른 공간을 고르세요.');
-  if(!fpvMode)return tr('Press C for the AI camera, then fly over a field.','C 키로 AI 카메라를 켜고 밭 위를 날아가세요.');
-  if(f.tank<15)return tr('Spray tank is low. Fly to the blue REFILL pad.','살포 탱크가 부족해요. 파란 REFILL 패드로 가세요.');
-  if(!l)return tr('Aim the center ring at the plants. 1 = crop, 2 = health, Z = zoom.','가운데 원을 작물에 맞추세요. 1 = 작물, 2 = 건강, Z = 확대.');
+ coach(){const f=F5,l=lock&&lock.t.cls==='cell'?lock:null,I=farmInfo();
+  if(f.fin)return tr('Survey complete! Use the ⌂ button to pick another space.','조사 완료! 홈 버튼으로 다른 공간을 고르세요.');
+  if(!fpvMode){if(!I.todo.length&&I.spray.length)return tr('Hold X over the damaged patches to spray. Watch the wind arrow.','피해 구역 위에서 X를 길게 눌러 살포하세요. 바람 화살표를 보세요.');return tr('Press C for the AI camera, then fly over a field.','C 키로 AI 카메라를 켜고 밭 위를 날아가세요.')}
+  if(f.tank<15&&I.spray.length)return tr('Spray tank is low. Fly to the blue REFILL pad.','살포 탱크가 부족해요. 파란 REFILL 패드로 가세요.');
+  if(!l){if(I.todo.length)return I.msg+' '+tr('Aim the ring at the plants (1 crop / 2 health / Z zoom).','원을 작물에 맞추세요 (1 작물 / 2 건강 / Z 확대).');return I.msg||tr('Fly over the damaged patches and hold X.','피해 구역 위에서 X를 눌러 살포하세요.')}
   if(l.conf<.8)return tr('Fly closer or zoom (Z). AI confidence '+Math.round(l.conf*100)+'% (needs 80%).','가까이 가거나 확대(Z)하세요. AI 신뢰도 '+Math.round(l.conf*100)+'% (80% 필요).');
-  const pl=l.t.pl;if(f.mode===1&&!pl.logC)return tr('Press F to record the crop.','F를 눌러 작물을 기록하세요.');if(f.mode===2&&!pl.logH)return tr('Press F on this patch, then on another patch.','F로 이 구역을 확인하고, 다른 구역도 확인하세요.');
-  if(pl.need&&pl.logH&&pl.cells.some(c=>c.bad))return tr('Pests found. Hold X over the yellow/brown patches and watch the wind.','병해충이 있어요. 노랗거나 갈색인 구역 위에서 X를 누르고 바람을 확인하세요.');return f.mode===1&&pl.logC&&!pl.logH?tr('Crop recorded. Press 2 to switch to the Health view and scan this field.','작물을 기록했어요. 2를 눌러 건강 화면으로 바꿔 보세요.'):f.mode===2&&pl.logH&&!pl.logC?tr('Health checked. Press 1 to switch to the Crop view and record the crop.','건강을 확인했어요. 1을 눌러 작물 화면으로 바꿔 보세요.'):pl.logC&&pl.logH?tr('This field is fully recorded. Fly to the next field.','이 밭은 모두 기록했어요. 다음 밭으로 이동하세요.'):tr('Recorded. Try the other view (1 / 2) or the next field.','기록했어요. 다른 화면(1 / 2)이나 다음 밭을 확인하세요.')},
+  const pl=l.t.pl,cell=pl.cells[l.t.k],L=pl.L;
+  if(f.mode===1&&!pl.logC)return tr('Press F to record the crop of plot '+L+'.','F를 눌러 '+L+'구역의 작물을 기록하세요.');
+  if(f.mode===2&&!pl.logH)return cell.seen?tr('This patch is already scanned. Aim at a different patch ('+pl.nSeen+'/2).','이 구역은 이미 스캔했어요. 다른 구역을 조준하세요 ('+pl.nSeen+'/2).'):tr('Press F to scan this patch ('+pl.nSeen+'/2).','F로 이 구역을 스캔하세요 ('+pl.nSeen+'/2).');
+  if(!pl.logC)return tr('Health checked. Press 1 for the Crop view and record the crop.','건강 확인 완료. 1을 눌러 작물 화면에서 작물을 기록하세요.');
+  if(!pl.logH)return tr('Crop recorded. Press 2 for the Health view and scan 2 patches.','작물 기록 완료. 2를 눌러 건강 화면에서 2곳을 스캔하세요.');
+  if(pl.need&&!farmOk(pl))return tr('Pests found. Hold X over the yellow/brown patches and watch the wind.','병해충이 있어요. 노랗거나 갈색인 구역 위에서 X를 누르고 바람을 확인하세요.');
+  return (tr('Plot '+L+' is done ✅ ','✅ '+L+'구역은 끝났어요. ')+I.msg).trim()},
  lab(t,c){const pl=t.pl,k=t.k,cell=pl.cells[k],p=Math.round(c*100)+'%';if(c<.8)return[tr('Plants? ','작물? ')+p,'#cfd8e6'];
   if(F5.mode===1)return[pl.L+' · '+T2(pl.sp.n)+' '+p+(pl.logC?' ✔':''),'#5cc8ff'];
-  const s=STN[cell.bad?pl.st:'healthy'];return[pl.L+'-'+(k+1)+' · '+T2(s[0])+' '+p+(cell.seen?' ✔':''),s[1],1]},
+  const s=STN[cell.bad?pl.st:'healthy'];return[pl.L+'-'+(k+1)+' · '+T2(s[0])+' '+p+(cell.seen?' ✔':pl.logH?' · '+tr('✔ plot','✔ 구역'):''),s[1],1]},
  scan(l){if(!l||l.t.cls!=='cell')return toast(tr('Aim the center ring at the plants','가운데 원을 작물에 맞추세요'),'r');if(l.conf<.8)return toast(tr('AI confidence '+Math.round(l.conf*100)+'%. Fly closer or zoom (Z).','AI 신뢰도 '+Math.round(l.conf*100)+'%. 가까이 가거나 확대(Z)하세요.'),'r');
   const t=l.t,pl=t.pl,cell=pl.cells[t.k];
-  if(F5.mode===1){if(!pl.logC){pl.logC=true;tutEv('scanC');toast(tr('Plot '+pl.L+': '+pl.sp.n[0]+' recorded',pl.L+'구역: '+pl.sp.n[1]+' 기록'),'g')}else toast(tr('The crop of plot '+pl.L+' is already recorded','이미 기록한 작물이에요'));return}
-  const s=STN[cell.bad?pl.st:'healthy'],id=pl.L+'-'+(t.k+1);if(cell.seen)return toast(tr('Spot '+id+' is already scanned','이미 스캔한 구역이에요'));cell.seen=true;pl.nSeen++;tutEv('scanH');if(pl.nSeen>=2)pl.logH=true;
-  toast(cell.bad?tr('Spot '+id+': '+s[0][0]+(pl.st==='drought'?'. It needs water, not pesticide.':'. Spray recommended here.'),id+' 구역: '+s[0][1]+(pl.st==='drought'?'. 농약이 아니라 물이 필요해요.':'. 여기는 농약 살포가 필요해요.')):tr('Spot '+id+': healthy.',id+' 구역: 건강해요.'),cell.bad?'r':'g')},
- hud(){const f=F5,rows=f.plots.map(p=>{const s=STN[p.st],pc=p.need?Math.round((1-p.cells.filter(c=>c.bad).length/p.bad0)*100):0;return`${p.logC&&p.logH?'✅':'⬜'} <b>${p.L}</b> ${p.logC?T2(p.sp.n):'❔'} · ${p.logH?'<span style="color:'+s[1]+'">'+T2(s[0])+'</span>':'❔ ('+p.nSeen+'/2)'}${p.logH&&p.need?' · '+pc+'%':''}`}).join('<br>');
-  return`<span class="ch${f.mode===1?' on':''}" data-k="Digit1">🌱 ${tr('Crop','작물')} [1]</span><span class="ch${f.mode===2?' on':''}" data-k="Digit2">🩺 ${tr('Health','건강')} [2]</span><br>${tr('Spray','살포액')} ${bar(f.tank,'#7ad87a')}<br>${tr('Wind','바람')} ${relArrow(f.w[0],f.w[1])} <b>${Math.hypot(f.w[0],f.w[1]).toFixed(1)} m/s</b> · ${tr('Wasted','낭비')} <b>${Math.round(f.waste/Math.max(1,f.used)*100)}%</b> · ${tr('Safety','안전')} <b>${f.viol}</b><br>${rows}`},
+  if(F5.mode===1){if(!pl.logC){pl.logC=true;tutEv('scanC');toast(tr('Plot '+pl.L+': '+pl.sp.n[0]+' recorded',pl.L+'구역: '+pl.sp.n[1]+' 기록'),'g');farmSfx(pl)}else toast(tr('The crop of plot '+pl.L+' is already recorded','이미 기록한 작물이에요'));return}
+  const s=STN[cell.bad?pl.st:'healthy'],id=pl.L+'-'+(t.k+1);if(cell.seen)return toast(tr('Spot '+id+' is already scanned','이미 스캔한 구역이에요'));cell.seen=true;pl.nSeen++;if(pl.nSeen>=2)pl.logH=true;if(pl.logH)tutEv('scanH');
+  toast(cell.bad?tr('Spot '+id+': '+s[0][0]+(pl.st==='drought'?'. It needs water, not pesticide.':'. Spray recommended here.'),id+' 구역: '+s[0][1]+(pl.st==='drought'?'. 농약이 아니라 물이 필요해요.':'. 여기는 농약 살포가 필요해요.')):tr('Spot '+id+': healthy.',id+' 구역: 건강해요.'),cell.bad?'r':'g');farmSfx(pl)},
+ hud(){const f=F5,I=farmInfo();
+  const rows=f.plots.map(p=>{const s=STN[p.st],ok=farmOk(p),done=p.logC&&p.logH&&ok,rm=p.cells.filter(c=>c.bad).length,pc=p.need?Math.round((1-rm/p.bad0)*100):0;
+   const crop=p.logC?`<span class="v">${T2(p.sp.n)}</span>`:`<span class="x">${tr('crop ?','작물 ?')}</span>`;
+   const hl=p.logH?`<span class="v" style="color:${s[1]}">${T2(s[0])}</span>`:`<span class="x">${tr('health','건강')} ${p.nSeen}/2</span>`;
+   const sp=p.need&&p.logH?`<span class="${ok?'v':'x'}">${tr('spray','살포')} ${pc}%</span>`:'';
+   return `<div class="pr${done?' ok':''}"><b>${p.L}</b><span class="pc">${crop}${hl}${sp}</span><i>${done?'✅':'⬜'}</i></div>`}).join('');
+  const td=[I.todo.length?tr('scan '+I.todo.length,'조사 '+I.todo.length+'곳'):'',I.spray.length?tr('spray '+I.spray.length,'살포 '+I.spray.length+'곳'):''].filter(Boolean).join(' · ');
+  const wasted=Math.round(f.waste/Math.max(1,f.used)*100);
+  return `<div class="fm"><div class="md"><span class="ch${f.mode===1?' on':''}" data-k="Digit1">🌱 ${tr('Crop','작물')} [1]</span><span class="ch${f.mode===2?' on':''}" data-k="Digit2">🩺 ${tr('Health','건강')} [2]</span></div><div class="kv"><span>${tr('Spray','살포액')}</span>${bar(f.tank,'#7ad87a')}</div><div class="kv"><span>${tr('Wind','바람')}</span><b>${relArrow(f.w[0],f.w[1])} ${Math.hypot(f.w[0],f.w[1]).toFixed(1)} m/s</b></div><div class="kv"><span>${tr('Wasted','낭비')}</span><b>${wasted}%</b><span class="sp2">${tr('Safety','안전')}</span><b>${f.viol}</b></div><div class="td">${td?tr('To do','남은 일')+': '+td:tr('All done!','모두 완료!')}</div><div class="pl">${rows}</div></div>`},
  mini(g,T,k,w,h){g.fillStyle='#6f9a55';g.fillRect(0,0,w,h);g.fillStyle='#c9b88a';let a=T(-40,38),b=T(40,60);g.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
   [[0,20],[0,-20],[-34,20],[34,-20],[-34,-20],[34,20]].forEach(([px,pz])=>{const q=T(px-14,pz-14);g.fillStyle='#7a5a3a';g.fillRect(q[0],q[1],28*k,28*k)});
   F5.plots.forEach(p=>{const q=T(p.px-14,p.pz-14);g.fillStyle=p.logC?'#5aa0c8':'#5b6b5b';g.fillRect(q[0],q[1],28*k,28*k);p.cells.forEach((c,i)=>{if(c.seen||c.t>0||(!c.bad&&p.logH)){const cc=T(p.px-14+7*(i%4),p.pz-14+7*Math.floor(i/4));g.fillStyle=c.bad?STN[p.st][1]:'#27d36b';g.globalAlpha=.85;g.fillRect(cc[0]+1,cc[1]+1,7*k-2,7*k-2);g.globalAlpha=1}});g.fillStyle='#fff';g.font='bold '+Math.max(10,11*k*2)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(p.L,q[0]+14*k,q[1]+14*k)});
@@ -2700,11 +2937,12 @@ if(t.log){
   o.items.concat(o.poll,o.reef).forEach(t=>{const q=T(t.c.x,t.c.z);if(t.log && t.markUntil > time){g.fillStyle='#27d36b';g.beginPath();g.arc(q[0],q[1],3.5,0,6.3);g.fill()}else if(tut){g.fillStyle='#ffb04d';g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',q[0],q[1])}});
   o.groups.forEach(t=>{const q=T(t.c.x,t.c.z);if(t.id&&!t.gone){g.fillStyle='#27d36b';g.fillRect(q[0]-3,q[1]-3,6,6)}else if(tut&&!t.gone){g.fillStyle='#5cc8ff';g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',q[0],q[1])}});
   g.save();g.translate(w-22,22);g.rotate(Math.atan2(o.cur[1],o.cur[0]));g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(-9,0);g.lineTo(9,0);g.lineTo(4,-4);g.moveTo(9,0);g.lineTo(4,4);g.stroke();g.restore();g.fillStyle='#fff';g.font='9px sans-serif';g.textAlign='center';g.fillText(tr('current','해류'),w-22,38)}},
-{stages:[{k:'tut',cfg:{ani:1,hab:1,hiker:0,hot:0},t:['Tutorial: ranger basics','튜토리얼: 레인저 기본'],d:['Count a herd of deer, read a habitat sign, and try the thermal camera.','사슴 무리를 세고, 서식지 표지판을 읽고, 열화상 카메라를 사용해 보세요.'],tut:[
+{stages:[{k:'tut',cfg:{ani:1,hab:1,hiker:0,hot:0},t:['Tutorial: ranger basics','튜토리얼: 레인저 기본'],d:['Read a habitat sign, count a herd of deer, then switch to the thermal camera and scan the deer again.','서식지 표지판을 읽고, 고라니 무리를 세고, 열화상 카메라로 바꿔 고라니를 다시 스캔해 보세요.'],tut:[
   {t:['Press Space to take off.','Space로 이륙하세요.'],ev:'takeoff'},{t:['Press C for the AI camera.','C 키로 AI 카메라를 켜세요.'],ev:'cam'},
-  {t:['Fly north over the green meadow and find the water deer. Aim at them and press F. One scan counts the whole herd. Stay above 14 m so they are not scared.','초록 초원 위로 북쪽으로 날아가 고라니를 찾으세요. 맞추고 F를 누르면 무리 전체를 세요. 놀라지 않게 14 m 이상 높이를 유지하세요.'],ev:'scan:wild'},
   {t:['Find the wooden MEADOW sign near the meadow, aim at it and press F to read the habitat condition.','초원 근처의 나무 표지판(초원)을 찾아 맞추고 F를 눌러 서식지 상태를 읽으세요.'],ev:'scan:hab'},
+  {t:['Fly north over the green meadow and find the water deer. Aim at them and press F. One scan counts the whole herd. Stay above 14 m so they are not scared.','초록 초원 위로 북쪽으로 날아가 고라니를 찾으세요. 맞추고 F를 누르면 무리 전체를 세요. 놀라지 않게 14 m 이상 높이를 유지하세요.'],ev:'scan:wild'},
   {t:['Press 2 to switch to the thermal camera. Warm bodies glow, even under trees.','2를 눌러 열화상 카메라로 바꾸세요. 체온이 있는 물체는 나무 아래에서도 밝게 보여요.'],ev:'thermal'},
+  {t:['Aim at the water deer in thermal view and press F again. Warm bodies glow.','열화상 화면에서 고라니에 다시 맞추고 F를 누르세요. 체온이 있는 고라니가 밝게 빛나요.'],ev:'scan:thermal'},
   {t:['Press 1 to return to the normal camera.','1을 눌러 일반 카메라로 돌아오세요.'],ev:'normal'}]},
  {k:'prac',cfg:{ani:0,hab:0,hiker:1,hot:1},t:['Practice: search and rescue','연습: 수색과 구조'],d:['Find a missing hiker with the thermal camera, report a hot campfire, deliver a medical kit and watch the helicopter rescue.','열화상으로 실종 등산객을 찾고, 꺼지지 않은 모닥불을 신고하고, 의료 물품을 전달한 뒤 헬기 구조를 지켜보세요.']},
  {k:'prac',cfg:{ani:4,hab:3,hiker:0,hot:0},t:['Practice: wildlife survey','연습: 야생동물 조사'],d:['Count 4 animal groups and read 3 habitat signs.','동물 4종 무리를 세고 서식지 표지판 3곳을 읽으세요.']},
@@ -2733,7 +2971,7 @@ if(t.log){
   const SG=[['초원','Meadow',['grass cover','풀 피복도'],-6,4,0],['계곡 물가','Stream bank',['water quality','수질'],-4,-12,0],['암벽 지대','Rocky cliff',['rock stability','암벽 안정성'],58,26,-Math.PI/2]],signs=SG.slice(0,cfg.hab);
   signs.forEach(([ko,en,note,x,z,ry])=>{const y=mh(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;add(g);pb(g,.2,3,.2,0x6b4a2a,-1.5,1.5,0);pb(g,.2,3,.2,0x6b4a2a,1.5,1.5,0);
    const bd=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.5),new THREE.MeshBasicMaterial({map:ctex(512,226,(c,w,h)=>{c.fillStyle='#6b4a2a';c.fillRect(0,0,w,h);c.fillStyle='#e8d8b0';c.fillRect(10,10,w-20,h-20);c.fillStyle='#3a2a14';c.textAlign='center';c.textBaseline='middle';c.font='800 80px Sora,Noto Sans KR,sans-serif';c.fillText(ko,w/2,84);c.font='700 46px Sora,Noto Sans KR,sans-serif';c.fillText(en,w/2,166)})}));bd.position.set(0,2.3,.12);g.add(bd);
-   const t={cls:'habsign',easy:1,name:[en,ko],note,cond:Math.round(60+R()*35),log:false,c:new THREE.Vector3(x,y+2.3,z),s:[1.7,.75,.2],n:new THREE.Vector3(Math.sin(ry),0,Math.cos(ry))};T.push(t);m.habs.push(t)});
+   const t={cls:'habsign',easy:1,name:[en,ko],note,cond:Math.round(60+R()*35),log:false,c:new THREE.Vector3(x,y+2.3,z),s:Math.abs(Math.sin(ry))>.5?[.2,.75,1.7]:[1.7,.75,.2],n:new THREE.Vector3(Math.sin(ry),0,Math.cos(ry))};T.push(t);m.habs.push(t)});
   /* forest of 4 tree types */
   const trunk=new THREE.CylinderGeometry(.18,.28,1,6),cone=new THREE.ConeGeometry(1,1,7),sph=new THREE.SphereGeometry(1,8,6),mkT=(geos,max)=>({ms:geos.map(g=>{const im=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xffffff}),max);im.frustumCulled=false;return im}),n:0,max}),
    types={pine:mkT([trunk,cone,cone,cone,cone],300),spruce:mkT([trunk,cone,cone,cone],240),broad:mkT([trunk,sph,sph],240),birch:mkT([trunk,sph,sph],120)};
@@ -2877,6 +3115,7 @@ if(t.log){
   if(t.cls==='hot')return[tr('Smoke? ','연기? ')+p,'#cfd8e6'];return[tr('HIKER ','등산객 ')+p+(t.id?' ✔':''),t.id?G:'#ff4d4d',1]},
  scan(l){const m=M8,t=l&&l.t;
   if(!t||t.cls==='wild'){const vs=dets.filter(d=>d.t.cls==='wild'&&d.conf>=.75),ms=vs.filter(d=>!d.t.id);
+   if(!ms.length&&vs.length&&m.thermal){tutEv('scan:thermal');return toast(tr('Thermal scan: '+vs.map(d=>T2(WLN[d.t.kind])+' ×'+d.t.n+' 37.0°C').join(', '),'열화상 스캔: '+vs.map(d=>T2(WLN[d.t.kind])+' ×'+d.t.n+' 37.0°C').join(', ')),'g')}
    if(!ms.length)return toast(vs.length?tr('Already counted: '+vs.map(d=>T2(WLN[d.t.kind])).join(', '),'이미 센 동물이에요: '+vs.map(d=>T2(WLN[d.t.kind])).join(', ')):tr('No animals in view. Aim the camera at them (or zoom with Z).','화면에 동물이 없어요. 동물에 맞추거나 Z로 확대하세요.'),'r');
    ms.forEach(d=>{d.t.id=true;d.t.mk=chkSprite(d.t.c.x,d.t.c.y+3,d.t.c.z,2)});tutEv('scan:wild');toast(tr('Counted: ','집계: ')+ms.map(d=>T2(WLN[d.t.kind])+' ×'+d.t.n).join(', ')+' ('+m.groups.filter(a=>a.id).length+'/'+m.groups.length+')','g');return}
   if(l.conf<.75)return toast(tr('AI confidence '+Math.round(l.conf*100)+'%. Fly closer or zoom (Z).','AI 신뢰도 '+Math.round(l.conf*100)+'%. 가까이 가거나 확대(Z)하세요.'),'r');
@@ -2898,11 +3137,11 @@ if(t.log){
 ];
 
 /* ===== UI: language, menu, help, briefing ===== */
-const I18N={sub:['AI VISION FLIGHT LAB','AI 비전 비행 실험실'],lead:['Discover the world through a drone camera.\nConnect your controller, choose a mission, and take flight.','드론 카메라로 세상을 탐험해보세요.\n조종기를 연결하고, 8개의 미션 중 하나를 선택해 비행을 시작하세요.'],ml:['CHOOSE YOUR MISSION','미션 선택'],plbl:['Training progress','훈련 진행도'],hs:['Help & customize','도움말 · 커스터마이즈'],pt:['Paused','일시정지'],ph:['Press Esc to resume','Esc 키로 계속하기'],rs:['Resume','계속하기'],spt:['Sound settings','소리 설정'],spm:['Master','전체 볼륨'],spdlbl:['Drone motor','드론 모터'],spa:['Ambience','배경 소리'],sps:['Effects','효과음'],spu:['Mute all','모두 끄기'],spuon:['Turn sound on','소리 켜기'],spr:['Reset all missions','모든 미션 초기화'],sprmsg:['Reset all mission progress and records? This cannot be undone.','정말 모든 미션 진행도와 기록을 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.'],spryes:['Yes, reset','예'],sprno:['No','아니오'],spc:['Close','닫기'],hcl:['Close','닫기']};
+const I18N={sub:['AI VISION FLIGHT LAB','AI 비전 비행 실험실'],lead:['Discover the world through a drone camera.\nConnect your controller, choose a mission, and take flight.','드론 카메라로 세상을 탐험해보세요.\n조종기를 연결하고, 8개의 미션 중 하나를 선택해 비행을 시작하세요.'],ml:['CHOOSE YOUR MISSION','미션 선택'],plbl:['Training progress','훈련 진행도'],hs:['Help & customize','도움말 · 커스터마이즈'],pt:['Paused','일시정지'],ph:['Press Esc to resume','Esc 키로 계속하기'],rs:['Resume','계속하기'],spt:['Sound settings','소리 설정'],spm:['Master','전체 볼륨'],spdlbl:['Drone motor','드론 모터'],spa:['Ambience','배경 소리'],sps:['Effects','효과음'],spu:['Mute all','모두 끄기'],spuon:['Turn sound on','소리 켜기'],spr:['Reset all missions','모든 미션 초기화'],sprmsg:['Reset all mission progress and records? This cannot be undone.','정말 모든 미션 진행도와 기록을 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.'],spryes:['Yes, reset','예'],sprno:['No','아니오'],spc:['Close','닫기'],hcl:['Close','닫기'],lblSt:['Status','상태'],lblAlt:['Altitude','고도'],lblSpd:['Speed','속도']};
 const HK=[['Space','Take off / land','이륙 / 착륙'],['↑↓←→','Move','이동'],['W S','Up / down','상승 / 하강'],['A D','Turn','회전'],['Q E','Camera tilt','카메라 기울기'],['Shift','Fast','빠르게'],['C','Camera view','카메라 시점'],['F','AI scan / photo','AI 스캔 / 촬영'],['Drag','Look around','시점 회전'],['Esc','Pause','일시정지']];
 const HKP=[[['L1'],['L1'],'Hold: take off / land','길게 누르기 이륙 / 착륙'],[['Right stick','↑↓←→'],['오른쪽 조이스틱','↑↓←→'],'Move','이동'],[['Left stick','↑↓'],['왼쪽 조이스틱','↑↓'],'Up / down','상승 / 하강'],[['Left stick','←→'],['왼쪽 조이스틱','←→'],'Turn left / right','좌·우 회전'],[['Stick button','↑↓'],['조이스틱 버튼','↑↓'],'Camera tilt','카메라 기울기'],[['Stick button','←→'],['조이스틱 버튼','←→'],'Switch function','기능변경'],[['L2'],['L2'],'Camera view','카메라 시점 변경'],[['R1'],['R1'],'AI scan / photo','AI 스캔 / 촬영'],[['R2'],['R2'],'Use function','기능 사용'],[['Mouse','Drag'],['마우스','드래그'],'Look around','시점 회전',1],[['Esc'],['ESC'],'Pause','일시정지']];
 const SW=[[null,'Original','기본'],['#e63b2e','Red','빨강'],['#1f4bff','Blue','파랑'],['#22c55e','Green','초록'],['#facc15','Yellow','노랑'],['#8b5cf6','Purple','보라'],['#ff5fa2','Pink','분홍'],['#f4f4f4','White','흰색'],['#1a1a1d','Black','검정']],selSw={front:0,rear:8,frame:0};
-const TB={Space:['Take off','이륙'],KeyF:['SCAN','스캔'],KeyW:['Up','상승'],KeyS:['Down','하강'],KeyE:['Cam ▴','카메라▴'],KeyQ:['Cam ▾','카메라▾'],KeyC:['View','화면'],KeyZ:['Zoom','줌'],Digit1:['Grip','그리퍼'],Digit2:['Water','물통'],KeyG:['Grab','잡기'],KeyX:['Spray','분사']};
+const TB={Space:['Take off','이륙'],KeyF:['SCAN','스캔'],KeyW:['Up','상승'],KeyS:['Down','하강'],KeyE:['Tilt ▴','각도▴'],KeyQ:['Tilt ▾','각도▾'],KeyC:['Camera','카메라'],KeyZ:['Zoom','줌'],Digit1:['Grip','그리퍼'],Digit2:['Water','물통'],KeyG:['Grab','잡기'],KeyX:['Spray','분사']};
 const zname=i=>tr(`Space ${i+1} · `,`${i+1}번 공간 · `)+T2(ZONES[i].t);
 var selZ=0;const ACC=['#ff7a5c','#5c9dff','#ffb04d','#4de3a2','#9be36a','#ffd23f','#4dd0e1','#c77dff'];
 function renderMenu(){const tabs=$('tabs');tabs.innerHTML='';
@@ -2910,7 +3149,7 @@ function renderMenu(){const tabs=$('tabs');tabs.innerHTML='';
  const z=ZONES[selZ],ok=cleared[selZ];$('gcard').style.setProperty('--a',ACC[selZ%8]);
  $('gbody').innerHTML=`<div class="gh"><i class="ic">${z.ic}</i><div><b>${selZ+1}. ${T2(z.t)}</b><s>${ok?'✔ '+tr('Cleared','완료'):'★'.repeat(z.lv)+'☆'.repeat(5-z.lv)}</s></div><em>${selZ+1} / ${ZONES.length}</em></div><span class="d">${T2(z.d)}</span><div class="tg">${z.tg.map(t=>`<em>${T2(t)}</em>`).join('')}</div><button class="big" id="gs">${tr('Start mission','미션 시작')} ▶</button>`;
  const missionPanel=$('gbody');missionPanel.classList.remove('mission-updated');void missionPanel.offsetWidth;missionPanel.classList.add('mission-updated');
- const gs=$('gs');gs.disabled=!ready;gs.onclick=()=>{audio();SND.play('click');openStages(selZ)};
+ const gs=$('gs');gs.disabled=!ready;gs.onclick=()=>{audio();SND.play('click');openStages(selZ)};const ms=$('mobStart');ms.disabled=!ready;ms.textContent=ready?'▶ '+String(selZ+1).padStart(2,'0')+' '+T2(z.t)+' · '+tr('Start mission','미션 시작'):tr('Loading…','불러오는 중…');ms.onclick=gs.onclick;
  const n=cleared.reduce((a,b)=>a+b,0);$('pgi').style.width=(n*100/ZONES.length)+'%';$('pgt').textContent=n+' / '+ZONES.length}
 const goZ=d=>{selZ=(selZ+d+ZONES.length)%ZONES.length;SND.play('click');renderMenu()};
 $('gp').onclick=()=>goZ(-1);$('gn').onclick=()=>goZ(1);
@@ -2928,13 +3167,13 @@ function applyLang(){document.documentElement.lang=lang;for(const id in I18N)if(
 $('lgb').onclick=$('bl').onclick=()=>{lang=lang==='ko'?'en':'ko';applyLang()};
 let bpgs=[],bi=0;
 function renderBrief(){const last=bi===bpgs.length-1;$('bb').innerHTML=bpgs[bi];$('bd').textContent=(bi+1)+' / '+bpgs.length;$('bk').style.visibility=bi?'visible':'hidden';$('bk').textContent=tr('◀ Back','◀ 이전');$('bs').textContent=last?tr('Start mission','미션 시작'):tr('Next ▶','다음 ▶')}
-function openBrief(keep,only){const b=Z.brief();$('bt').textContent=b.t;bpgs=[`<h3>${tr('Why this mission','왜 이 미션인가요?')}</h3><p>${b.p}</p>`,`<h3>${tr('How it works','진행 방법')}</h3><ol>${b.s.map(s=>`<li>${s}</li>`).join('')}</ol>`+(isTouch?`<p class="tl">📱 ${tr('On a touch screen, use the on-screen buttons: C = View, F = SCAN, G = Grab, X = Spray, 1 = Grip, 2 = Water, Q / E = Cam ▾ / ▴, Space = Take off / Land.','터치 화면에서는 화면 버튼을 사용하세요: C = 화면, F = 스캔, G = 잡기, X = 분사, 1 = 그리퍼, 2 = 물통, Q / E = 카메라 ▾ / ▴, Space = 이륙 / 착륙.')}</p>`:'')];if(b.x)bpgs.push(`<h3>${tr('Your order','주문서')}</h3>`+b.x);
+function openBrief(keep,only){const b=Z.brief();$('bt').textContent=b.t;bpgs=[`<h3>${tr('Why this mission','왜 이 미션인가요?')}</h3><p>${b.p}</p>`,`<h3>${tr('How it works','진행 방법')}</h3><ol>${b.s.map(s=>`<li>${s}</li>`).join('')}</ol>`+(isTouch?`<p class="tl">📱 ${tr('On a touch screen, use the on-screen buttons: C = Camera, F = SCAN, G = Grab, X = Spray, 1 = Grip, 2 = Water, Q / E = Tilt ▾ / ▴, Space = Take off / Land.','터치 화면에서는 화면 속 버튼을 사용하세요: C = 카메라, F = 스캔, G = 잡기, X = 분사, 1 = 그리퍼, 2 = 물통, Q / E = 각도 ▾ / ▴, Space = 이륙 / 착륙.')}</p>`:'')];if(b.x)bpgs.push(`<h3>${tr('Your order','주문서')}</h3>`+b.x);
  if(only)bpgs=[bpgs[0]];bi=keep?Math.min(bi,bpgs.length-1):0;renderBrief();$('bf').style.display='grid';brief=true;paused=true}
 function closeBrief(){$('bf').style.display='none';brief=false;paused=false}
 const nextBrief=()=>bi<bpgs.length-1?(bi++,renderBrief()):closeBrief();
 $('bs').onclick=nextBrief;$('bk').onclick=()=>{bi--;renderBrief()};$('bq').onclick=()=>{if(!Z)return;if(Z.brief)openBrief();else toggleHelp()};$('hcl').onclick=()=>{if(matchMedia('(pointer:coarse),(max-width:900px)').matches)toggleHelp();else $('help').open=false};$('hud').querySelector('h3').onclick=()=>$('hud').classList.toggle('min');pip.addEventListener('click',()=>{if(zi>=0&&!paused&&!brief){kd('KeyC');ku('KeyC')}});addEventListener('keydown',e=>{if(brief&&e.code==='Enter')nextBrief()});
 function menuPage(){}
-function enter(i,idx){idx=idx||0;zi=i;Z=ZONES[i];{const sd=Z.stages[idx];STG={zi:i,idx,def:sd,n:sd.n||1,cfg:sd.cfg||{},steps:sd.tut||null,step:0,t:0,pen:0,fin:false,fl:0,running:false,tl:0,p0:null,y0:null};ZM=1}if(Wg)scene.remove(Wg);Wg=new THREE.Group();scene.add(Wg);solids=[];T=[];dets=[];lock=null;fpvMode=false;pip.className='';
+function enter(i,idx){idx=idx||0;SH.t=0;shHide();zi=i;Z=ZONES[i];{const sd=Z.stages[idx];STG={zi:i,idx,def:sd,n:sd.n||1,cfg:sd.cfg||{},steps:sd.tut||null,step:0,t:0,pen:0,fin:false,fl:0,running:false,tl:0,p0:null,y0:null};ZM=1}if(Wg){scene.remove(Wg);try{disposeTree(Wg)}catch(e){console.warn(e)}}Wg=new THREE.Group();scene.add(Wg);solids=[];T=[];dets=[];lock=null;fpvMode=false;pip.className='';
  const l=Z.lt||[0xffffff,0x7f9a6c,.9,0xfff2dc,1.6];hemi.color.set(l[0]);hemi.groundColor.set(col(l[1]));hemi.intensity=l[2];sun.color.set(l[3]);sun.intensity=l[4];
  FX.forEach(f=>f.clear());$('mm').classList.remove('big');if(badge)drone.remove(badge);$('hv').style.opacity=0;$('sg').style.display=$('wn').style.display='none';holdH=0;
  scene.background=col(Z.sky);scene.fog=new THREE.Fog(col(Z.sky),Z.fog[0],Z.fog[1]);LIM=Z.lim;ALT=Z.alt;grip.visible=tank.visible=false;
@@ -3005,7 +3244,7 @@ $('rsv').onclick = () => {
 
 
 
-function goHome(){zi=-1;paused=false;brief=false;$('ps').style.display='none';$('bf').style.display='none';document.body.className='m';$('menu').style.display='';renderMenu();SND.idle();$('hv').style.opacity=0;STG=null;$('stm').style.display=$('rsl').style.display='none';$('mm').style.display='none'}$('bh').onclick=goHome;
+function goHome(){shHide();zi=-1;paused=false;brief=false;$('ps').style.display='none';$('bf').style.display='none';document.body.className='m';$('menu').style.display='';renderMenu();SND.idle();$('hv').style.opacity=0;STG=null;$('stm').style.display=$('rsl').style.display='none';$('mm').style.display='none'}$('bh').onclick=goHome;
 $('mis').onclick=e=>{const k=e.target.dataset.k;if(k==='Skip'){stageClear();return}if(k){kd(k);ku(k)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&zi>=0&&!paused&&!brief)pause()});
 function drawMini(){const cv=$('mm');if(!Z.mini){cv.style.display='none';return}cv.style.display='block';const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||180,h=cv.clientHeight||180;
@@ -3033,14 +3272,18 @@ addEventListener('resize',()=>{resize();placeTip()});resize();placeTip();ZONES.f
  if(!paused){time+=dt;step(dt);Z.update(dt);if(Z.fx)FX.forEach(f=>f.update(dt))}
  fpvUpdate();ai();overlay();draw();drawMini();
  if(STG&&!STG.fin){if(STG.y0==null){STG.y0=yaw;STG.p0=P.clone()}if(state==='flying'&&!STG.fl){STG.fl=1;STG.running=true;tutEv('takeoff')}if(STG.fl&&state==='landed')tutEv('land');
-  if(lock){tutEv('lock:'+lock.t.cls);if(lock.conf>=.8)tutEv('lock80:'+lock.t.cls)}if(STG.running&&!paused&&!brief)STG.t+=dt;
+  if(!fpvMode)tutEv('camoff');if(lock){tutEv('lock:'+lock.t.cls);if(lock.conf>=.8)tutEv('lock80:'+lock.t.cls)}if(STG.running&&!paused&&!brief)STG.t+=dt;
   if(state==='flying'){if(P.y-REST>8)tutEv('climb');if(P.distanceTo(STG.p0)>12)tutEv('move');if(Math.abs(yaw-STG.y0)>1.2)tutEv('turn')}}
  $('pipl').textContent=(Z.range?tr('● AI camera','● AI 카메라'):tr('● Drone camera','● 드론 카메라'))+(ZM>1?' ×'+ZM:'');
- pruneZoom();const h=stageHud()+Z.hud();if(h!==lastH){$('mis').innerHTML=h;lastH=h}const c=(STG&&STG.steps&&!STG.fin)?'🎓 '+stepText(STG.steps[STG.step]):Z.coach();if(c!==lastC){$('tip').textContent=c;lastC=c}
+ pruneZoom();const h=stageHud()+'<div class="zh">'+Z.hud()+'</div>';if(h!==lastH){$('mis').innerHTML=h;lastH=h}const c=(STG&&STG.def.k==='final')?'':((STG&&STG.steps&&!STG.fin)?'🎓 '+stepText(STG.steps[STG.step]):Z.coach());if(c!==lastC){$('tip').textContent=c;lastC=c}
+ if(STG&&STG.def.k==='final'&&!STG.fin&&!paused&&!brief){SH.t+=dt;if(SH.show>0){SH.show-=dt;if(SH.show<=0)shHide()}else if(SH.t>=SH_STALL){SH.t=0;shShow()}}else if(SH.show>0)shHide();
  $('stat').textContent=STL(state);$('bp').textContent=paused&&!brief?'▶':'⏸';
  const b=document.querySelector('#ta .a');if(b)b.textContent=state==='flying'?tr('Land','착륙'):tr('Take off','이륙');
  SND.update(dt)})();
-new THREE.GLTFLoader().parse(GLTF_JSON,'',build,e=>{console.error(e);$('lead').textContent='The drone model failed to load. Please reload the page.'});
+(function(){let done=false,tried=false;const ok=g=>{if(done)return;done=true;codroneShrink(g.scene);build(g)};
+ function plain(){if(done||tried)return;tried=true;try{new THREE.GLTFLoader().parse(codroneGltf(true),'',ok,e=>{console.error(e);$('lead').textContent=tr('The drone model failed to load. Please reload the page.','드론 모델을 불러오지 못했어요. 페이지를 새로고침해 주세요.')})}catch(e){console.error(e)}}
+ try{new THREE.GLTFLoader().parse(codroneGltf(false),'',ok,e=>{console.error(e);plain()})}catch(e){console.error(e);plain()}
+ setTimeout(plain,10000)})();
 
 // CoDrone EDU USB controller integration: request controller input only; never send flight commands.
 document.addEventListener("DOMContentLoaded",()=>{
