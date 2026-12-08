@@ -439,7 +439,7 @@
                     <div id="camCardBody" class="w-20 h-28 rounded-xl border-2 border-white shadow-xl flex flex-col items-center justify-between p-2 text-white">
                         <span id="camCardTitle" class="text-[10px] font-extrabold text-center leading-tight"></span>
                         <span id="camCardIcon" class="text-2xl"></span>
-                        <span class="w-6 h-6 bg-white/90 rounded"></span>
+                        <span id="camCardMarker" class="w-8 h-8 bg-white p-0.5 rounded"></span>
                     </div>
                 </div>
                 <div id="zumiCamFlash" class="absolute inset-0 bg-white pointer-events-none opacity-0 transition-opacity duration-150"></div>
@@ -463,7 +463,7 @@
     <!-- 4. BOTTOM CARD PALETTE FOOTER -->
     <footer class="relative z-20 px-3 sm:px-6 py-2 sm:py-3 glass-panel border-t border-slate-800 flex items-center justify-center shadow-2xl">
         <img src="https://zumi-ai.github.io/python/website/SIMULATOR/image/logo.png" alt="로보링크" class="hidden xl:block absolute bottom-2 right-4 h-7 w-auto max-w-[12rem] object-contain pointer-events-none select-none opacity-90" onerror="this.style.display='none'">
-        <div id="cardPalette" class="flex items-center gap-3 overflow-x-auto pb-1 max-w-full">
+        <div id="cardPalette" class="flex items-center gap-3 overflow-x-auto overflow-y-hidden pt-4 pb-2 px-3 max-w-full">
             
             <button onclick="handleCardClick('run')" class="coding-card flex-shrink-0 w-28 h-36 bg-gradient-to-b from-emerald-500 to-green-600 rounded-2xl p-2.5 text-white shadow-lg flex flex-col justify-between border-2 border-white/30">
                 <div class="flex justify-between items-center">
@@ -585,10 +585,10 @@
                 </div>
             </button>
 
-            <button onclick="handleCardClick('delete')" class="coding-card flex-shrink-0 w-28 h-36 bg-gradient-to-b from-purple-600 to-indigo-800 rounded-2xl p-2.5 text-white shadow-lg flex flex-col justify-between border-2 border-white/30">
+            <button id="deleteCardBtn" onclick="handleCardClick('delete')" class="coding-card flex-shrink-0 w-28 h-36 bg-gradient-to-b from-purple-600 to-indigo-800 rounded-2xl p-2.5 text-white shadow-lg flex flex-col justify-between border-2 border-white/30">
                 <div class="flex justify-between items-center">
                     <span class="w-5 h-5 rounded-full bg-black/20 flex items-center justify-center text-[10px] font-black">7</span>
-                    <span class="text-[11px] font-extrabold tracking-tight">삭제하기</span>
+                    <span id="deleteCardTitle" class="text-[11px] font-extrabold tracking-tight">삭제하기</span>
                 </div>
                 <div class="self-center bg-white p-1 rounded">
                     <div class="aruco-marker w-8 h-8">
@@ -600,7 +600,7 @@
                     </div>
                 </div>
                 <div class="text-center">
-                    <i class="fa-solid fa-trash-can text-lg"></i>
+                    <i id="deleteCardIcon" class="fa-solid fa-trash-can text-lg"></i>
                     <div id="deleteCardSub" class="text-[9px] text-purple-200 mt-0.5">위치 리셋</div>
                 </div>
             </button>
@@ -1040,7 +1040,85 @@
             return zumi;
         }
 
-        function updateEyeDisplay(state) {
+        // ===== 카드별 눈 아이콘 (전진/후진/기다림/좌회전/우회전) =====
+        const EYE_STYLE = {
+            forward:   { c1: '#fecdd3', c2: '#fb7185', glow: '#f43f5e' },  // 분홍 (전진 카드색)
+            backward:  { c1: '#bae6fd', c2: '#38bdf8', glow: '#0ea5e9' },  // 하늘 (후진 카드색)
+            turnLeft:  { c1: '#c7d2fe', c2: '#818cf8', glow: '#6366f1' },  // 남색 (왼쪽 회전 카드색)
+            turnRight: { c1: '#99f6e4', c2: '#2dd4bf', glow: '#14b8a6' },  // 청록 (오른쪽 회전 카드색)
+            wait:      { c1: '#fde68a', c2: '#fbbf24', glow: '#f59e0b' }   // 주황 (기다리기 카드색)
+        };
+
+        let eyeTimer = null;
+        // 눈 표시를 바꾸고, 예약돼 있던 '원래대로' 타이머는 취소
+        function setEye(state, type) {
+            clearTimeout(eyeTimer);
+            updateEyeDisplay(state, type);
+        }
+        // 잠깐 보여주고 normal 로 복귀
+        function eyeFlash(state, ms) {
+            setEye(state);
+            eyeTimer = setTimeout(() => updateEyeDisplay('normal'), ms);
+        }
+
+        function drawEyeIcon(c, type) {
+            const st = EYE_STYLE[type];
+            if (!st) return false;
+            c.save();
+            c.shadowColor = st.glow;
+            c.shadowBlur = 26;
+            c.lineJoin = 'round';
+            c.lineCap = 'round';
+            c.translate(256, 128);
+            const g = c.createLinearGradient(0, -100, 0, 100);
+            g.addColorStop(0, st.c1);
+            g.addColorStop(1, st.c2);
+            c.fillStyle = g;
+            c.strokeStyle = g;
+
+            if (type === 'forward' || type === 'backward') {
+                if (type === 'backward') c.scale(1, -1);
+                c.beginPath();
+                c.moveTo(0, -92); c.lineTo(88, 0); c.lineTo(36, 0); c.lineTo(36, 90);
+                c.lineTo(-36, 90); c.lineTo(-36, 0); c.lineTo(-88, 0);
+                c.closePath();
+                c.fill();
+                c.lineWidth = 12; c.stroke();
+            } else if (type === 'turnLeft' || type === 'turnRight') {
+                c.translate(0, -6);
+                if (type === 'turnLeft') c.scale(-1, 1);          // 왼쪽은 오른쪽 모양을 좌우 반전
+                // 시계방향 3/4 바퀴: 왼쪽에서 출발 → 위 → 오른쪽 → 아래에서 끝 (아래-왼쪽이 열려 있음)
+                const r = 60;
+                c.lineWidth = 28;
+                c.beginPath(); c.arc(0, 0, r, Math.PI, Math.PI * 2.5, false); c.stroke();
+                // 화살촉: 아래쪽 끝에서 왼쪽을 향함
+                c.beginPath();
+                c.moveTo(0, r - 38);
+                c.lineTo(0, r + 38);
+                c.lineTo(-58, r);
+                c.closePath();
+                c.fill();
+                c.lineWidth = 8; c.stroke();
+            } else if (type === 'wait') {
+                // 모래시계
+                roundRect(c, -72, -100, 144, 18, 9);
+                roundRect(c, -72, 82, 144, 18, 9);
+                c.beginPath();
+                c.moveTo(-54, -74); c.lineTo(54, -74); c.lineTo(9, 0);
+                c.lineTo(54, 74); c.lineTo(-54, 74); c.lineTo(-9, 0);
+                c.closePath();
+                c.lineWidth = 12; c.stroke();
+                // 모래 (위: 조금, 아래: 수북)
+                c.beginPath(); c.moveTo(-30, -56); c.lineTo(30, -56); c.lineTo(0, -16); c.closePath(); c.fill();
+                c.beginPath(); c.moveTo(-38, 62); c.lineTo(38, 62); c.lineTo(0, 22); c.closePath(); c.fill();
+                c.lineWidth = 6;
+                c.beginPath(); c.moveTo(0, -12); c.lineTo(0, 24); c.stroke();
+            }
+            c.restore();
+            return true;
+        }
+
+        function updateEyeDisplay(state, type) {
             currentEyeState = state;
             const c = eyeContext;
 
@@ -1054,6 +1132,7 @@
             c.fillRect(0, 0, 512, 256);
             c.restore();
 
+            if (!(state === 'icon' && drawEyeIcon(c, type))) {
             c.save();
             c.shadowColor = '#22d3ee';
             c.shadowBlur = 24;
@@ -1087,6 +1166,7 @@
                 c.fillRect(226, 98, 60, 60);
             }
             c.restore();
+            }
 
             // 유리 반사광
             c.save();
@@ -1960,6 +2040,25 @@ function generateRandomRoads() {
             afterEnvRebuild();
         }
 
+        // 7번 카드: 카드 실험실에서는 '처음 위치로', 심화 코딩에서는 '삭제하기'
+        function applyDeleteCardMode() {
+            const btn = document.getElementById('deleteCardBtn');
+            const title = document.getElementById('deleteCardTitle');
+            const icon = document.getElementById('deleteCardIcon');
+            const sub = document.getElementById('deleteCardSub');
+            if (!btn || !title || !icon || !sub) return;
+            const lab = (mode === 'lab');
+            title.textContent = lab ? '처음 위치로' : '삭제하기';
+            icon.className = lab ? 'fa-solid fa-house text-lg' : 'fa-solid fa-trash-can text-lg';
+            sub.textContent = lab ? '출발점으로 돌아가기' : '마지막 명령 삭제';
+            sub.className = 'text-[9px] mt-0.5 ' + (lab ? 'text-slate-200' : 'text-purple-200');
+            btn.classList.toggle('from-slate-500', lab);
+            btn.classList.toggle('to-slate-700', lab);
+            btn.classList.toggle('from-purple-600', !lab);
+            btn.classList.toggle('to-indigo-800', !lab);
+            btn.setAttribute('aria-label', lab ? '처음 위치로 돌아가기 카드' : '마지막 명령 삭제 카드');
+        }
+
         // --- 3. MODES & USER INTERACTION ---
         let modeChosen = false;
         function selectMode(selectedMode) {
@@ -1980,8 +2079,7 @@ function generateRandomRoads() {
             palette.classList.toggle('hidden', driving);
             drivePanel.classList.toggle('hidden', !driving);
             document.getElementById('btn-chase').classList.toggle('hidden', !driving);
-            const dsub = document.getElementById('deleteCardSub');
-            if (dsub) dsub.textContent = (mode === 'lab') ? '위치 리셋' : '마지막 명령 삭제';
+            applyDeleteCardMode();
 
             if (mode === 'lab') {
                 badge.textContent = '카드 실험실';
@@ -2039,7 +2137,7 @@ function generateRandomRoads() {
                     showSpeech('실행하기 카드는 [심화 코딩] 모드에서 동작합니다.');
                     return;
                 }
-                if (type === 'delete') {
+                if (type === 'delete') {      // 실험실에서는 '처음 위치로' 카드
                     resetPosition();
                     return;
                 }
@@ -2072,12 +2170,14 @@ function generateRandomRoads() {
             document.getElementById('scanCardNum').textContent = cardInfo.id;
             document.getElementById('scanCardTitle').textContent = cardInfo.title;
             document.getElementById('scanCardIcon').innerHTML = `<i class="fa-solid ${cardInfo.icon}"></i>`;
+            document.getElementById('scanCardMarker').innerHTML = cardMarkerHTML(cardInfo);
             scannedBody.className = `w-36 h-48 rounded-2xl p-3 shadow-2xl flex flex-col justify-between items-center text-white border-4 border-white bg-gradient-to-b ${cardInfo.color}`;
 
             scanAnim.classList.remove('opacity-0', 'scale-50');
             scanAnim.classList.add('opacity-100', 'scale-100');
 
-            updateEyeDisplay('scan');
+            const cardKey = Object.keys(CARD_META).find(k => CARD_META[k] === cardInfo);
+            setEye('icon', cardKey);      // 카드 종류에 맞는 아이콘/색 (없으면 기본 스캔 모양)
             showCamCard(cardInfo);
 
             setTimeout(() => {
@@ -2089,8 +2189,7 @@ function generateRandomRoads() {
                 scanAnim.classList.add('opacity-0', 'scale-50');
                 scanAnim.classList.remove('opacity-100', 'scale-100');
 
-                updateEyeDisplay('happy');
-                setTimeout(() => updateEyeDisplay('normal'), 1200);
+                eyeFlash('happy', 1200);
 
                 try { if (callback) callback(); } finally { scanBusy = false; }
             }, 500);
@@ -2223,11 +2322,17 @@ function generateRandomRoads() {
 
                 const myToken = abortToken;
                 isExecuting = true;
+                setEye('icon', type);     // 실행 중에는 카드에 맞는 아이콘을 눈에 표시
                 zumiGroup.position.y = 0;
                 // 시작부터 장애물 안에 끼어 있으면 먼저 빼 줌
                 if (type !== 'wait' && robotCollides(zumiGroup.position.x, zumiGroup.position.z, zumiGroup.rotation.y)) unstickRobot();
 
-                const duration = Math.max(600, Math.min(value * 35, 3000));
+                // 이동·대기는 기존 속도, 좌/우 회전은 더 빠르게 (90°≈1.5초). 숫자를 줄이면 더 빨라져요.
+                const TURN_MS_PER_DEG = 16;
+                const isTurn = (type === 'turnLeft' || type === 'turnRight');
+                const duration = isTurn
+                    ? Math.max(500, Math.min(value * TURN_MS_PER_DEG, 3000))
+                    : Math.max(600, Math.min(value * 35, 3000));
                 const startTime = performance.now();
 
                 const startPos = zumiGroup.position.clone();
@@ -2244,9 +2349,10 @@ function generateRandomRoads() {
                     const tid = setTimeout(() => {
                         waitCancel = null;
                         isExecuting = false;
+                        if (!sequenceRunning) setEye('normal');
                         resolve();
                     }, value * 1000);
-                    waitCancel = () => { clearTimeout(tid); waitCancel = null; isExecuting = false; resolve(); };
+                    waitCancel = () => { clearTimeout(tid); waitCancel = null; isExecuting = false; if (!sequenceRunning) setEye('normal'); resolve(); };
                     return;
                 }
 
@@ -2256,6 +2362,7 @@ function generateRandomRoads() {
                 function finish(blocked) {
                     zumiGroup.rotation.z = 0;
                     isExecuting = false;
+                    if (!sequenceRunning) setEye('normal');
                     if (blocked) showSpeech('장애물에 부딪혀서 멈췄어요! 🚧');
                     resolve(blocked ? { blocked: true } : undefined);
                 }
@@ -2357,8 +2464,7 @@ function generateRandomRoads() {
                 } else if (blocked) {
                     showSpeech('장애물에 막혀서 실행을 멈췄어요 🚧 값을 바꿔서 다시 해 보세요!');
                 } else {
-                    updateEyeDisplay('happy');
-                    setTimeout(() => updateEyeDisplay('normal'), 1500);
+                    eyeFlash('happy', 1500);
                     showSpeech('모든 코딩 명령어 실행이 완료되었습니다! 🎉');
                 }
             } finally {
@@ -2368,6 +2474,7 @@ function generateRandomRoads() {
                 }
                 isExecuting = false;
                 sequenceRunning = false;
+                if (currentEyeState === 'icon') setEye('normal');   // 정지/막힘으로 끝났을 때 눈 원래대로
             }
         }
 
@@ -3925,7 +4032,15 @@ function generateRandomRoads() {
             }
         }
 
+        // 팔레트의 실제 카드에 그려진 마커(패턴)를 복사해 와서 스캔 화면에도 똑같이 보여줌
+        function cardMarkerHTML(cardInfo) {
+            const key = Object.keys(CARD_META).find(k => CARD_META[k] === cardInfo);
+            const src = key && document.querySelector(`#cardPalette button[onclick="handleCardClick('${key}')"] .aruco-marker`);
+            return src ? `<div class="aruco-marker w-full h-full">${src.innerHTML}</div>` : '';
+        }
+
         function showCamCard(cardInfo) {
+            document.getElementById('camCardMarker').innerHTML = cardMarkerHTML(cardInfo);
             document.getElementById('camCardTitle').textContent = cardInfo.title;
             document.getElementById('camCardIcon').innerHTML = `<i class="fa-solid ${cardInfo.icon}"></i>`;
             document.getElementById('camCardBody').className = `w-20 h-28 rounded-xl border-2 border-white shadow-xl flex flex-col items-center justify-between p-2 text-white bg-gradient-to-b ${cardInfo.color}`;
@@ -4018,6 +4133,7 @@ function generateRandomRoads() {
         function bootCore() {
             initThree();
             initDriveControls();
+            applyDeleteCardMode();   // 첫 화면(카드 실험실)에서도 7번 카드 이름이 맞게 표시되도록
         };
     </script>
 </body>
