@@ -157,7 +157,7 @@
         #learnBody .grid-cols-2 > button { min-height: 2.5rem; padding-left: 0.25rem; padding-right: 0.25rem; font-size: 11px; }
         #learnBody button[onclick^="learnAnswer"] { min-height: 2.5rem; }
         /* 조종 버튼을 누르는 동안 학습 패널을 반투명으로 비워 로봇이 보이게 */
-        body.driving-now #learnPanel { opacity: 0.3; pointer-events: none; }
+        @media (pointer: coarse) { body.driving-now #learnPanel { opacity: 0.35; pointer-events: none; } }
         #learnPanel { transition: opacity 0.15s; }
         /* 숫자 입력 창: 키보드가 올라와 화면이 좁아져도 스크롤로 버튼에 닿을 수 있게 */
         #paramModal { overflow-y: auto; align-items: flex-start !important; padding: 0.5rem 0; -webkit-overflow-scrolling: touch; }
@@ -205,17 +205,45 @@
             #learnBody { padding: 0.5rem !important; }
         }
         @media (max-height: 520px) { #joystick { width: 112px; height: 112px; } #joyKnob { width: 50px; height: 50px; margin: -25px 0 0 -25px; } }
+
+        /* ===================== 수정 패치 CSS ===================== */
+        /* 말풍선: 휴대폰 세로 → 왼쪽 위로 옮겨 카메라 창과 겹치지 않게 */
+        @media (max-width: 767px) and (min-height: 521px) {
+            #speechBubble { left: 0.5rem !important; top: 3.1rem !important; --tw-translate-x: 0px !important; max-width: calc(100vw - 11.5rem) !important; }
+            #speechBubble > div { border-radius: 1rem !important; padding: 0.5rem 0.75rem !important; font-size: 12px !important; }
+        }
+        /* 가로 휴대폰: 로고 숨기고, 카드는 낮게 */
+        @media (max-height: 520px) {
+            #speechBubble { top: 2.2rem !important; max-width: calc(100vw - 31rem) !important; }
+            #speechBubble > div { padding: 0.3rem 0.9rem !important; font-size: 12px !important; }
+            #zumiLogoTop, #roboLinkLogo { display: none !important; }
+            #cardPalette .coding-card { height: 3.6rem !important; }
+            #learnProgress { display: none; }
+        }
+        /* 태블릿: 학습창 + 카메라 창이 중앙 시야를 너무 좁히지 않게 */
+        @media (min-width: 768px) and (max-width: 1100px) and (min-height: 521px) {
+            #zumiCamPanel { width: 15rem !important; }
+            #zumiCamPanel.cam-large { width: 20rem !important; }
+        }
+        /* 터치 기기: 닫기/접기 버튼을 누르기 쉽게 */
+        @media (pointer: coarse) {
+            #learnHideBtn, #learnCollapseBtn { width: 2.75rem !important; height: 2.5rem !important; font-size: 15px !important; }
+            #zumiCamPanel button { width: 2.25rem; height: 2.25rem; }
+        }
+        #zumiCamDrag { cursor: grab; touch-action: none; }
+        #zumiCamDrag:active { cursor: grabbing; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 w-full overflow-hidden flex flex-col justify-between">
 
     <!-- 1. MODE SELECTION MODAL -->
-    <div id="landingModal" class="fixed inset-0 z-50 flex overflow-y-auto bg-slate-950/85 backdrop-blur-md p-3 sm:p-4 transition-opacity duration-300">
+    <div id="landingModal" onclick="if(event.target===this) closeLandingModal()" class="fixed inset-0 z-50 flex overflow-y-auto bg-slate-950/85 backdrop-blur-md p-3 sm:p-4 transition-opacity duration-300">
         <div class="bg-slate-900 rounded-3xl max-w-5xl w-full p-4 sm:p-8 m-auto shadow-2xl border border-slate-700/80 text-center relative overflow-hidden">
             <div class="absolute -top-12 -left-12 w-44 h-44 bg-sky-500/20 rounded-full blur-3xl"></div>
             <div class="absolute -bottom-12 -right-12 w-44 h-44 bg-indigo-500/20 rounded-full blur-3xl"></div>
 
             <div class="relative z-10">
+                <button id="landingCloseBtn" onclick="closeLandingModal()" class="hidden absolute top-0 right-0 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-lg border border-slate-700" aria-label="닫기">✕</button>
                 <div class="inline-flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 bg-sky-500/10 rounded-2xl mb-3 sm:mb-4 border border-sky-500/20 shadow-inner overflow-hidden">
                     <img src="https://zumi-ai.github.io/python/website/SIMULATOR/image/zumi_ai_icon.png" alt="주미 AI 아이콘" class="w-full h-full object-contain p-1.5" onerror="this.outerHTML='<i class=&quot;fa-solid fa-robot text-3xl sm:text-4xl text-sky-400&quot;></i>'">
                 </div>
@@ -307,6 +335,13 @@
                     <span class="hidden md:inline">랜덤 도로 생성</span>
                 </button>
 
+                <button onclick="stopExecution()" id="btn-stop" title="실행 정지 (Esc)" aria-label="실행 정지" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition font-black text-xs items-center gap-1.5 border border-rose-300/60 animate-pulse">
+                    <i class="fa-solid fa-stop"></i><span>정지</span>
+                </button>
+                <button onclick="toggleChase()" id="btn-chase" title="추적 시점 켜기/끄기" aria-label="추적 시점" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 text-white transition font-bold text-xs flex items-center gap-1.5 border border-emerald-300/50">
+                    <i class="fa-solid fa-location-crosshairs"></i><span id="btn-chase-label" class="hidden md:inline">추적 시점 ON</span>
+                </button>
+
                 <button onclick="resetPosition()" title="위치 리셋" aria-label="위치 리셋" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-bold text-xs flex items-center gap-1.5 border border-slate-700">
                     <i class="fa-solid fa-rotate-left text-sky-400"></i>
                     <span class="hidden md:inline">위치 리셋</span>
@@ -369,8 +404,8 @@
                 <div class="text-sm font-black text-white"><i class="fa-solid fa-graduation-cap text-fuchsia-400 mr-1.5"></i>AI 학습 모드</div>
                 <div class="flex items-center gap-2">
                     <span id="learnProgress" class="text-[11px] font-bold text-amber-300">⭐ 0/4 완료</span>
-                    <button id="learnHideBtn" onclick="learnSetHidden(true)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 text-xs" aria-label="학습창 닫기">✕</button>
-                    <button id="learnCollapseBtn" onclick="learnToggleCollapse()" class="w-6 h-6 rounded bg-slate-800 text-slate-300 text-xs" aria-label="접기">▾</button>
+                    <button id="learnHideBtn" onclick="event.stopPropagation(); learnSetHidden(true)" class="w-8 h-8 rounded bg-slate-800 text-slate-300 text-xs" aria-label="학습창 닫기">✕</button>
+                    <button id="learnCollapseBtn" onclick="event.stopPropagation(); learnToggleCollapse()" class="w-8 h-8 rounded bg-slate-800 text-slate-300 text-xs" aria-label="접기">▾</button>
                 </div>
             </div>
             <div id="learnTabs" class="grid grid-cols-4 gap-1 p-2">
@@ -395,9 +430,9 @@
                 <div class="cam-bracket top-2 right-2 border-t-2 border-r-2"></div>
                 <div class="cam-bracket bottom-2 left-2 border-b-2 border-l-2"></div>
                 <div class="cam-bracket bottom-2 right-2 border-b-2 border-r-2"></div>
-                <div class="absolute top-0 inset-x-0 px-3 py-1.5 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent">
+                <div id="zumiCamDrag" class="absolute top-0 inset-x-0 px-3 py-1.5 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent" title="끌어서 옮길 수 있어요">
                     <span class="flex items-center gap-1.5 text-[11px] font-black tracking-wider text-white"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>ZUMI CAM</span>
-                    <button onclick="toggleZumiCam()" class="w-6 h-6 rounded-full bg-black/40 hover:bg-rose-500/80 text-white text-[10px]" aria-label="카메라 끄기"><i class="fa-solid fa-xmark"></i></button>
+                    <button onclick="toggleZumiCam()" class="w-7 h-7 rounded-full bg-black/40 hover:bg-rose-500/80 text-white text-[10px]" aria-label="카메라 끄기"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="absolute bottom-0 inset-x-0 px-3 py-1 text-[10px] font-bold text-sky-200/90 bg-gradient-to-t from-black/60 to-transparent pointer-events-none">전방 카메라 · 75°</div>
                 <div id="camCardPreview" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 scale-75 transition-all duration-300">
@@ -566,7 +601,7 @@
                 </div>
                 <div class="text-center">
                     <i class="fa-solid fa-trash-can text-lg"></i>
-                    <div class="text-[9px] text-purple-200 mt-0.5">마지막 명령 삭제</div>
+                    <div id="deleteCardSub" class="text-[9px] text-purple-200 mt-0.5">위치 리셋</div>
                 </div>
             </button>
 
@@ -635,6 +670,16 @@
         </div>
     </div>
 
+    <!-- 6. 축하 창 -->
+    <div id="celebrateModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border-4 border-amber-300 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div class="text-6xl mb-2">🏆</div>
+            <h3 class="text-2xl font-black text-amber-300 mb-1">AI 박사 달성!</h3>
+            <p class="text-sm text-slate-200 mb-4">센서 · 비전 · 머신러닝 · SLAM 별 4개를 모두 모았어요!<br>정말 대단해요 🎉</p>
+            <button onclick="closeCelebrate()" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black">계속 탐험하기</button>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT APP LOGIC -->
     <script>
         let mode = 'lab';
@@ -651,7 +696,7 @@
         let scene, camera, renderer, controls;
         let zumiGroup, wheelLeft, wheelRight, eyeCanvas, eyeTexture, eyeContext;
         let gridHelper, groundMesh;
-        let envObjectsGroup = new THREE.Group();
+        let envObjectsGroup = (typeof THREE !== 'undefined') ? new THREE.Group() : null;
 
         // 1cm = 0.2 units
         const CM_TO_UNITS = 0.2; 
@@ -672,6 +717,7 @@
         function initThree() {
             const container = document.getElementById('canvas-container');
             
+            const SHADOW_SIZE = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches ? 1024 : 2048;
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x0a0f1d);
             scene.fog = new THREE.FogExp2(0x0a0f1d, 0.012);
@@ -685,11 +731,18 @@
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
+            renderer.domElement.style.display = 'block';
+            renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); showSpeech('화면 그리기가 잠시 멈췄어요. 잠시 기다려 주세요… (계속되면 새로고침)'); });
+            renderer.domElement.addEventListener('webglcontextrestored', () => showSpeech('화면이 다시 돌아왔어요! 👍'));
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.05;
             controls.maxPolarAngle = Math.PI / 2 - 0.01;
+            controls.minDistance = 3.5;      // 로봇 안으로 들어가는 줌인 방지
+            controls.maxDistance = 40;
+            controls.addEventListener('start', () => { userOrbiting = true; clearTimeout(orbitResumeT); });
+            controls.addEventListener('end', () => { clearTimeout(orbitResumeT); orbitResumeT = setTimeout(() => { userOrbiting = false; }, 1800); });
             controls.target.set(0, 0.75, 0);
             controls.update();
 
@@ -704,8 +757,8 @@
             const sun = new THREE.DirectionalLight(0xffffff, 0.9);
             sun.position.set(10, 20, 15);
             sun.castShadow = true;
-            sun.shadow.mapSize.width = 2048;
-            sun.shadow.mapSize.height = 2048;
+            sun.shadow.mapSize.width = SHADOW_SIZE;
+            sun.shadow.mapSize.height = SHADOW_SIZE;
             sun.shadow.bias = -0.0002;
             sun.shadow.camera.left = -24; sun.shadow.camera.right = 24;
             sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -24;
@@ -1070,7 +1123,7 @@ function roundRect(ctx, x, y, width, height, radius) {
 
         function clearEnv() {
             while (envObjectsGroup.children.length > 0) {
-                envObjectsGroup.remove(envObjectsGroup.children[0]);
+                const c0 = envObjectsGroup.children[0]; envObjectsGroup.remove(c0); disposeTree(c0);
             }
             obstacles = [];
             cityRoads = [];
@@ -1242,7 +1295,7 @@ function roundRect(ctx, x, y, width, height, radius) {
 
         // 맵이 새로 만들어지면 조종 모드에서는 시작 위치로 되돌림 (장애물과 겹치는 것 방지)
         function afterEnvRebuild() {
-            if ((mode === 'drive' || mode === 'learn') && !isExecuting && !sequenceRunning) placeAtOrigin();
+            if (!isExecuting && !sequenceRunning) placeAtOrigin(); else pendingDriveReset = true;
             if (typeof learnOnMapChange === 'function') learnOnMapChange();
         }
 
@@ -1908,10 +1961,14 @@ function generateRandomRoads() {
         }
 
         // --- 3. MODES & USER INTERACTION ---
+        let modeChosen = false;
         function selectMode(selectedMode) {
+            if (modeChosen && selectedMode === mode) { closeLandingModal(); return; }   // 같은 모드를 다시 고르면 그냥 닫기
+            if (isExecuting || sequenceRunning) stopExecution();
             mode = selectedMode;
+            modeChosen = true;
             if (typeof learnLeave === 'function') learnLeave();
-            document.getElementById('landingModal').classList.add('opacity-0', 'pointer-events-none');
+            closeLandingModal(true);
             releaseAllKeys();
 
             const badge = document.getElementById('currentModeBadge');
@@ -1922,6 +1979,9 @@ function generateRandomRoads() {
             const driving = (mode === 'drive' || mode === 'learn');
             palette.classList.toggle('hidden', driving);
             drivePanel.classList.toggle('hidden', !driving);
+            document.getElementById('btn-chase').classList.toggle('hidden', !driving);
+            const dsub = document.getElementById('deleteCardSub');
+            if (dsub) dsub.textContent = (mode === 'lab') ? '위치 리셋' : '마지막 명령 삭제';
 
             if (mode === 'lab') {
                 badge.textContent = '카드 실험실';
@@ -1950,16 +2010,28 @@ function generateRandomRoads() {
                 showSpeech('AI 학습 모드: 패널에서 체험할 주제를 골라 보세요! 방향키로 운전할 수 있어요.');
             }
 
+            if (driving && chaseOn) chaseUpdate(0, true);
             // 상단/하단 바 높이가 바뀌므로 캔버스 크기 갱신
             if (typeof onWindowResize === 'function' && renderer) onWindowResize();
         }
 
         function openLandingModal() {
             releaseAllKeys();
-            document.getElementById('landingModal').classList.remove('opacity-0', 'pointer-events-none');
+            const lm = document.getElementById('landingModal');
+            lm.removeAttribute('inert'); lm.removeAttribute('aria-hidden');
+            lm.classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('landingCloseBtn').classList.toggle('hidden', !modeChosen);
+        }
+        function closeLandingModal(force) {
+            if (!modeChosen && !force) return;
+            const lm = document.getElementById('landingModal');
+            lm.classList.add('opacity-0', 'pointer-events-none');
+            lm.setAttribute('inert', ''); lm.setAttribute('aria-hidden', 'true');
+            if (document.activeElement && lm.contains(document.activeElement)) document.activeElement.blur();
         }
 
         function handleCardClick(type) {
+            if (scanBusy) return;
             if (isExecuting || sequenceRunning) return;
 
             if (mode === 'lab') {
@@ -1974,7 +2046,7 @@ function generateRandomRoads() {
 
                 const cardInfo = CARD_META[type];
                 triggerCameraScan(cardInfo, () => {
-                    executeSingleActionAsync(type, cardInfo.defaultVal);
+                    if (mode === 'lab') executeSingleActionAsync(type, cardInfo.defaultVal);
                 });
 
             } else {
@@ -1992,6 +2064,7 @@ function generateRandomRoads() {
         }
 
         function triggerCameraScan(cardInfo, callback) {
+            scanBusy = true;
             const flash = document.getElementById('cameraFlash');
             const scanAnim = document.getElementById('cardScanAnimation');
             const scannedBody = document.getElementById('scannedCardBody');
@@ -2019,7 +2092,7 @@ function generateRandomRoads() {
                 updateEyeDisplay('happy');
                 setTimeout(() => updateEyeDisplay('normal'), 1200);
 
-                if (callback) callback();
+                try { if (callback) callback(); } finally { scanBusy = false; }
             }, 500);
         }
 
@@ -2034,6 +2107,7 @@ function generateRandomRoads() {
 
             const input = document.getElementById('paramValueInput');
             input.value = meta.defaultVal;
+            input.max = (type === 'wait') ? 10 : 500;
 
             const presetContainer = document.getElementById('presetButtons');
             presetContainer.innerHTML = '';
@@ -2042,12 +2116,13 @@ function generateRandomRoads() {
             presets.forEach(val => {
                 const btn = document.createElement('button');
                 btn.className = "px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-xs font-bold rounded-lg text-sky-300 border border-slate-700";
-                btn.textContent = `+${val}${meta.unit}`;
+                btn.textContent = `${val}${meta.unit}`;
                 btn.onclick = () => { input.value = val; };
                 presetContainer.appendChild(btn);
             });
 
             document.getElementById('paramModal').classList.remove('hidden');
+            if (!window.matchMedia('(pointer: coarse)').matches) setTimeout(() => { input.focus(); input.select(); }, 30);
         }
 
         function closeParamModal() {
@@ -2065,7 +2140,7 @@ function generateRandomRoads() {
 
             let val = parseInt(document.getElementById('paramValueInput').value, 10);
             if (!Number.isFinite(val) || val <= 0) val = meta.defaultVal;
-            val = Math.min(val, 500);
+            val = Math.min(val, type === 'wait' ? 10 : 500);   // 기다리기는 최대 10초
 
             closeParamModal();
 
@@ -2146,8 +2221,11 @@ function generateRandomRoads() {
                     return;
                 }
 
+                const myToken = abortToken;
                 isExecuting = true;
                 zumiGroup.position.y = 0;
+                // 시작부터 장애물 안에 끼어 있으면 먼저 빼 줌
+                if (type !== 'wait' && robotCollides(zumiGroup.position.x, zumiGroup.position.z, zumiGroup.rotation.y)) unstickRobot();
 
                 const duration = Math.max(600, Math.min(value * 35, 3000));
                 const startTime = performance.now();
@@ -2163,14 +2241,28 @@ function generateRandomRoads() {
                 else if (type === 'turnRight') showSpeech(`주미 AI 우회전 중... (${value}도)`);
                 else if (type === 'wait') {
                     showSpeech(`주미 AI 대기 중... (${value}초)`);
-                    setTimeout(() => {
+                    const tid = setTimeout(() => {
+                        waitCancel = null;
                         isExecuting = false;
                         resolve();
                     }, value * 1000);
+                    waitCancel = () => { clearTimeout(tid); waitCancel = null; isExecuting = false; resolve(); };
                     return;
                 }
 
+                const lastSafePos = startPos.clone();
+                let lastSafeRot = startRotY;
+
+                function finish(blocked) {
+                    zumiGroup.rotation.z = 0;
+                    isExecuting = false;
+                    if (blocked) showSpeech('장애물에 부딪혀서 멈췄어요! 🚧');
+                    resolve(blocked ? { blocked: true } : undefined);
+                }
+
                 function stepAnimation(now) {
+                    if (abortToken !== myToken) { finish(false); return; }   // ■ 정지
+
                     const elapsed = now - startTime;
                     const progress = Math.min(elapsed / duration, 1);
                     const ease = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
@@ -2179,8 +2271,16 @@ function generateRandomRoads() {
                         const dirSign = type === 'forward' ? -1 : 1;      // 앞쪽은 -z
                         const currentDist = value * CM_TO_UNITS * ease;
                         const dirVec = new THREE.Vector3(0, 0, dirSign).applyAxisAngle(new THREE.Vector3(0, 1, 0), startRotY);
+                        const cand = startPos.clone().addScaledVector(dirVec, currentDist);
 
-                        zumiGroup.position.copy(startPos).addScaledVector(dirVec, currentDist);
+                        // 조종 모드와 똑같이 나무·건물·맵 끝을 통과할 수 없음
+                        if (robotCollides(cand.x, cand.z, startRotY)) {
+                            zumiGroup.position.copy(lastSafePos);
+                            finish(true);
+                            return;
+                        }
+                        zumiGroup.position.copy(cand);
+                        lastSafePos.copy(cand);
 
                         // 바퀴 굴러가는 방향: 전진이면 윗부분이 앞(-z)으로 → x축 음의 회전
                         const travel = (type === 'forward' ? 1 : -1) * currentDist;
@@ -2190,7 +2290,15 @@ function generateRandomRoads() {
                     } else if (type === 'turnLeft' || type === 'turnRight') {
                         const sign = type === 'turnLeft' ? 1 : -1;
                         const rad = (value * Math.PI / 180) * ease;
-                        zumiGroup.rotation.y = startRotY + sign * rad;
+                        const newYaw = startRotY + sign * rad;
+
+                        if (robotCollides(zumiGroup.position.x, zumiGroup.position.z, newYaw)) {
+                            zumiGroup.rotation.y = lastSafeRot;
+                            finish(true);
+                            return;
+                        }
+                        lastSafeRot = newYaw;
+                        zumiGroup.rotation.y = newYaw;
                         zumiGroup.rotation.z = sign * Math.sin(ease * Math.PI) * 0.05;
 
                         // 제자리 회전: 양쪽 바퀴가 서로 반대로 굴러감
@@ -2202,9 +2310,7 @@ function generateRandomRoads() {
                     if (progress < 1) {
                         requestAnimationFrame(stepAnimation);
                     } else {
-                        zumiGroup.rotation.z = 0;
-                        isExecuting = false;
-                        resolve();
+                        finish(false);
                     }
                 }
 
@@ -2217,13 +2323,17 @@ function generateRandomRoads() {
                 showSpeech('실행할 명령어가 없습니다. 카드를 먼저 추가하세요!');
                 return;
             }
-            if (isExecuting || sequenceRunning) return;
+            if (isExecuting || sequenceRunning || scanBusy) return;
 
             sequenceRunning = true;
+            const runToken = abortToken;
+            let stopped = false, blocked = false;
             showSpeech('심화 코딩 순차 실행 시작!');
 
             try {
                 for (let i = 0; i < commandQueue.length; i++) {
+                    if (abortToken !== runToken) { stopped = true; break; }
+
                     for (let j = 0; j < commandQueue.length; j++) {
                         const block = document.getElementById(`seq-block-${j}`);
                         if (block) block.classList.remove('active-execution-block');
@@ -2236,13 +2346,21 @@ function generateRandomRoads() {
                     }
 
                     const cmd = commandQueue[i];
-                    await executeSingleActionAsync(cmd.type, cmd.value);
+                    const res = await executeSingleActionAsync(cmd.type, cmd.value);
+                    if (abortToken !== runToken) { stopped = true; break; }
+                    if (res && res.blocked) { blocked = true; break; }
                     await new Promise(r => setTimeout(r, 200));
                 }
 
-                updateEyeDisplay('happy');
-                setTimeout(() => updateEyeDisplay('normal'), 1500);
-                showSpeech('모든 코딩 명령어 실행이 완료되었습니다! 🎉');
+                if (stopped) {
+                    // 정지 안내는 stopExecution()에서 이미 표시
+                } else if (blocked) {
+                    showSpeech('장애물에 막혀서 실행을 멈췄어요 🚧 값을 바꿔서 다시 해 보세요!');
+                } else {
+                    updateEyeDisplay('happy');
+                    setTimeout(() => updateEyeDisplay('normal'), 1500);
+                    showSpeech('모든 코딩 명령어 실행이 완료되었습니다! 🎉');
+                }
             } finally {
                 for (let j = 0; j < commandQueue.length; j++) {
                     const block = document.getElementById(`seq-block-${j}`);
@@ -2268,23 +2386,44 @@ function generateRandomRoads() {
             if (wheelLeft) wheelLeft.rotation.set(0, 0, 0);
             if (wheelRight) wheelRight.rotation.set(0, 0, 0);
             driveVel = 0;
+            if (chaseOn && (mode === 'drive' || mode === 'learn') && typeof controls !== 'undefined' && controls) chaseUpdate(0, true);
             if (typeof SLAM !== 'undefined' && SLAM.active) slamReset();
             if (mode === 'learn' && learnModule === 'ml' && typeof mlAlignToRoad === 'function') mlAlignToRoad();
         }
 
-        function showSpeech(text) {
+        let speechPrio = 0, speechUntil = 0;
+        const speechQ = [];
+        // prio 1 = 중요(미션/별): 다른 메시지에 덮어써지지 않고 순서대로 보여줌
+        function showSpeech(text, prio = 0) {
+            const now = performance.now();
+            if (now < speechUntil && speechPrio >= 1) {
+                if (prio >= 1) {
+                    if (!speechQ.some(q => q.text === text)) speechQ.push({ text, prio });
+                    while (speechQ.length > 5) speechQ.shift();
+                } else {
+                    const i = speechQ.findIndex(q => q.prio === 0);
+                    if (i >= 0) speechQ.splice(i, 1);
+                    speechQ.push({ text, prio: 0 });
+                }
+                return;
+            }
+            speechDisplay(text, prio);
+        }
+        function speechDisplay(text, prio) {
             const bubble = document.getElementById('speechBubble');
-            const speechText = document.getElementById('speechText');
-            speechText.textContent = text;
-
+            document.getElementById('speechText').textContent = text;
             bubble.classList.remove('opacity-0', '-translate-y-2');
             bubble.classList.add('opacity-100', 'translate-y-0');
-
+            speechPrio = prio;
+            const dur = prio >= 1 ? 3800 : 3200;
+            speechUntil = performance.now() + dur;
             clearTimeout(window.speechTimer);
             window.speechTimer = setTimeout(() => {
+                if (speechQ.length) { const n = speechQ.shift(); speechDisplay(n.text, n.prio); return; }
+                speechPrio = 0; speechUntil = 0;
                 bubble.classList.add('opacity-0', '-translate-y-2');
                 bubble.classList.remove('opacity-100', 'translate-y-0');
-            }, 3200);
+            }, dur);
         }
 
         function onWindowResize() {
@@ -2299,7 +2438,152 @@ function generateRandomRoads() {
             else camera.clearViewOffset();
             camera.updateProjectionMatrix();
             renderer.setSize(cw, ch);
+            clampCamPanel();
             if (typeof resizeZumiCam === 'function') resizeZumiCam();
+        }
+
+        // ===== 수정 패치: 공통 상태 / 유틸 =====
+        let scanBusy = false;            // 카드 스캔 연출 중 (연타 방지)
+        let abortToken = 0;              // ■ 정지용 토큰
+        let waitCancel = null;
+        let userOrbiting = false, orbitResumeT = 0, chaseOn = true;
+        let lastCamT = 0, stuckT = 0, lastBusyUi = false;
+        let learnCelebrated = false;
+        const LEARN_KEY = 'zumiAiLearnProgress.v1';
+
+        function stopExecution() {
+            if (!isExecuting && !sequenceRunning) return;
+            abortToken++;
+            if (waitCancel) waitCancel();
+            showSpeech('⏹ 실행을 멈췄어요.');
+        }
+
+        // 장애물 안에 끼었을 때 가장 가까운 빈 자리로 옮김
+        function unstickRobot() {
+            const p = zumiGroup.position, yaw = zumiGroup.rotation.y;
+            if (!robotCollides(p.x, p.z, yaw)) return true;
+            for (let r = 0.3; r <= 6; r += 0.3) {
+                for (let k = 0; k < 16; k++) {
+                    const a = k / 16 * Math.PI * 2, nx = p.x + Math.cos(a) * r, nz = p.z + Math.sin(a) * r;
+                    if (!robotCollides(nx, nz, yaw)) { p.x = nx; p.z = nz; return true; }
+                }
+            }
+            placeAtOrigin();
+            return false;
+        }
+
+        // 로봇 뒤쪽으로 카메라를 부드럽게 돌려 따라감
+        function chaseUpdate(dt, snap) {
+            if (!zumiGroup || !controls) return;
+            const t = controls.target, c = camera.position;
+            const ox = c.x - t.x, oz = c.z - t.z;
+            const d = Math.hypot(ox, oz) || 0.001;
+            const a = Math.atan2(ox, oz), b = zumiGroup.rotation.y;
+            const diff = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+            const na = a + diff * (snap ? 1 : Math.min(1, dt * 2.5));
+            c.x = t.x + Math.sin(na) * d;
+            c.z = t.z + Math.cos(na) * d;
+        }
+        function toggleChase() {
+            chaseOn = !chaseOn;
+            const b = document.getElementById('btn-chase'), l = document.getElementById('btn-chase-label');
+            b.classList.toggle('bg-emerald-600', chaseOn);
+            b.classList.toggle('bg-slate-800', !chaseOn);
+            if (l) l.textContent = chaseOn ? '추적 시점 ON' : '추적 시점 OFF';
+            if (chaseOn) chaseUpdate(0, true);
+            showSpeech(chaseOn ? '🎥 추적 시점 ON: 카메라가 로봇 뒤에서 따라가요.' : '🎥 추적 시점 OFF: 화면을 자유롭게 돌려 보세요.');
+        }
+
+        // 카메라 창을 드래그해서 옮긴 뒤 화면이 바뀌어도 밖으로 나가지 않게
+        function clampCamPanel() {
+            const p = document.getElementById('zumiCamPanel');
+            if (!p || !p.style.left) return;
+            const host = p.offsetParent; if (!host) return;
+            const x = Math.max(0, Math.min(parseFloat(p.style.left) || 0, host.clientWidth - p.offsetWidth));
+            const y = Math.max(0, Math.min(parseFloat(p.style.top) || 0, host.clientHeight - p.offsetHeight));
+            p.style.left = x + 'px'; p.style.top = y + 'px';
+        }
+
+        function disposeTree(obj) {
+            obj.traverse(o => {
+                if (o.geometry) o.geometry.dispose();
+                if (o.material) {
+                    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+                }
+                if (o.isInstancedMesh && typeof o.dispose === 'function') o.dispose();
+            });
+        }
+
+        // ----- 진행 저장 (localStorage가 막혀 있어도 오류 없이 동작) -----
+        function learnSave() {
+            try {
+                const o = {};
+                Object.keys(learnState).forEach(k => { o[k] = { m: learnState[k].m, quiz: learnState[k].quiz }; });
+                localStorage.setItem(LEARN_KEY, JSON.stringify(o));
+            } catch (e) {}
+        }
+        function learnLoad() {
+            try {
+                const str = localStorage.getItem(LEARN_KEY);
+                if (!str) return;
+                const o = JSON.parse(str);
+                Object.keys(learnState).forEach(k => { if (o[k]) { learnState[k].m = o[k].m || {}; learnState[k].quiz = !!o[k].quiz; } });
+                if (Object.values(learnState).every(s => s.quiz)) learnCelebrated = true;
+            } catch (e) {}
+        }
+        function learnResetProgress() {
+            if (!confirm('별과 미션 기록을 모두 지울까요?')) return;
+            Object.keys(learnState).forEach(k => { learnState[k].m = {}; learnState[k].quiz = false; learnState[k].seen = false; });
+            learnCelebrated = false;
+            learnSave();
+            if (learnModule) { const id = learnModule; learnModule = null; learnSwitch(id); }
+            else learnUpdateTabs();
+        }
+        function showCelebrate() { document.getElementById('celebrateModal').classList.remove('hidden'); }
+        function closeCelebrate() { document.getElementById('celebrateModal').classList.add('hidden'); }
+
+        function showLoadError() {
+            const d = document.createElement('div');
+            d.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#020617;color:#e2e8f0;padding:24px;text-align:center;font-family:sans-serif';
+            d.innerHTML = '<div style="max-width:28rem"><div style="font-size:44px">🤖</div><h2 style="font-size:20px;font-weight:800;margin:8px 0">3D 화면을 불러오지 못했어요</h2><p style="font-size:14px;line-height:1.6;color:#94a3b8">인터넷 연결을 확인해 주세요. 학교·기관 네트워크가 cdnjs.cloudflare.com, cdn.jsdelivr.net, cdn.tailwindcss.com 접속을 막고 있거나, 기기가 WebGL을 지원하지 않을 수 있어요.</p><button onclick="location.reload()" style="margin-top:16px;padding:10px 22px;border-radius:12px;background:#0ea5e9;color:#fff;font-weight:800;border:0">다시 시도</button></div>';
+            document.body.appendChild(d);
+        }
+
+        function initExtras() {
+            learnLoad();
+            // 숫자 입력창: Enter = 적용, Esc = 닫기 / 실행 중이면 Esc = 정지
+            document.getElementById('paramValueInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter') { e.preventDefault(); confirmParamModal(); }
+            });
+            window.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                if (!document.getElementById('paramModal').classList.contains('hidden')) { closeParamModal(); return; }
+                if (!document.getElementById('celebrateModal').classList.contains('hidden')) { closeCelebrate(); return; }
+                if (!document.getElementById('landingModal').classList.contains('opacity-0')) { closeLandingModal(); return; }
+                stopExecution();
+            });
+            // 카메라 창 드래그 (태블릿/PC)
+            const panel = document.getElementById('zumiCamPanel'), grip = document.getElementById('zumiCamDrag');
+            let drag = null;
+            grip.addEventListener('pointerdown', e => {
+                if (e.target.closest('button')) return;
+                if (window.matchMedia('(max-width: 767px), (max-height: 520px)').matches) return;
+                const host = panel.offsetParent; if (!host) return;
+                const hr = host.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+                drag = { id: e.pointerId, dx: e.clientX - pr.left, dy: e.clientY - pr.top, hr };
+                panel.style.transform = 'none'; panel.style.right = 'auto';
+                panel.style.left = (pr.left - hr.left) + 'px'; panel.style.top = (pr.top - hr.top) + 'px';
+                try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+                e.preventDefault();
+            });
+            grip.addEventListener('pointermove', e => {
+                if (!drag || e.pointerId !== drag.id) return;
+                const pr = panel.getBoundingClientRect();
+                const x = Math.min(Math.max(0, e.clientX - drag.hr.left - drag.dx), drag.hr.width - pr.width);
+                const y = Math.min(Math.max(0, e.clientY - drag.hr.top - drag.dy), drag.hr.height - pr.height);
+                panel.style.left = x + 'px'; panel.style.top = y + 'px';
+            });
+            ['pointerup', 'pointercancel'].forEach(ev => grip.addEventListener(ev, () => { drag = null; }));
         }
 
         // ===== 조종 모드 =====
@@ -2343,7 +2627,13 @@ function generateRandomRoads() {
         function updateDrive(dt) {
             driveBusy = false;
             blockedNow = false;
-            if ((mode !== 'drive' && mode !== 'learn') || !zumiGroup || isExecuting || sequenceRunning) { driveVel = 0; return; }
+            if (!zumiGroup || isExecuting || sequenceRunning) { driveVel = 0; return; }
+            if (pendingDriveReset) { placeAtOrigin(); pendingDriveReset = false; }
+            if (mode !== 'drive' && mode !== 'learn') { driveVel = 0; return; }
+            {   // 장애물 안에 끼어 있으면 안전한 곳으로 빼 줌
+                const gp = zumiGroup.position;
+                if (robotCollides(gp.x, gp.z, zumiGroup.rotation.y)) { unstickRobot(); showSpeech('장애물에 끼어 있어서 안전한 곳으로 옮겼어요 🔧'); }
+            }
             if (pendingDriveReset) { placeAtOrigin(); pendingDriveReset = false; }
 
             let move = (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0);
@@ -2397,6 +2687,10 @@ function generateRandomRoads() {
             wheelRight.rotation.x += (-travel - dyaw * WHEEL_TRACK) / WHEEL_RADIUS;
 
             blockedNow = blocked && (move !== 0 || turn !== 0);
+            if (blockedNow) {
+                stuckT += dt;
+                if (stuckT > 2.5) { stuckT = -5; showSpeech('막혔나요? 반대로(↓) 빠져나오거나 [위치 리셋]을 눌러 보세요 🔄'); }
+            } else if (stuckT > 0) stuckT = 0;
             if (typeof slamOdometry === 'function') slamOdometry(travel, dyaw);
 
             driveBusy = keys.size > 0 || driveVel !== 0 || !!autopilot;
@@ -2568,6 +2862,7 @@ function generateRandomRoads() {
             const st = learnState[mod];
             if (!st || st.m[mid]) return;
             st.m[mid] = true;
+            learnSave();
             const li = lg(`ms-${mod}-${mid}`);
             if (li) {
                 li.classList.add('text-emerald-300');
@@ -2575,18 +2870,24 @@ function generateRandomRoads() {
                 li.querySelector('.ms-box').textContent = '✅';
             }
             const text = LEARN[mod].missions.find(m => m[0] === mid)[1];
-            showSpeech(`🎉 미션 완료! ${text}`);
+            showSpeech(`🎉 미션 완료! ${text}`, 1);
         }
         function learnAnswer(mod, idx) {
             const q = LEARN[mod].quiz;
             const fb = lg(`quizfb-${mod}`);
             if (idx === q.answer) {
+                const first = !learnState[mod].quiz;
                 learnState[mod].quiz = true;
-                fb.innerHTML = `<span class="text-emerald-300 font-bold">⭐ 정답!</span> <span class="text-slate-300">${q.explain}</span>`;
+                learnSave();
+                if (fb) fb.innerHTML = `<span class="text-emerald-300 font-bold">⭐ 정답!</span> <span class="text-slate-300">${q.explain}</span>`;
                 learnUpdateTabs();
-                showSpeech('⭐ 퀴즈 정답! 별을 획득했어요!');
+                showSpeech('⭐ 퀴즈 정답! 별을 획득했어요!', 1);
+                if (first && Object.values(learnState).every(s => s.quiz) && !learnCelebrated) {
+                    learnCelebrated = true;
+                    setTimeout(showCelebrate, 900);
+                }
             } else {
-                fb.innerHTML = '<span class="text-rose-300 font-bold">앗, 다시 생각해 볼까요? 🤔</span>';
+                if (fb) fb.innerHTML = '<span class="text-rose-300 font-bold">앗, 다시 생각해 볼까요? 🤔</span>';
             }
         }
 
@@ -2739,6 +3040,7 @@ function generateRandomRoads() {
             resizeZumiCam();
             learnEnsureTheme(id);
             lg('learnBody').innerHTML = learnBodyHtml(id);
+            lg('learnBody').insertAdjacentHTML('beforeend', '<button onclick="learnResetProgress()" class="w-full py-1.5 rounded-lg bg-slate-900/70 hover:bg-slate-800 text-slate-400 text-[11px] border border-slate-700">🗑 별·미션 기록 지우기</button>');
             if (window.matchMedia('(max-width: 767px), (max-height: 520px)').matches) lg('learnBody').querySelectorAll('details').forEach(d => d.removeAttribute('open'));
             learnState[id].seen = true;
             lg('learnBody').scrollTop = 0;
@@ -2777,7 +3079,7 @@ function generateRandomRoads() {
             if (learnHeaderBound) return;
             learnHeaderBound = true;
             lg('learnPanel').firstElementChild.addEventListener('click', (e) => {
-                if (e.target.closest('#learnCollapseBtn')) return;   // 버튼은 자체 onclick 사용
+                if (e.target.closest('#learnCollapseBtn, #learnHideBtn')) return;   // 버튼은 자체 onclick 사용
                 learnToggleCollapse();
             });
         }
@@ -2835,6 +3137,7 @@ function generateRandomRoads() {
         const SENSOR_MAX = 10;
         let sensorReadings = SENSOR_ANGLES.map(() => SENSOR_MAX);
         let sensorLines = null;
+        let sensorHits = [];
         let exploreTurnDir = 0, exploreBackT = 0, exploreStuck = 0, exploreTime = 0;
 
         function readFrontSensors() {
@@ -2842,7 +3145,8 @@ function generateRandomRoads() {
             const ox = p.x - Math.sin(yaw) * 1.05, oz = p.z - Math.cos(yaw) * 1.05;
             for (let i = 0; i < SENSOR_ANGLES.length; i++) {
                 const a = yaw + SENSOR_ANGLES[i];
-                sensorReadings[i] = castRay(ox, oz, -Math.sin(a), -Math.cos(a), SENSOR_MAX).d;
+                const rr = castRay(ox, oz, -Math.sin(a), -Math.cos(a), SENSOR_MAX);
+                sensorReadings[i] = rr.d; sensorHits[i] = rr.o;
             }
             frontMinDist = Math.min(sensorReadings[2], sensorReadings[3], sensorReadings[4], sensorReadings[5], sensorReadings[6]);
             return { ox, oz, yaw };
@@ -2933,7 +3237,7 @@ function generateRandomRoads() {
             const t = lg('sensorFrontText');
             if (t) {
                 const cm = Math.round(frontMinDist / CM_TO_UNITS);
-                t.textContent = frontMinDist >= SENSOR_MAX - 0.01 ? '10m 이상 (멀어요)' : `${cm} cm`;
+                t.textContent = frontMinDist >= SENSOR_MAX - 0.01 ? '50cm 이상 (멀어요)' : `${cm} cm`;
                 t.className = 'font-black ' + (frontMinDist < brakeAssist.thr ? 'text-rose-400' : frontMinDist < brakeAssist.thr * 2 ? 'text-amber-300' : 'text-emerald-300');
             }
             const a = lg('sensorBrakeCnt'), b = lg('sensorColCnt');
@@ -2943,7 +3247,8 @@ function generateRandomRoads() {
         function sensorTick(dt) {
             const o = readFrontSensors();
             updateSensorLines(o);
-            if (Math.min(...sensorReadings) <= 4) completeMission('sensor', 'near');
+            // 앞쪽 센서 3개가 '장애물'(맵 끝 벽 제외)을 20cm 안에서 감지해야 인정
+            for (let k = 3; k <= 5; k++) { if (sensorReadings[k] <= 4 && sensorHits[k] && sensorHits[k] !== 'wall') { completeMission('sensor', 'near'); break; } }
             if (brakeAssist.triggered > 0) completeMission('sensor', 'brake');
             if (autopilot === exploreAutopilot) {
                 if (blockedNow) exploreTime = 0; else exploreTime += dt;
@@ -3149,10 +3454,16 @@ function generateRandomRoads() {
             if (ML.counts.filter(c => c >= 5).length < 2) { showSpeech('한 가지 행동만 있어요! 좌회전·직진·우회전 데이터가 골고루 필요해요.'); return false; }
             stopAutopilot();
             ML.rec = false; mlRefreshButtons();
-            const idx = mlShuffle(Array.from({ length: n }, (_, i) => i));
-            const nTest = Math.max(6, Math.floor(n * 0.2));
-            const test = idx.slice(0, nTest).map(i => [ML.X[i], ML.Y[i]]);
-            let train = idx.slice(nTest).map(i => [ML.X[i], ML.Y[i]]);
+            const test = [];
+            let train = [];
+            // 행동(좌/직/우)별로 골고루 20%를 시험용으로 나눔
+            for (let k = 0; k < 3; k++) {
+                const ids = mlShuffle(ML.Y.map((y, i) => i).filter(i => ML.Y[i] === k));
+                if (ids.length === 0) continue;
+                const nt = ids.length >= 2 ? Math.max(1, Math.round(ids.length * 0.2)) : 0;
+                ids.slice(0, nt).forEach(i => test.push([ML.X[i], ML.Y[i]]));
+                ids.slice(nt).forEach(i => train.push([ML.X[i], ML.Y[i]]));
+            }
             if (ML.aug) train = train.concat(train.map(([x, y]) => [mlMirror(x), 2 - y]));
             ML.train = train; ML.test = test;
             ML.model = mlNewModel();
@@ -3192,7 +3503,9 @@ function generateRandomRoads() {
             ML.training = false;
             const acc = ML.accs[ML.accs.length - 1] || 0;
             ML.status = `학습 끝! 정확도 ${Math.round(acc * 100)}% 🎉`;
-            if (acc >= 0.5) completeMission('ml', 'train');
+            const nCls = new Set(ML.test.map(s => s[1])).size;
+            if (acc >= 0.5 && nCls >= 2) completeMission('ml', 'train');
+            else if (acc >= 0.5) showSpeech('시험 데이터에 행동이 한 종류뿐이라 점수를 인정할 수 없어요. 좌·우 회전 데이터도 모아 보세요!');
             else showSpeech('정확도가 아직 낮아요. 데이터를 더 다양하게 모으고 다시 학습해 보세요!');
             mlRefreshButtons();
         }
@@ -3254,6 +3567,7 @@ function generateRandomRoads() {
         }
 
         function mlToggleRec() {
+            if (currentTheme === 'default') { changeTheme('forest'); showSpeech('길이 있는 숲 맵으로 바꿨어요!'); }
             if (autopilot) stopAutopilot();
             ML.rec = !ML.rec;
             showSpeech(ML.rec ? '● 수집 시작! 방향키로 길을 따라 운전하세요. (좌·우 회전도 골고루!)' : '수집을 멈췄어요.');
@@ -3261,7 +3575,7 @@ function generateRandomRoads() {
         }
         function mlToggleTeacher() {
             if (ML.teacher) { stopAutopilot('시범 주행을 멈췄어요.'); return; }
-            if (!forestRoad) { showSpeech('숲 맵의 흙길에서만 시범 주행을 할 수 있어요.'); return; }
+            if (!forestRoad) { changeTheme('forest'); showSpeech('시범 주행을 위해 숲 맵으로 바꿨어요!'); }
             stopAutopilot(); ML.rec = false;
             ML.teacher = { t: 0, rec: 0, pert: 0, dir: 1, next: 2, stuck: 0 };
             autopilot = mlTeacherPolicy;
@@ -3573,6 +3887,7 @@ function generateRandomRoads() {
             camRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             camRenderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
             holder.appendChild(camRenderer.domElement);
+            camRenderer.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
             resizeZumiCam();
         }
 
@@ -3659,6 +3974,17 @@ function generateRandomRoads() {
             }
             if (cloudsGroup) cloudsGroup.rotation.y += dt * 0.004;
 
+            // 조종/학습 모드: 로봇 뒤에서 따라가는 추적 시점
+            if (chaseOn && (mode === 'drive' || mode === 'learn') && !userOrbiting && zumiGroup) chaseUpdate(dt, false);
+
+            // 실행 중에만 [정지] 버튼 표시
+            const busyNow = isExecuting || sequenceRunning;
+            if (busyNow !== lastBusyUi) {
+                lastBusyUi = busyNow;
+                const sb = document.getElementById('btn-stop');
+                if (sb) { sb.classList.toggle('hidden', !busyNow); sb.classList.toggle('flex', busyNow); }
+            }
+
             controls.update();
 
             if (!isExecuting && !driveBusy && zumiGroup) {
@@ -3675,13 +4001,21 @@ function generateRandomRoads() {
             renderer.render(scene, camera);
 
             // 주미 AI 카메라 화면
-            if (camOn && camRenderer && zumiCam) {
+            if (camOn && camRenderer && zumiCam && nowT - lastCamT >= 30) {
+                lastCamT = nowT;   // 카메라 창은 약 30fps로 (성능 절약)
                 camRenderer.render(scene, zumiCam);
                 if (mode === 'learn' && learnModule === 'vision') visionUpdate();
             }
         }
 
-        window.onload = () => {
+        function bootApp() {
+            if (typeof THREE === 'undefined' || !THREE.OrbitControls) { showLoadError(); return; }
+            try { initExtras(); bootCore(); }
+            catch (e) { console.error(e); showLoadError(); }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+        else bootApp();
+        function bootCore() {
             initThree();
             initDriveControls();
         };
