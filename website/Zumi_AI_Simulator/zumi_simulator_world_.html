@@ -292,8 +292,8 @@
                     </button>
 <button onclick="openZumiConnect()" class="group flex sm:block items-center gap-3 sm:gap-0 p-3 sm:p-6 rounded-2xl bg-slate-800/80 hover:bg-amber-600 border border-slate-700 hover:border-amber-400 text-left transition-all duration-300 shadow-lg hover:-translate-y-1"><div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl mb-0 sm:mb-3 flex-shrink-0"><i class="fa-solid fa-robot"></i></div><div class="min-w-0"><h3 class="text-base sm:text-xl font-bold text-white mb-0.5 sm:mb-1">주미 AI 연결</h3><p class="text-xs text-slate-400 group-hover:text-amber-100 leading-relaxed">진짜 주미를 연결해 말로 조종하고 AI를 가르쳐요.</p></div></button>
 <!-- ★ 주미 월드 링크: 아래 따옴표 안의 주소를 바꾸면 버튼이 가는 곳이 바뀝니다 (https:// 까지 적어 주세요) -->
-<script>const ZUMI_WORLD_URL = 'https://www.naver.com';</script>
-<button onclick="location.href=ZUMI_WORLD_URL" class="group flex sm:block items-center gap-3 sm:gap-0 p-3 sm:p-6 rounded-2xl bg-slate-800/80 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-400 text-left transition-all duration-300 shadow-lg hover:-translate-y-1"><div class="w-12 h-12 rounded-xl bg-cyan-500 text-white flex items-center justify-center text-xl mb-0 sm:mb-3 flex-shrink-0"><i class="fa-solid fa-earth-asia"></i></div><div class="min-w-0"><h3 class="text-base sm:text-xl font-bold text-white mb-0.5 sm:mb-1">주미 월드</h3><p class="text-xs text-slate-400 group-hover:text-cyan-100 leading-relaxed">주미 월드로 이동합니다.</p></div></button>
+<script>const ZUMI_WORLD_URL = 'https://zumi-ai.github.io/python/website/Zumi_AI_Simulator/zumi_simulator_world.html';</script>
+<button onclick="const w=window.open(ZUMI_WORLD_URL,'zumiWorld'); if(w) w.focus(); else location.href=ZUMI_WORLD_URL;" class="group flex sm:block items-center gap-3 sm:gap-0 p-3 sm:p-6 rounded-2xl bg-slate-800/80 hover:bg-cyan-600 border border-slate-700 hover:border-cyan-400 text-left transition-all duration-300 shadow-lg hover:-translate-y-1"><div class="w-12 h-12 rounded-xl bg-cyan-500 text-white flex items-center justify-center text-xl mb-0 sm:mb-3 flex-shrink-0"><i class="fa-solid fa-earth-asia"></i></div><div class="min-w-0"><h3 class="text-base sm:text-xl font-bold text-white mb-0.5 sm:mb-1">주미 월드</h3><p class="text-xs text-slate-400 group-hover:text-cyan-100 leading-relaxed">주미 월드로 이동합니다.</p></div></button>
                 </div>
             </div>
         </div>
@@ -5029,9 +5029,10 @@ window.addEventListener('load',()=>{
   openZumiConnect();
   const d=document.createElement('div');d.id='lk';
   d.style.cssText='position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#0b1220';
-  d.innerHTML='<div class="card" style="width:min(460px,100%)"><h3 style="font-size:24px;font-weight:800"></h3><p>주미를 먼저 연결해 주세요</p><div class="r"><input placeholder="주미 IP 주소"><button class="sky">Wi-Fi 연결</button></div><p role="status"></p><div class="r"><button class="go">게임으로 ▶</button></div></div>';
+  d.innerHTML='<div class="card" style="width:min(460px,100%)"><h3 style="font-size:24px;font-weight:800"></h3><p>주미를 먼저 연결해 주세요</p><div class="r"><input placeholder="주미 IP 주소"><button class="sky">Wi-Fi 연결</button></div><p role="status"></p><div class="r"><button class="back">◀ 주미 월드로</button><button class="go">게임으로 ▶</button></div></div>';
   d.querySelector('h3').textContent=card.querySelector('b').textContent;
-  const ip=d.querySelector('input'),[con,go]=d.querySelectorAll('button'),msg=d.querySelector('[role=status]');
+  const ip=d.querySelector('input'),[con,back,go]=d.querySelectorAll('button'),msg=d.querySelector('[role=status]');
+  back.onclick=()=>{location.href=ZUMI_WORLD_URL+'#from='+Number(location.hash.slice(1))};
   try{ip.value=localStorage.getItem('zumiIp')||''}catch(e){}
   con.onclick=()=>{try{localStorage.setItem('zumiIp',ip.value.trim())}catch(e){}$('zcIp').value=ip.value.trim();$('zcW').click()};
   const timer=setInterval(()=>msg.textContent=$('zcMsg').textContent,300);

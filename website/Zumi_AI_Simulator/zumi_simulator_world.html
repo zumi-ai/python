@@ -4595,7 +4595,10 @@ function generateRandomRoads() {
             // 주미 AI 카메라 화면
             if (camOn && camRenderer && zumiCam && nowT - lastCamT >= 30) {
                 lastCamT = nowT;   // 카메라 창은 약 30fps로 (성능 절약)
-                camRenderer.render(scene, zumiCam);
+                if (document.body.classList.contains('zg-eye')) {   // 시점을 바꾼 동안 작은 창에는 뒤에서 본 모습
+                    const keep = camera.aspect; camera.aspect = zumiCam.aspect; camera.updateProjectionMatrix();
+                    camRenderer.render(scene, camera); camera.aspect = keep; camera.updateProjectionMatrix();
+                } else camRenderer.render(scene, zumiCam);
                 if (mode === 'learn' && learnModule === 'vision') visionUpdate();
             }
         }
@@ -8520,6 +8523,8 @@ function zwEmojiTex(e) {
 }
 function zwBuilding(b) {
     const g = new THREE.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = Math.atan2(b.fx, b.fz); envObjectsGroup.add(g);
+    if (b.zc) window.zwKit.zcSign(b, g);
+    if (b.custom) { window.zwKit.zcSpot(b, g); return; }
     const W = 12, H = window.zwKit.hall(b, g);
     zObsB(b.x, b.z, W / 2, W / 2, 'building', H);
     // 옆 주차칸 : 길과 바로 이어져요. 여기에 멈춰 서면(주차) 건물에 들어가요
@@ -8536,7 +8541,7 @@ function zwBuilding(b) {
     const ox = bx + sg * 4.8; zFlat(4.8, gap + 0.4, 0x374151, ox, bz, 4, g); for (const s of [-1, 1]) zFlat(0.14, gap, 0xffffff, ox + s * 2.2, bz, 5, g); zFlat(4.4, 0.14, 0xffffff, ox, bz - gap / 2, 5, g);
     if (b.id !== 'garage') {
     const pc = zCarMesh([0x94a3b8, 0xfb7185, 0x34d399, 0xfcd34d][(b.x + b.z + 99) % 4 | 0], 3.4, 1.7, 1.6); pc.position.set(ox, 0, bz - 0.2); g.add(pc);
-    { const w1 = zwL2W(b, ox, bz - 1), w2 = zwL2W(b, ox, bz + 0.6); zObsC(w1.x, w1.z, 1.0, 'car', 1.6); zObsC(w2.x, w2.z, 1.0, 'car', 1.6); }
+    { const w1 = zwL2W(b, ox, bz - 1), w2 = zwL2W(b, ox, bz + 0.6); const c1 = zObsC(w1.x, w1.z, 1.0, 'car', 1.6), c2 = zObsC(w2.x, w2.z, 1.0, 'car', 1.6); if (c1 && c2) c1.veh = c2.veh = c1; }
     }
     // 주차 표지판 : 칸 안쪽 모서리 (사람 다니는 길에서 떨어진 곳)
     { const sx = bx - sg * 3.2, sz = bz - gap / 2 + 0.2; zCyl(0.07, 0.07, 2.4, 0x94a3b8, sx, 1.2, sz, g, 6); zSignMesh('🅿 주차', '#2563eb', '#fff', 2.0, 0.8, sx, 2.5, sz + 0.1, 0, g); const w = zwL2W(b, sx, sz); zObsC(w.x, w.z, 0.4, 'sign', 2.6); }
@@ -8800,7 +8805,7 @@ function zwDrawMap(cv, cx, cz, R, big) {
     const U = big ? Math.max(0.55, Math.min(1, W / 620)) : 1, small = big && W < 620;
     try { if (window.zwNavDraw) zwNavDraw(c, P, k, big); } catch (e) { }
     // 건물
-    ZW_B.forEach(b => { const pd = zwPad(b), [px, pz] = P(pd.x, pd.z); if (px < -20 || pz < -20 || px > W + 20 || pz > H + 20) return; const done = ZW.p.done[b.id]; const isT = tg0 && Math.hypot(tg0.x - pd.x, tg0.z - pd.z) < 1; const known = ZW.p.enter[b.id] || done || isT; const r = big ? 9 * U : 8; c.fillStyle = done ? '#16a34a' : known ? '#7c3aed' : '#475569'; c.beginPath(); c.arc(px, pz, r, 0, 7); c.fill(); c.lineWidth = 2 * U; c.strokeStyle = '#fff'; c.stroke(); c.font = (big ? 11 * U : 10) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(done ? '✔' : known ? b.ico : '?', px, pz + 0.5); });
+    ZW_B.forEach(b => { const pd = zwPad(b), [px, pz] = P(pd.x, pd.z); if (px < -20 || pz < -20 || px > W + 20 || pz > H + 20) return; const done = ZW.p.done[b.id]; const isT = tg0 && Math.hypot(tg0.x - pd.x, tg0.z - pd.z) < 1; const known = ZW.p.enter[b.id] || done || isT || !!b.zc; const r = big ? 9 * U : 8; c.fillStyle = b.zc ? '#0891b2' : done ? '#16a34a' : known ? '#7c3aed' : '#475569'; c.beginPath(); c.arc(px, pz, r, 0, 7); c.fill(); c.lineWidth = 2 * U; c.strokeStyle = '#fff'; c.stroke(); c.font = (big ? 11 * U : 10) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(done ? '✔' : known ? b.ico : '?', px, pz + 0.5); });
     (typeof ZWJ_SITES !== 'undefined' ? ZWJ_SITES : []).forEach(b => { const pd = zwPad(b), [px, pz] = P(pd.x, pd.z); if (px < -20 || pz < -20 || px > W + 20 || pz > H + 20) return; c.fillStyle = '#f59e0b'; c.beginPath(); c.arc(px, pz, big ? 9 * U : 7, 0, 7); c.fill(); c.lineWidth = 2 * U; c.strokeStyle = '#fff'; c.stroke(); c.font = (big ? 11 * U : 9) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(b.ico, px, pz + 1); });
     // 목표
     const tg = zwTarget(); if (tg) {
@@ -9006,8 +9011,8 @@ function zwTick() {
         let near = null; for (const b of ZW_B) { if (zwInBay(b, p.x, p.z)) { near = b; break; } }
         if (ZW.bayLock && !(near && near.id === ZW.bayLock)) ZW.bayLock = null;
         const pr = document.getElementById('zwPrompt');
-        if (near && mode === 'drive' && !ZW.bayLock && !(zCoach.state === 'doing' && zCoach.flow === 'wtut')) { if (Math.abs(driveVel) < 0.4) { ZW.parkT = (ZW.parkT || 0) + 0.25; if (ZW.parkT >= 1.0) { ZW.parkT = 0; ZW.bayLock = near.id; zwToast('🅿 주차 완료! ' + near.ico + ' ' + near.name, 1600); zwEnter(near.id); } } else ZW.parkT = 0; } else ZW.parkT = 0;
-        if (near && !(mode !== 'drive') && !(zCoach.state === 'doing' && zCoach.flow === 'wtut')) { if (ZW.lastPrompt !== near.id) { ZW.lastPrompt = near.id; pr.innerHTML = `🚪 들어가기 · ${near.ico} ${near.name}<small>🅿 여기에 멈추면 자동으로 들어가요</small>`; } pr.style.display = 'block'; }
+        if (near && mode === 'drive' && !ZW.bayLock && !(zCoach.state === 'doing' && zCoach.flow === 'wtut')) { if (Math.abs(driveVel) < 0.4) { ZW.parkT = (ZW.parkT || 0) + 0.25; if (ZW.parkT >= 1.0) { ZW.parkT = 0; ZW.bayLock = near.id; zwToast((near.talk ? '💬 ' : '🅿 주차 완료! ') + near.ico + ' ' + near.name, 1600); zwEnter(near.id); } } else ZW.parkT = 0; } else ZW.parkT = 0;
+        if (near && !(mode !== 'drive') && !(zCoach.state === 'doing' && zCoach.flow === 'wtut')) { if (ZW.lastPrompt !== near.id) { ZW.lastPrompt = near.id; pr.innerHTML = near.talk ? `💬 대화하기 · ${near.ico} ${near.name}<small>🅿 여기에 멈추면 이야기를 시작해요</small>` : `🚪 들어가기 · ${near.ico} ${near.name}<small>${near.zc ? '📶 실제 주미 AI가 필요해요 · ' : ''}🅿 여기에 멈추면 자동으로 들어가요</small>`; } pr.style.display = 'block'; }
         else { ZW.lastPrompt = null; pr.style.display = 'none'; }
         // 자율주행 도우미는 마을 큰길에서만
         document.body.classList.toggle('zw-adas', zid === 'town' && !!window.__zwAdasOn);
@@ -9406,7 +9411,7 @@ function zwCarAdd(R, s0, o) {
     const len = kind === 'bus' ? 6.5 : kind === 'plow' ? 5.2 : 3.6, wid = kind === 'bus' ? 2.2 : kind === 'plow' ? 2.3 : 1.8, hgt = kind === 'bus' ? 2.6 : kind === 'plow' ? 2.4 : 1.7;
     const mesh = zCarMesh(o.color || ZWT_COLORS[(zwCarId * 3) % ZWT_COLORS.length], len, wid, hgt, { kind }); envObjectsGroup.add(mesh);
     const rr = wid * 0.62, off = Math.max(0.6, len * 0.25);
-    const ob1 = zObsC(0, 0, rr, 'car', hgt), ob2 = zObsC(0, 0, rr, 'car', hgt);
+    const ob1 = zObsC(0, 0, rr, 'car', hgt), ob2 = zObsC(0, 0, rr, 'car', hgt); ob1.veh = ob2.veh = ob1;
     const m = { id: zwCarId++, type: kind, nc: true, route: R, s: s0, v: 0, vmax: o.vmax || (3.8 + Math.random() * 1.4), mesh, ob: ob1, ob2, off, x: 0, z: 0, hx: 0, hz: 1, h: hgt + 0.6, half: len / 2, wid, hidden: false, wait: 0, inJ: false, held: 0, cross: false, dir: 1, axis: 'z' };
     function sync() {
         const p = zwAt(m.route, m.s); m.x = p.x; m.z = p.z; m.hx = p.hx; m.hz = p.hz; m.slow = p.slow; m.dir = m.hz >= 0 ? 1 : -1; m.cross = false;
@@ -11370,7 +11375,7 @@ const ZW_MB = { x0: -420, x1: 405, z0: -268, z1: 212 };   // 큰 지도에 보�
 const ZWZ = { lv: [(ZW_MB.x1 - ZW_MB.x0) / 2, 220, 130, 75], i: 0 };
 function zwBigMap() {
     try { sfx('click'); } catch (e) { }
-    ZWZ.i = 0;
+    ZWZ.i = ZWZ.lv.length - 1;
     const asp = (ZW_MB.x1 - ZW_MB.x0) / (ZW_MB.z1 - ZW_MB.z0);
     const size = document.body.classList.contains('zw-land') ? Math.round(Math.min(window.innerWidth - 170, (window.innerHeight - 24) * asp)) : Math.round(Math.max(260, Math.min(window.innerWidth - 64, (window.innerHeight - (document.body.classList.contains("zw-land") ? 112 : 230)) * asp, 1200))), sizeH = Math.round(size / asp);
     const ov = zModal(`<h3>🗺 주미 월드 지도</h3><p style="color:#94a3b8;margin:.2rem 0">가고 싶은 곳을 누르면 📍핀이 꽂혀요. 자율주행을 누르면 주미가 데려다줘요!</p><div style="position:relative;max-width:100%;width:${size}px;margin:.4rem auto"><canvas id="zwBig" width="${size}" height="${sizeH}" style="border-radius:1rem;border:3px solid #fff;display:block;cursor:pointer;max-width:100%"></canvas><div style="position:absolute;right:.5rem;top:.5rem;display:flex;flex-direction:column;gap:.35rem"><button id="zwBigIn" style="width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid #fff;background:rgba(15,23,42,.88);color:#fff;font-size:1.4rem;font-weight:900;line-height:1;padding:0">＋</button><button id="zwBigOut" style="width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid #fff;background:rgba(15,23,42,.88);color:#fff;font-size:1.4rem;font-weight:900;line-height:1;padding:0">－</button></div></div><div class="z-row"><button class="z-btn" id="zwBigClr">📌 다음 목표로</button><button class="z-btn" id="zwBigX">닫기</button><button class="z-btn" id="zwBigAuto">🤖 자율주행</button></div>`);
@@ -11380,7 +11385,7 @@ function zwBigMap() {
         const R = ZWZ.lv[ZWZ.i], Rz = R * cv.height / cv.width, p = zumiGroup.position, M = ZW_MB;
         const fit = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
         const bx = ZWZ.i === 0 ? (M.x0 + M.x1) / 2 : (ZWZ.px == null ? p.x : ZWZ.px), bz = ZWZ.i === 0 ? (M.z0 + M.z1) / 2 : (ZWZ.pz == null ? p.z : ZWZ.pz);
-        return { cx: fit(bx, M.x0 + R, M.x1 - R), cz: fit(bz, M.z0 + Rz, M.z1 - Rz), R, Rz };
+        return ZWZ.i === 0 ? { cx: fit(bx, M.x0 + R, M.x1 - R), cz: fit(bz, M.z0 + Rz, M.z1 - Rz), R, Rz } : { cx: fit(bx, M.x0, M.x1), cz: fit(bz, M.z0, M.z1), R, Rz };   // 확대했을 때는 주미가 한가운데
     };
     const paint = () => { ov.querySelector('#zwBigIn').style.opacity = ZWZ.i >= ZWZ.lv.length - 1 ? .35 : 1; ov.querySelector('#zwBigOut').style.opacity = ZWZ.i <= 0 ? .35 : 1; };
     const auto = () => { const b = ov.querySelector('#zwBigAuto'), on = window.zwPin.has(); b.disabled = !on; b.style.filter = on ? '' : 'grayscale(1)'; b.style.background = on ? '#0284c7' : ''; b.style.borderColor = on ? '#7dd3fc' : ''; b.style.opacity = on ? '1' : '.45'; b.style.cursor = on ? 'pointer' : 'not-allowed'; };
@@ -11389,6 +11394,17 @@ function zwBigMap() {
     const zoom = d => e => { e.stopPropagation(); ZWZ.i = Math.max(0, Math.min(ZWZ.lv.length - 1, ZWZ.i + d)); paint(); draw(); };
     const zoom2 = d => e => { const v = view(); ZWZ.px = v.cx; ZWZ.pz = v.cz; zoom(d)(e); if (ZWZ.i === 0) { ZWZ.px = ZWZ.pz = null; } };
     ov.querySelector('#zwBigIn').onclick = zoom2(1); ov.querySelector('#zwBigOut').onclick = zoom2(-1);
+    // 마우스 휠 : 마우스가 가리키는 곳을 기준으로 확대 / 축소
+    let wheelAt = 0;
+    cv.addEventListener('wheel', e => {
+        e.preventDefault(); e.stopPropagation();
+        const now = performance.now(); if (!e.deltaY || now - wheelAt < 160) return; wheelAt = now;
+        const i = Math.max(0, Math.min(ZWZ.lv.length - 1, ZWZ.i + (e.deltaY < 0 ? 1 : -1))); if (i === ZWZ.i) return;
+        const v = view(), r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width * 2 - 1, fz = (e.clientY - r.top) / r.height * 2 - 1;
+        const x = v.cx + fx * v.R, z = v.cz + fz * v.Rz, R = ZWZ.lv[i];
+        ZWZ.i = i; if (i === 0) { ZWZ.px = ZWZ.pz = null; } else { ZWZ.px = x - fx * R; ZWZ.pz = z - fz * R * cv.height / cv.width; }
+        paint(); draw();
+    }, { passive: false });
     // 끌어서 지도 옮기기 (확대했을 때) · 살짝 누르면 길 안내
     let dr = null, moved = false; cv.style.touchAction = 'none';
     cv.addEventListener('pointerdown', e => { const v = view(); dr = { x: e.clientX, y: e.clientY, cx: v.cx, cz: v.cz }; moved = false; try { cv.setPointerCapture(e.pointerId); } catch (x) { } });
@@ -11781,6 +11797,9 @@ road('forest', [[405,415],[408,386],[427,364],[419,336],[436,312],[460,300]], { 
 road('forest_e', [[480,415],[487,385],[514,368],[512,341],[488,322],[460,300]], { kind: 'dirt', curve: true, w: 4.4 });
 road('forest_c', [[460,300],[449,280],[464,262],[452,246],[452,232]], { kind: 'dirt', curve: true, w: 4.0 });
 road('forest_w', [[460,300],[438,286],[410,281],[392,262],[372,264]], { kind: 'dirt', curve: true, w: 3.4 });
+
+// AI 데이터 공장 진입로 (설산 · 눈 왕국 도로 아래, AI Town 위쪽)
+road('zc_data', [[250,292],[266,276],[284,272],[312,272]], { traffic: false });
 
 // 터널 : [끝 점, 바깥 방향]
 const TUNNELS = [['mtnA', 0], ['mtnB', 1], ['snowS', 1], ['snowW', 1]].map(([id, end]) => {
@@ -12200,6 +12219,38 @@ function buildSignals() {
     const face = new THREE.PlaneGeometry(0.58, 1.42);
     PEDSIG.forEach(p => { const mesh = new THREE.Mesh(face, pedMat(false, 0)); mesh.position.set(p.x + p.dx * 0.13, p.y, p.z + p.dz * 0.13); mesh.rotation.y = p.ry; mesh.userData.dyn = 1; envObjectsGroup.add(mesh); p.mesh = mesh; p.key = ''; });
     sigMeshes = lampIM;
+    /* 내 신호 : 지금 기다리는 길의 신호와 바뀌기까지 남은 시간 */
+    const zcAhead = () => {
+        const zp = zumiGroup && zumiGroup.position; if (!zp || currentTheme !== 'world' || ZW.inside) return null;
+        const run = AUTO.run;
+        if (run) {   // 자율주행 : 경로에서 바로 다음에 지나갈 정지선
+            for (const st of run.R.stops) { const q = armPos(st.arm, zp.x, zp.z); if (!q || q.d > 5 || st.s - run.s < -2) continue; const gap = q.s - st.arm.stop; return gap > -2 && gap < 30 ? { J: st.J, a: st.arm, gap, turns: [st.turn] } : null; }
+            return null;
+        }
+        const fx = -Math.sin(zumiGroup.rotation.y), fz = -Math.cos(zumiGroup.rotation.y);
+        let best = null, bd = 1e9, next = 1e9;
+        for (const J of JUNCTIONS) {
+            if (Math.hypot(zp.x - J.x, zp.z - J.z) > 48) continue;
+            for (const a of J.arms) {
+                const q = armPos(a, zp.x, zp.z); if (!q || q.d > 4.6) continue; const gap = q.s - a.stop, al = fx * -q.ux + fz * -q.uz; if (gap < -1.5 || gap > 28 || al <= 0.55) continue;
+                const score = q.d + (1 - al) * 8 + Math.max(0, gap) * 0.15; if (score < bd) { next = bd; bd = score; best = { J, a, gap, turns: ['left', 'straight', 'right'].filter(t => a.turns[t]) }; } else if (score < next) next = score;
+            }
+        }
+        return next - bd < 1 ? null : best;
+    };
+    window.zcSignal = () => {
+        const m = zcAhead(); if (!m) return null;
+        const heads = HEADS.filter(h => h.J === m.J && h.a === m.a); if (!heads.length) return null;
+        const now = SIGT;
+        const at = (t, turn) => { SIGT = now + t; const v = canGo({ J: m.J, arm: m.a, turn }), c = turn === 'right' && m.a.rsig ? rightLight(m.J, m.a.axis) : carLight(m.J, m.a.axis); SIGT = now; return { v, c }; };
+        const rows = m.turns.map(turn => {
+            const cur = at(0, turn); let sec = 0;
+            for (let t = 0.1; t < 90; t += 0.1) { const v = at(t, turn).v; if (cur.v === 'stop' ? v === 'go' : v !== cur.v) { sec = t; break; } }
+            return { turn, state: cur.v, light: cur.c, sec: Math.max(1, Math.ceil(sec - 0.05)), rsig: turn === 'right' && !!m.a.rsig, free: turn === 'right' && !m.a.rsig };
+        });
+        const lights = heads.map(h => ({ right: h.bi < 0, pts: h.lamps.map(l => new THREE.Vector3().setFromMatrixPosition(l[2])) }));
+        return { gap: Math.max(0, m.gap), rows, lights };
+    };
     let acc = 0;
     /* 가까이에서 뒷면이 보이는 신호등은 반투명하게 : 건너편의 내 신호가 가려지지 않게 */
     const gone = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -12350,6 +12401,16 @@ nearPlay('lab', 22, 37, -1, -1); nearPlay('adv', -22, 37, 1, 1); nearPlay('line'
 // 주미 카센타 (놀이터 북서쪽) · 레이싱 본관 (바람 언덕). 새 건물은 여기에 더하면 지도·바로 이동·자율주행에 저절로 이어져요
 ZW_B.push({ id: 'garage', name: '주미 카센타', ico: '🔧', x: -22, z: -37, fx: 1, fz: 0, bs: -1, rd: null, wall: 0xe2e8f0, roof: 0x2563eb, kind: 'garage', flow: 'none', say: '코인으로 주미를 꾸며요' });
 ZW_B.push({ id: 'race', name: '주미 레이싱 경기장', ico: '🏁', x: WX(1262) + 17, z: WZ(262), fx: -1, fz: 0, bs: 1, rd: null, wall: 0xf8fafc, roof: 0xdc2626, kind: 'race', flow: 'none', say: '레이싱 경주장' });
+// ---------- 주미 AI 연결 체험 8곳 ----------  zc = 연결 파일의 #번호
+const zcAdd = o => ZW_B.push(Object.assign({ rd: null, bs: 1, fx: 0, fz: 1, kind: 'zc', flow: 'none', wall: 0xf8fafc }, o, { x: WX(o.px), z: WZ(o.py) }));
+zcAdd({ id: 'zc1', zc: 1, name: '배달 마을', ico: '🚚', px: 966, py: 566, fz: -1, bs: -1, roof: 0xf59e0b });
+zcAdd({ id: 'zc2', zc: 2, name: '음성 조종 스튜디오', ico: '🎤', px: 1036, py: 514, roof: 0x8b5cf6 });
+zcAdd({ id: 'zc3', zc: 3, name: '강아지 산책', ico: '🐶', px: 776, py: 516, fx: 1, fz: 0, bs: 0, roof: 0x22c55e, custom: true, talk: true });
+zcAdd({ id: 'zc4', zc: 4, name: 'AI 데이터 공장', ico: '🏭', px: 298, py: 245, bs: -1, roof: 0x06b6d4 });
+zcAdd({ id: 'zc5', zc: 5, name: 'AR 던전 탐험', ico: '🗝', px: 452, py: 214, bs: 0, roof: 0xf59e0b, custom: true });
+zcAdd({ id: 'zc6', zc: 6, name: '자율 주차 학원', ico: '🅿', px: 367, py: 569, fz: -1, bs: -1, roof: 0x2563eb });
+zcAdd({ id: 'zc8', zc: 8, name: '차선인식 항구 연구소', ico: '🛣', px: 1011, py: 615, fz: -1, bs: 1, roof: 0x0d9488, talk: true });
+Object.assign(ZW_B.find(b => b.id === 'race'), { zc: 7 });
 const site = (id, px, py) => Object.assign(ZWJ_SITES.find(s => s.id === id), { x: WX(px), z: WZ(py), fx: 0, fz: 1, bs: 1 });
 site('jtaxi', 278, 458); site('jbus', 355, 458); site('jdepot', 953, 513);
 
@@ -13489,7 +13550,7 @@ function addCar(kind, color) {
     const len = kind === 'bus' ? 6.2 : 3.6, wid = kind === 'bus' ? 2.2 : 1.8, hgt = kind === 'bus' ? 2.6 : 1.7;
     const mesh = zCarMesh(color, len, wid, hgt, { kind }); envObjectsGroup.add(mesh);
     mergeStatic(mesh, mesh);
-    const rr = wid * 0.62, off = Math.max(0.6, len * 0.25), ob = zObsC(9999, 9999, rr, 'car', hgt), ob2 = zObsC(9999, 9999, rr, 'car', hgt);
+    const rr = wid * 0.62, off = Math.max(0.6, len * 0.25), ob = zObsC(9999, 9999, rr, 'car', hgt), ob2 = zObsC(9999, 9999, rr, 'car', hgt); ob.veh = ob2.veh = ob;
     const m = { type: kind, nc: true, mesh, ob, ob2, off, x: 9999, z: 9999, hx: 0, hz: 1, ry: 0, v: 0, s: 0, vmax: 4 + rnd() * 1.6, half: len / 2, wid, h: hgt + 0.6, hidden: false, wait: 0, held: 0, cross: false, dir: 1, axis: 'z', spot: null, state: 'gone' };
     m.update = dt => carStep(m, dt); zAddMover(m); CARS.push(m); return m;
 }
@@ -13564,7 +13625,7 @@ zBuildWorld = function () {
     // ---- 움직이는 것
     try { zwjBuildHub(); } catch (e) { console.error(e); }
     // 주차칸과 길 잇기
-    allB.forEach(b => { const q = zwBayLocal(b); [q.lx, q.lx + b.bs * 4.8].forEach(lx => { const s = zwL2W(b, lx, q.lz + q.gap / 2 - 0.2); let d = -1; for (let t = 0; t <= 16; t += 0.4) if (rdist(s.x + b.fx * t, s.z + b.fz * t) <= 0.1) { d = t; break; } if (d < 0.5) return; const m = zFlat(b.fx ? d + 0.6 : 4.8, b.fx ? 4.8 : d + 0.6, 0x3c444f, s.x + b.fx * (d / 2), s.z + b.fz * (d / 2), 5); m.userData.layer = 0; m.position.y = -0.0225; }); });
+    allB.forEach(b => { if (b.custom) return; const q = zwBayLocal(b); [q.lx, q.lx + b.bs * 4.8].forEach(lx => { const s = zwL2W(b, lx, q.lz + q.gap / 2 - 0.2); let d = -1; for (let t = 0; t <= 16; t += 0.4) if (rdist(s.x + b.fx * t, s.z + b.fz * t) <= 0.1) { d = t; break; } if (d < 0.5) return; const m = zFlat(b.fx ? d + 0.6 : 4.8, b.fx ? 4.8 : d + 0.6, 0x3c444f, s.x + b.fx * (d / 2), s.z + b.fz * (d / 2), 5); m.userData.layer = 0; m.position.y = -0.0225; }); });
     cutEntrances(allB);
     makeWalkers(); makeTraffic(); makeCrossers();
     buildClouds(); const nb = envObjectsGroup.children.length; zBirds(6, 0, 0, 60, 24); zBirds(5, WX(1240), WZ(560), 40, 18); zBirds(4, WX(720), WZ(210), 30, 14); SKY = envObjectsGroup.children.slice(nb);
@@ -13728,7 +13789,7 @@ zwDrawBg = function () {
         c.save(); c.translate(W / 2, H / 2); c.rotate(th); c.scale(k / ZW_BGK, k / ZW_BGK); c.translate(-(cx + ZW_L) * ZW_BGK, -(cz + ZW_L) * ZW_BGK); c.drawImage(ZW.bgCv, 0, 0); c.restore();
         try { if (window.zwNavDraw) zwNavDraw(c, P, k, false); } catch (e) {}
         const dot = (x, z, col, ic, r) => { const [a, b] = P(x, z); if (a < -10 || b < -10 || a > W + 10 || b > H + 10) return; c.fillStyle = col; c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke(); c.font = '10px ' + ICON; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ic, a, b + 1); };
-        ZW_B.forEach(b => { const p = zwPad(b), done = ZW.p.done[b.id], known = ZW.p.enter[b.id] || done; dot(p.x, p.z, done ? '#16a34a' : known ? '#7c3aed' : '#475569', done ? '✔' : known ? b.ico : '?', 8); });
+        ZW_B.forEach(b => { const p = zwPad(b), done = ZW.p.done[b.id], known = ZW.p.enter[b.id] || done; if (b.zc) return dot(p.x, p.z, '#0891b2', b.ico, 8); dot(p.x, p.z, done ? '#16a34a' : known ? '#7c3aed' : '#475569', done ? '✔' : known ? b.ico : '?', 8); });
         ZWJ_SITES.forEach(b => { const p = zwPad(b); dot(p.x, p.z, '#f59e0b', b.ico, 7); });
         const tg = zwTarget(); if (tg) {
             let [a, b] = P(tg.x, tg.z); const d = Math.hypot(a - W / 2, b - H / 2), m = W / 2 - 14;
@@ -14141,12 +14202,14 @@ window.__NW = {free, reserved, rdist, RES: () => RES,  judgeTurn, ruleStep, setS
         // 캄캄한 안쪽
         const s = new THREE.Shape(); s.moveTo(-4.4, 0); s.lineTo(4.4, 0); s.lineTo(4.4, 1.2); s.absellipse(0, 1.2, 4.4, 4.4, 0, PI, false); s.lineTo(-4.4, 0);
         mesh(new THREE.ShapeGeometry(s, 20), new THREE.MeshBasicMaterial({ color: 0x07090c }), 0, 0.02, 4.3, g);
-        // 막아 둔 판자 울타리
-        for (const [y, rz, w] of [[1.3, 0.04, 8.6], [3.1, -0.05, 8.2]]) { const p = box(w, 0.75, 0.3, 0xa1662f, 0, y, 5.9, g); p.rotation.z = rz; for (const sx of [-1, 1]) ball(0.16, 0x374151, sx * (w / 2 - 0.5), y, 6.12, g); }
-        for (const t of [0.5, -0.5]) { const p = box(8.2, 0.55, 0.22, 0x8a5426, 0, 2.2, 6.1, g); p.rotation.z = t; }
+        // AR 던전으로 들어가는 빛나는 문
+        for (const [r, c, o] of [[3.3, 0x7c3aed, 0.55], [2.4, 0x22d3ee, 0.55], [1.3, 0xe0f2fe, 0.75]]) {
+            const m = new THREE.Mesh(new THREE.CircleGeometry(r, 28), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false })); m.position.set(0, 2.4, 4.34 + (3.3 - r) * 0.03); m.userData.dyn = 1; g.add(m);
+            let t = r * 2; zAnims.push(dt => { t += dt * 2.4; m.scale.setScalar(1 + Math.sin(t) * 0.07); });
+        }
         for (const sx of [-4.4, 4.4]) box(0.5, 4.4, 0.5, 0x6b4423, sx, 2.2, 6.0, g);
-        const sign = tex('caveSign', 512, 200, (x, W, H) => { x.fillStyle = '#b7791f'; x.fillRect(0, 0, W, H); x.fillStyle = '#fef3c7'; x.fillRect(12, 12, W - 24, H - 24); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#b91c1c'; x.font = '900 70px sans-serif'; x.fillText('⛔ 출입 금지', W / 2, 74); x.fillStyle = '#4b3418'; x.font = '900 40px sans-serif'; x.fillText('비밀의 동굴 · 곧 열려요', W / 2, 150); });
-        mesh(new THREE.PlaneGeometry(4, 1.56), new THREE.MeshBasicMaterial({ map: sign }), 0, 1.75, 6.36, g);
+        const sign = tex('caveSign', 512, 160, (x, W, H) => { x.fillStyle = '#4c1d95'; x.fillRect(0, 0, W, H); x.strokeStyle = '#fde047'; x.lineWidth = 12; x.strokeRect(8, 8, W - 16, H - 16); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fde047'; x.font = '900 68px sans-serif'; x.fillText('🗝 AR 던전 탐험', W / 2, H / 2 + 4); });
+        mesh(new THREE.PlaneGeometry(6.4, 2), new THREE.MeshBasicMaterial({ map: sign }), 0, 6.1, 6.3, g);
         // 덩굴 · 이끼 · 풀
         for (let i = 0; i < 11; i++) { const x = -4.2 + i * 0.84, l = 0.7 + hash(i, 2) * 1.6, top = 1.2 + Math.sqrt(Math.max(0, 19.4 - x * x)); if (Math.abs(x) < 4) { cyl(0.05, 0.05, l, 0x3f7d2c, x, top - l / 2 + 0.2, 6.0, g, 5); for (let k = 0; k < l * 2.4; k++) ball(0.2, 0x3f8a2e, x + (k % 2 ? 0.13 : -0.13), top - k * 0.4, 6.05, g, 1, 0.6, 0.4); } }
         // 횃불
@@ -14197,7 +14260,7 @@ window.__NW = {free, reserved, rdist, RES: () => RES,  judgeTurn, ruleStep, setS
         const b = scatter(325, 188, 568, 396, 420, { in: inF, min: 2.4, gap: 1.6 }).filter(p => !a.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 2.4));
         trees.pine.push(...b.map(p => [p[0], p[1], p[2] * 1.15]));
         zSignPost(WX(405) + 6, WZ(398), '🌲 비밀의 숲', '#15803d', '#fff', 0);
-        const sx = WX(455) + 5.5, sz = WZ(262); if (rdist(sx, sz) > 0.4) zSignPost(sx, sz, '⬆ 비밀의 동굴', '#7c4a1e', '#fef3c7', 0);
+        const sx = WX(455) + 5.5, sz = WZ(262); if (rdist(sx, sz) > 0.4) zSignPost(sx, sz, '⬆ AR 던전 동굴', '#7c4a1e', '#fef3c7', 0);
     };
 
     // ================================================================
@@ -14925,7 +14988,121 @@ window.__NW = {free, reserved, rdist, RES: () => RES,  judgeTurn, ruleStep, setS
         const cup = cyl(0.55, 0.25, 0.9, flat('#facc15', 0.3), 0, 10.9, -1.5, g, 16); cyl(0.14, 0.14, 1.9, flat('#facc15', 0.3), 0, 9.4, -1.5, g, 10);
         return 10;
     }
-    window.zwKit = { hall: (b, g) => (b.kind === 'garage' ? garage(b, g) : b.kind === 'race' ? raceHQ(b, g) : b.job ? work(b, g) : hall(b, g)), barn, silo, greenhouse, terminal, hangar };
+    // ---------- 주미 AI 연결 체험 건물 ----------
+    function zcBoard(g, x, y, z, ry) {             // 나무 펫말 : 주미가 필요함!
+        const s = new THREE.Group(); s.position.set(x, y, z); s.rotation.y = ry || 0; g.add(s);
+        for (const sx of [-1.25, 1.25]) box(0.18, 2.5, 0.18, flat('#7c4a26'), sx, 1.25, 0, s);
+        box(3.5, 1.7, 0.14, flat('#92400e'), 0, 2.45, 0, s);
+        const t = tex('zcNeed', (c, W, H) => { R(c, '#fef08a', 0, 0, W, H); c.strokeStyle = '#dc2626'; c.lineWidth = 14; c.strokeRect(9, 9, W - 18, H - 18); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#b91c1c'; c.font = '900 76px sans-serif'; c.fillText('주미가 필요함!', W / 2, 88); c.fillStyle = '#1f2937'; c.font = '900 44px sans-serif'; c.fillText('📶 주미 AI + Wi-Fi', W / 2, 172); }, 512, 232);
+        const face = new THREE.MeshBasicMaterial({ map: t });
+        for (const [d, r] of [[0.08, 0], [-0.08, PI]]) { const p = mesh(new THREE.PlaneGeometry(3.3, 1.5), face, 0, 2.45, d, s); p.rotation.y = r; }
+    }
+    function zcSign(b, g) {                         // 주차칸 반대쪽 길가에 펫말
+        const lx = b.bs ? -b.bs * 4.2 : -4.6, lz = b.bs ? 7.6 : 8.2;
+        zcBoard(g, lx, 0, lz, 0);
+        const w = zwL2W(b, lx, lz); zObsC(w.x, w.z, 0.5, 'sign', 3);
+    }
+    function zcEmoji(b, g, y) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: zwEmojiTex(b.ico), fog: false, depthTest: true, transparent: true })); sp.userData.bld = 1; sp.scale.set(3.2, 3.2, 1); sp.position.set(0, y, 0); sp.renderOrder = 10; g.add(sp);
+        let t = Math.random() * 6; zAnims.push(dt => { t += dt; sp.position.y = y + Math.sin(t * 2.2) * 0.35; });
+    }
+    const glow = (c, k) => mat('zcg' + c + k, { color: c, emissive: c, emissiveIntensity: k == null ? 0.85 : k, roughness: 0.4 });
+    const cone = (r, h, m, x, y, z, g, seg) => mesh(new THREE.ConeGeometry(r, h, seg || 12), m, x, y, z, g);
+    const live = o => { o.userData.dyn = 1; return o; };
+    const sub = (g, x, y, z) => { const s = new THREE.Group(); s.position.set(x, y, z); g.add(s); return live(s); };
+    const anim = fn => { let t = Math.random() * 6; zAnims.push(dt => { t += dt; fn(t, dt); }); };
+    function zcDoor(g, ac, z) {
+        box(3.5, 3.3, 0.4, mat('zcdoor' + ac, { map: tex('zcdoor' + ac, (c, W, T) => { R(c, '#f8fafc', 0, 0, W, T); glassFill(c, 16, 24, 224, 232, '#dffbff', '#1266a8'); R(c, '#f8fafc', 124, 24, 8, 232); R(c, ac, 16, 24, 224, 16); }), roughness: 0.2 }), 0, 1.65, z, g);
+    }
+    function zcTitle(b, g, y, z) { zSignMesh(b.ico + ' ' + b.name, '#0f172a', '#fde047', 9.4, 1.5, 0, y, z, 0, g); }
+    function zcHall(b, g) {
+        const F = 6, ac = hex(b.roof), white = WHITE(), acc = ACC(ac); let top = 12, H = 8;
+        if (b.zc === 1) {                 // 배달 마을 : 물류 센터와 같은 골판 창고 + 커다란 택배 상자
+            const metal = mat('zcdep', { map: roofTex('metal'), color: '#fef3c7', roughness: 0.55 });
+            box(12, 5.8, 11, metal, 0, 2.9, -0.4, g); gable(g, 12, 11, 5.8, 1.8, 0.35, roofMat('metal', ac), metal, 'z');
+            box(3.4, 3.4, 0.2, mat('zcroll', { map: tex('zcroll', (c, W, T) => { R(c, '#94a3b8', 0, 0, W, T); for (let i = 0; i < 16; i++) R(c, '#64748b', 0, i * 16, W, 4); R(c, '#f59e0b', 0, T - 22, W, 22); }) }), -3.4, 1.7, 5.15, g);
+            box(3.0, 3.0, 0.2, flat('#7c4a26'), 2.6, 1.5, 5.15, g); box(5.0, 0.22, 1.5, acc, 2.6, 3.4, 5.8, g);
+            const big = sub(g, 0, 9.2, -0.4); box(3.6, 3.0, 3.6, flat('#d6a15c'), 0, 0, 0, big); box(3.64, 3.04, 0.6, flat('#fef3c7'), 0, 0, 0, big); box(0.6, 3.04, 3.64, flat('#fef3c7'), 0, 0, 0, big);
+            anim(t => { big.rotation.y = t * 0.6; });
+            for (const [x, y, s] of [[5.2, 0.55, 1.1], [5.3, 1.55, 0.85], [4.1, 0.4, 0.8], [-0.9, 0.45, 0.9]]) { box(s, s, s, flat('#c8955c'), x, y, 6.0, g); box(s * 1.02, s * 0.14, s * 1.02, flat('#fef3c7'), x, y, 6.0, g); }
+            // 배달 트럭 (창고 옆)
+            const tr = new THREE.Group(); tr.position.set(-b.bs * 7.6, 0, -1.5); g.add(tr);
+            box(2.2, 2.2, 3.4, white, 0, 1.75, -0.6, tr); box(2.2, 1.6, 1.4, acc, 0, 1.45, 1.85, tr); box(2.0, 0.6, 0.1, GLASS(), 0, 1.85, 2.56, tr);
+            for (const sx of [-1.1, 1.1]) for (const z of [-1.6, 1.6]) { const w = cyl(0.5, 0.5, 0.4, flat('#111827'), sx, 0.5, z, tr, 14); w.rotation.z = PI / 2; }
+            const wp = zwL2W(b, -b.bs * 7.6, -1.5); zObsB(wp.x, wp.z, 1.8, 1.8, 'car', 3);
+            zcTitle(b, g, 4.7, 5.25); top = 13;
+        } else if (b.zc === 2) {          // 음성 조종 : 시티의 유리 탑 + 마이크 + 퍼지는 소리 고리
+            slab(g, 12.3, 12.3, 3.6, 0, 0.45, flat('#cbd5e1', 0.5));
+            loft(g, 11.4, 11.4, 4.6, [[0, 0.4], [0, 1.0]], white, { open: true }); band(g, 11.2, 11.2, 4.5, 1.0, 3.0); slab(g, 12, 12, 4.8, 4.0, 1.9, white);
+            band(g, 8.4, 8.4, 4.1, 5.9, 5.0); for (const y of [7.4, 9.1]) slab(g, 9, 9, 4.4, y, 0.25, acc);
+            slab(g, 9.6, 9.6, 4.7, 10.9, 0.7, white);
+            cyl(0.7, 0.9, 2.4, flat('#334155', 0.4), 0, 12.8, 0, g, 16); ball(1.7, flat('#c4b5fd', 0.3), 0, 15.2, 0, g, 1, 1.25, 1); for (const y of [14.4, 15.2, 16]) torus(g, y === 15.2 ? 1.74 : 1.52, 0.09, flat('#4c1d95'), 0, y, 0);
+            for (let i = 0; i < 3; i++) { const r = torus(g, 2.6, 0.13, glow('#c084fc'), 0, 15.2, 0); live(r); anim(t => { const u = (t * 0.5 + i / 3) % 1; r.scale.setScalar(0.8 + u * 1.5); r.visible = u < 0.9; }); }
+            for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const bar = live(box(0.34, 1, 0.2, glow(i % 2 ? '#67e8f9' : '#c084fc'), s * (2.5 + i * 0.55), 2.4, F - 0.15, g)); anim(t => { bar.scale.y = 0.4 + Math.abs(Math.sin(t * 4 + i * 1.3)) * 1.6; }); }
+            zcDoor(g, ac, F - 0.2); zcTitle(b, g, 4.95, F + 0.13); top = 19; H = 14;
+        } else if (b.zc === 4) {          // AI 데이터 공장 : 톱니 지붕 + 굴뚝 + 데이터 컨베이어
+            const wall = mat('zcfac', { map: tex('zcfac', (c, W, T) => { R(c, '#1e293b', 0, 0, W, T); for (let i = 0; i < 8; i++) R(c, '#334155', i * 32, 0, 4, T); for (let i = 0; i < 6; i++) R(c, i % 3 ? '#22d3ee' : '#a7f3d0', 14 + i * 40, 60, 24, 34); R(c, '#facc15', 0, T - 30, W, 30); for (let i = 0; i < 9; i++) R(c, '#111827', i * 32, T - 30, 14, 30); }), roughness: 0.5, metalness: 0.2 });
+            box(12, 5.6, 10.6, wall, 0, 2.8, -0.5, g);
+            for (const x of [-4, 0, 4]) { const r = box(4.3, 0.35, 10.8, flat('#64748b', 0.4), x, 6.45, -0.5, g); r.rotation.z = 0.4; box(0.2, 1.7, 10.4, GLASS(), x + 1.95, 6.45, -0.5, g); }
+            for (const [x, h] of [[-4.2, 6], [-2.2, 4.8]]) { cyl(0.55, 0.7, h, flat('#e2e8f0', 0.5), x, 6 + h / 2, -3.8, g, 14); cyl(0.6, 0.6, 0.55, ACC('#ef4444'), x, 6 + h - 0.5, -3.8, g, 14);
+                for (let k = 0; k < 3; k++) { const s = live(ball(0.55, mat('zcsmk', { color: '#e0f2fe', transparent: true, opacity: 0.6 }), x, 6 + h, -3.8, g)); anim(t => { const u = (t * 0.28 + k / 3 + x) % 1, v = (u + 1) % 1; s.position.set(x + v * 1.6, 6 + h + 0.4 + v * 4, -3.8); s.scale.setScalar(0.6 + v * 1.2); }); } }
+            box(11, 0.3, 1.5, flat('#111827'), 0, 1.0, 5.55, g); for (const x of [-5, -2.5, 0, 2.5, 5]) box(0.25, 1.0, 1.2, flat('#64748b'), x, 0.5, 5.55, g);
+            for (let i = 0; i < 6; i++) { const q = live(box(0.75, 0.75, 0.75, glow(['#22d3ee', '#a78bfa', '#4ade80'][i % 3], 0.7), 0, 1.55, 5.55, g)); anim(t => { q.position.x = ((t * 1.1 + i * 1.8) % 10.8) - 5.4; }); }
+            const gear = sub(g, 4.3, 8.6, 4.0); torus(gear, 1.0, 0.3, flat('#facc15', 0.4), 0, 0, 0, false); box(2.6, 0.35, 0.3, flat('#facc15'), 0, 0, 0, gear); box(0.35, 2.6, 0.3, flat('#facc15'), 0, 0, 0, gear); anim(t => { gear.rotation.z = t * 0.9; });
+            zSignMesh('DATA FACTORY', '#083344', '#67e8f9', 6.4, 1.0, 1.4, 2.7, 4.85, 0, g);
+            zcTitle(b, g, 4.5, 4.86); top = 13;
+        } else if (b.zc === 6) {          // 자율 주차 학원 : 신호등 마을의 낮은 집 + 빨간 지붕 + P 탑
+            const wall = mat('zcsch', { map: tex('zcsch', (c, W, T) => { R(c, '#fef3c7', 0, 0, W, T); for (let i = 0; i < 4; i++) { R(c, '#ffffff', 18 + i * 62, 58, 46, 62); glassFill(c, 23 + i * 62, 63, 36, 52, '#dffbff', '#1266a8'); } R(c, '#2563eb', 0, T - 36, W, 36); }) });
+            box(11.4, 4.6, 10, wall, 0, 2.3, -0.8, g); gable(g, 11.4, 10, 4.6, 2.8, 0.45, roofMat('metal', '#c2410c'), wall, 'x');
+            zcDoor(g, ac, 4.35);
+            box(1.7, 8.6, 1.7, flat('#f8fafc'), 4.6, 4.3, -3.6, g);
+            const pt = tex('zcP', (c) => { R(c, '#2563eb', 0, 0, 128, 128); c.strokeStyle = '#fff'; c.lineWidth = 8; c.strokeRect(8, 8, 112, 112); c.fillStyle = '#fff'; c.font = '900 90px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('P', 64, 70); }, 128, 128);
+            const psg = sub(g, 4.6, 10, -3.6); box(2.6, 2.6, 0.4, flat('#1d4ed8'), 0, 0, 0, psg); for (const [d, r] of [[0.22, 0], [-0.22, PI]]) { const p = mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map: pt }), 0, 0, d, psg); p.rotation.y = r; }
+            anim(t => { psg.rotation.y = t * 0.8; });
+            // 앞마당 차단기와 고깔
+            box(0.4, 1.3, 0.4, flat('#334155'), -5.4, 0.65, 5.6, g); const bar = sub(g, -5.4, 1.25, 5.6); for (let i = 0; i < 6; i++) box(0.55, 0.16, 0.16, flat(i % 2 ? '#ffffff' : '#dc2626'), 0.3 + i * 0.55, 0, 0, bar); anim(t => { bar.rotation.z = Math.max(0, Math.sin(t * 0.8)) * 1.1; });
+            for (const x of [2.6, 4.0, 5.4]) { cone(0.34, 0.9, flat('#f97316'), x, 0.45, 5.6, g, 10); cyl(0.2, 0.24, 0.14, flat('#ffffff'), x, 0.5, 5.6, g, 10); }
+            zcTitle(b, g, 3.7, 4.98); top = 12.6;
+        } else {                          // 차선인식 : 항구의 파란 · 흰 연구소 + 등대 + 옥상 차선 코스
+            slab(g, 12.3, 12.3, 3.0, 0, 0.45, flat('#94a3b8', 0.6));
+            box(11.4, 4.8, 10.2, mat('zclane', { map: tex('zclane', (c, W, T) => { R(c, '#e0f2fe', 0, 0, W, T); for (let i = 0; i < 16; i++) R(c, '#bae6fd', i * 16, 0, 6, T); for (let i = 0; i < 4; i++) glassFill(c, 20 + i * 62, 60, 42, 56, '#dffbff', '#0f766e'); R(c, '#0f766e', 0, T - 40, W, 40); }), roughness: 0.6 }), 0, 2.85, -0.6, g);
+            slab(g, 12, 10.8, 1.6, 5.25, 0.5, acc, { z: -0.6 }); slab(g, 10.8, 9.6, 1.2, 5.75, 0.16, flat('#334155', 0.7), { z: -0.6 });
+            for (const x of [-3.2, 3.2]) box(0.2, 0.06, 8.6, flat('#f8fafc'), x, 5.95, -0.6, g); for (let z = -4.2; z < 3; z += 1.7) box(0.2, 0.06, 0.9, ACC('#fde047'), 0, 5.95, z, g);
+            const car = sub(g, 0, 6.45, 0); box(1.3, 0.7, 2.0, flat('#38bdf8'), 0, 0, 0, car); box(0.9, 0.45, 0.9, GLASS(), 0, 0.55, -0.2, car); for (const sx of [-0.7, 0.7]) for (const z of [-0.6, 0.6]) { const w = cyl(0.33, 0.33, 0.24, flat('#111827'), sx, -0.25, z, car, 12); w.rotation.z = PI / 2; }
+            anim(t => { car.position.set(Math.sin(t * 0.9) * 1.6, 6.5, -0.6 + Math.sin(t * 0.45) * 2.8); car.rotation.y = Math.cos(t * 0.9) * 0.3; });
+            for (let i = 0; i < 4; i++) cyl(1.15 - i * 0.1, 1.25 - i * 0.1, 2.0, flat(i % 2 ? '#ffffff' : '#ef4444'), -4.2, 6.5 + i * 2, -3.8, g, 14);
+            zGlow(1.3, 1.1, 1.3, 0xfef08a, -4.2, 14.1, -3.8, g, 0.9); cone(1.2, 1.2, flat('#0f766e'), -4.2, 15.3, -3.8, g, 12);
+            zcDoor(g, ac, 4.5); zcTitle(b, g, 4.35, 4.62); zcNpc(b, g, 2.9, 6.4, 0x0d9488, { vest: 0xfacc15, hat: 0x0f766e, style: 2 }); top = 12; H = 9;
+        }
+        zcEmoji(b, g, top + 1.2);
+        return H;
+    }
+    function zcNpc(b, g, lx, lz, shirt, opt) {       // 말을 거는 사람 (머리 위 💬)
+        const m = zPersonMesh(shirt, 1.15, undefined, opt); m.position.set(lx, 0, lz); g.add(m); live(m);
+        const arms = m.userData.arms; anim(t => { if (arms) arms[1].rotation.z = -2.4 + Math.sin(t * 6) * 0.3; });
+        const w = zwL2W(b, lx, lz); zObsC(w.x, w.z, 0.5, 'person', 2);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: zwEmojiTex('💬'), transparent: true, fog: false })); sp.userData.bld = 1; sp.scale.set(1.6, 1.6, 1); sp.position.set(lx, 3.9, lz); g.add(sp); anim(t => { sp.position.y = 3.9 + Math.sin(t * 3) * 0.2; });
+    }
+    function zcSpot(b, g) {
+        const white2 = flat('#f8fafc', 0.7);
+        // 주차칸 (여기에 멈추면 시작)
+        const q = zwBayLocal(b);
+        zFlat(4.6, q.gap + 0.4, 0x475569, q.lx, q.lz, 4, g); for (const s of [-1, 1]) zFlat(0.14, q.gap, 0xffffff, q.lx + s * 2.1, q.lz, 5, g);
+        const halo = mesh(new THREE.RingGeometry(1.5, 1.95, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.85, depthWrite: false }), q.lx, 0.16, q.lz, g); halo.rotation.x = -PI / 2; live(halo); anim(t => halo.scale.setScalar(1 + Math.sin(t * 3) * 0.08));
+        if (b.zc === 5) return;                     // 던전은 숲의 동굴이 입구
+        // 강아지 산책 : 잔디 마당 · 빨간 공 · 강아지 · 개집 · 산책 친구
+        const lawn = mesh(new THREE.CircleGeometry(5.6, 32), flat('#86d46f', 0.95), 0, 0.02, 0.6, g); lawn.rotation.x = -PI / 2;
+        for (let i = 0; i < 18; i++) { const a = PI * 0.62 + i / 17 * PI * 1.76; const x = Math.cos(a) * 5.6, z = 0.6 - Math.sin(a) * 5.6; box(0.16, 1.0, 0.16, white2, x, 0.5, z, g); if (i < 17) { const a2 = a + PI * 1.76 / 17, x2 = Math.cos(a2) * 5.6, z2 = 0.6 - Math.sin(a2) * 5.6, r = box(0.09, 0.14, Math.hypot(x2 - x, z2 - z), white2, (x + x2) / 2, 0.7, (z + z2) / 2, g); r.rotation.y = Math.atan2(x2 - x, z2 - z); } }
+        box(2.4, 1.6, 2.2, flat('#f59e0b'), -2.8, 0.8, -2.2, g); for (const s of [-1, 1]) { const r = box(1.7, 0.18, 2.5, flat('#dc2626'), -2.8 + s * 0.66, 2.0, -2.2, g); r.rotation.z = -s * 0.65; } box(0.9, 1.0, 0.08, flat('#3f2a14'), -2.8, 0.5, -1.08, g);
+        const ball1 = live(ball(0.72, flat('#ef4444', 0.3), 1.6, 0.75, 1.4, g));
+        const dog = zDogMesh(); dog.scale.setScalar(1.7); g.add(dog); live(dog);
+        anim(t => { const u = t * 1.1; ball1.position.set(1.0 + Math.cos(u) * 2.1, 0.75 + Math.abs(Math.sin(t * 3.4)) * 0.9, 0.2 + Math.sin(u) * 1.9); const v = u - 0.9; dog.position.set(1.0 + Math.cos(v) * 2.1, Math.abs(Math.sin(t * 8)) * 0.14, 0.2 + Math.sin(v) * 1.9); dog.rotation.y = Math.atan2(-Math.sin(v) * 2.1, Math.cos(v) * 1.9); });
+        const wp = zwL2W(b, 0, -0.5); zObsC(wp.x, wp.z, 4.4, 'prop', 2);
+        zSignMesh('🐶 강아지 산책 공원', '#166534', '#fef08a', 5.6, 1.0, 0, 3.3, -4.6, 0, g); for (const s of [-2.6, 2.6]) box(0.16, 3.0, 0.16, flat('#7c4a26'), s, 1.5, -4.7, g);
+        zcNpc(b, g, 3.9, 4.0, 0xf472b6, { style: 1 });
+        zcEmoji(b, g, 6.2);
+    }
+    window.zwKit = { zcSign, zcSpot, hall: (b, g) => (b.kind === 'zc' ? zcHall(b, g) : b.kind === 'garage' ? garage(b, g) : b.kind === 'race' ? raceHQ(b, g) : b.job ? work(b, g) : hall(b, g)), barn, silo, greenhouse, terminal, hangar };
 })();
 
 ;
@@ -15150,7 +15327,7 @@ if (typeof zMenuItems === 'function') {
     #zgEyeCv { position:fixed; z-index:20; pointer-events:none; display:none; }
     #zgEyeTop { position:fixed; left:50%; top:.5rem; transform:translateX(-50%); z-index:39; display:none; align-items:center; gap:.6rem; white-space:nowrap; background:rgba(2,20,35,.88); border:2px solid #22d3ee; border-radius:999px; color:#cffafe; font-weight:900; font-size:.85rem; padding:.3rem .4rem .3rem .8rem; }
     #zgEyeTop button { border:0; border-radius:999px; background:#22d3ee; color:#042f3a; font-weight:900; padding:.3rem .8rem; cursor:pointer; }
-    body.zg-eye #zumiCamPanel, body.zg-eye:not(.zw-world) #zgEyeTop, body.zg-eye:not(.zw-world) #zgEyeCv { display:none !important; }
+    body.zg-eye:not(.zw-world) #zumiCamPanel, body.zg-eye #camDetectCanvas, body.zg-eye:not(.zw-world) #zgEyeTop, body.zg-eye:not(.zw-world) #zgEyeCv { display:none !important; }
     body.zg-eye #zwAutoHud { top:6.4rem !important; }
     .zg-ov { position:fixed; inset:0; z-index:95; background:rgba(2,6,23,.72); display:flex; align-items:center; justify-content:center; padding:.6rem; }
     .zg-box { display:flex; flex-direction:column; width:min(40rem,100%); height:min(34rem,100%); background:#0f172a; color:#fff; border:3px solid #fff; border-radius:1.3rem; overflow:hidden; }
@@ -15462,7 +15639,8 @@ if (typeof zMenuItems === 'function') {
     // 새 건물(ZW_B·ZWJ_SITES)과 새 마을(ZW_ZONES)은 목록에 저절로 들어와요
     function places() {
         const front = ['garage', 'race'], bs = ZW_B.concat(ZWJ_SITES).slice().sort((a, b) => (front.indexOf(a.id) < 0 ? 9 : front.indexOf(a.id)) - (front.indexOf(b.id) < 0 ? 9 : front.indexOf(b.id)));
-        return { '🏢 건물': bs.map(b => placeOfBuilding(b.id)), '🗺 마을': ZW_ZONES.map(q => { const s = roadSpot((q.r[0] + q.r[2]) / 2, (q.r[1] + q.r[3]) / 2); return { id: q.id, ico: q.ico, name: q.name, x: s.x, z: s.z, yaw: s.yaw }; }) };
+        const zc = bs.filter(b => b.zc).sort((a, b) => a.zc - b.zc);
+        return { '📶 주미 AI 체험 (실제 주미 필요)': zc.map(b => Object.assign(placeOfBuilding(b.id), b.id === 'race' ? { name: 'AR 레이싱 경기장' } : {})), '🏢 건물': bs.filter(b => !b.zc).map(b => placeOfBuilding(b.id)), '🗺 마을': ZW_ZONES.map(q => { const s = roadSpot((q.r[0] + q.r[2]) / 2, (q.r[1] + q.r[3]) / 2); return { id: q.id, ico: q.ico, name: q.name, x: s.x, z: s.z, yaw: s.yaw }; }) };
     }
     function goPlace(pl) {
         if (!pl) return; closeOv();
@@ -15479,6 +15657,90 @@ if (typeof zMenuItems === 'function') {
         });
     }
     window.zwGoPlace = goPlace; window.zwPlaces = places;
+
+    // ================= 주미 AI 연결 체험 : 안내 창 · NPC 대화 =================
+    const ZC_URL = 'https://zumi-ai.github.io/python/website/Zumi_AI_Simulator/zumi_simulator_world_.html';
+    const ZC_INFO = {
+        1: ['배달 마을', '신호를 지키며 주미와 목적지 3곳(집 → 학교 → 병원)에 배달해요', ['주미 AI를 Wi-Fi로 연결해요', '1m × 1m 정도의 빈 바닥을 준비해요', '지도에서 목적지를 확인해요', '표지판에 맞는 버튼을 누르면 주미가 움직여요']],
+        2: ['음성 조종', '버튼이나 목소리로 주미를 움직여요', ['주미 AI를 Wi-Fi로 연결해요', '「마이크 연결하기」를 누르고 허용해요', '“앞으로, 뒤로, 왼쪽, 오른쪽, 정지”라고 말해요']],
+        3: ['강아지 산책', '빨간 공으로 주미와 산책해요', ['주미 AI를 Wi-Fi로 연결해요', '「산책 시작」을 누르고 빨간 공을 보여줘요', '공과 반대로 돌면 「반대로 돌면 체크」를 눌러요']],
+        4: ['AI 데이터 공장', '데이터를 모아 AI를 가르치고 주행시켜요', ['주미 AI를 Wi-Fi로 연결해요', '사진에 이름표를 붙여 저장해요', '모은 데이터로 AI를 학습시켜요', 'AI가 저장한 데이터로 판단해 달려요']],
+        5: ['AR 던전 탐험', '던전의 몬스터를 모두 물리쳐요', ['튜토리얼에서 이동과 공격을 먼저 배워요', '던전 지도를 보며 몬스터를 찾아요', '마지막 방의 용은 후진하면서 공격해요']],
+        6: ['자율 주차', '주미가 스스로 주차장에 들어가요', ['바닥에 선으로 주차장을 만들어요', '방향 버튼으로 움직여 주차장을 카메라에 보여줘요', '주차장을 찾으면 「자율 주차」를 눌러요']],
+        7: ['AR 레이싱', 'AR 코스를 빠르게 달려요', ['맵을 골라요', '「출발」을 누르고 3초 뒤에 운전해요', '번호 기둥을 차례로 지나 FINISH까지 가요']],
+        8: ['자율주행 차선인식', '카메라로 차선과 신호를 보며 달려요', ['바닥에 차선을 만들고 「차선색」을 맞춰요', '차선이 잘 안 보이면 선 감도와 인식 높이를 조절해요', '언제든 방향 버튼으로 직접 조종할 수 있어요']]
+    };
+    const ZC_TALK = {
+        3: ['🐶 산책 친구', ['안녕! 우리 강아지 “콩이”는 빨간 공만 보면 졸졸 따라와.', '진짜 주미 AI도 카메라로 빨간 공을 찾아서 따라갈 수 있대!', '주미가 있고 Wi-Fi에 연결할 수 있으면, 같이 산책 갈래?']],
+        8: ['👷 항구 차선 선생님', ['어서 와! 여기는 자율주행이 차선을 알아보는 법을 배우는 연구소야.', '① 주미가 카메라로 앞쪽 바닥을 사진처럼 찍어.', '② 사진에서 차선 색과 같은 점들만 골라내. 그래서 「차선색」 맞추기가 중요해!', '③ 왼쪽 선과 오른쪽 선의 가운데가 화면 가운데에서 얼마나 벗어났는지 계산해.', '④ 길 가운데가 왼쪽에 있으면 왼쪽으로, 오른쪽에 있으면 오른쪽으로 살짝 돌아. 이걸 계속 반복하는 거야!', '이제 진짜 주미 AI로 직접 해 볼까?']]
+    };
+    let zcEl = null;
+    function zcClose() { if (!zcEl) return; zcEl.remove(); zcEl = null; window.removeEventListener('keydown', zcKey, true); try { sfx('pop'); } catch (e) { } }
+    function zcKey(e) { if (e.key === 'Escape') zcClose(); if (e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') e.preventDefault(); e.stopImmediatePropagation(); }
+    function zcShell() {
+        zcClose(); try { releaseAllKeys(); stopAutopilot && stopAutopilot(); window.zwPin.stop(); driveVel = 0; } catch (e) { }
+        zcEl = document.createElement('div'); zcEl.id = 'zcw'; zcEl.innerHTML = '<div class="zcw-card" role="dialog" aria-modal="true"></div>'; document.body.appendChild(zcEl); window.addEventListener('keydown', zcKey, true);
+        return zcEl.firstChild;
+    }
+    function zcTalk(b) {
+        const [who, lines] = ZC_TALK[b.zc], card = zcShell(); let i = 0;
+        const draw = () => {
+            card.innerHTML = `<div class="zcw-who">${who}<span>${i + 1} / ${lines.length}</span></div><div class="zcw-say">${lines[i]}</div><div class="zcw-row"><button data-a="no">◀ 월드로 돌아가기</button><button class="go" data-a="next">${i < lines.length - 1 ? '다음 ▶' : '좋아, 해 볼래! ▶'}</button></div>`;
+            card.querySelector('[data-a=no]').onclick = zcClose;
+            const n = card.querySelector('[data-a=next]'); n.onclick = () => { if (i < lines.length - 1) { i++; draw(); } else zcOpen(b); }; n.focus();
+            try { zSpeak(lines[i].replace(/[①②③④]/g, '')); } catch (e) { }
+        };
+        draw();
+    }
+    function zcOpen(b) {
+        const [name, sub, steps] = ZC_INFO[b.zc], card = zcShell(), off = navigator.onLine === false;
+        card.innerHTML = `<div class="zcw-tag">📶 주미 AI 필요</div><h3>${b.ico} ${name}</h3><p>${sub}</p><ol>${steps.map(s => '<li>' + s + '</li>').join('')}</ol>`
+            + `<div class="zcw-warn">${off ? '⚠️ 지금은 인터넷에 연결되어 있지 않아요. 연결한 뒤 다시 와 주세요.' : '실제 <b>주미 AI</b>와 <b>Wi-Fi 연결</b>이 있어야 즐길 수 있어요. 주미가 없다면 월드로 돌아가 다른 놀이를 해요!'}</div>`
+            + `<div class="zcw-row"><button data-a="no">◀ 월드로 돌아가기</button><button class="go" data-a="go" ${off ? 'disabled' : ''}>실행하기 ▶</button></div>`;
+        card.querySelector('[data-a=no]').onclick = zcClose;
+        card.querySelector('[data-a=go]').onclick = () => { try { localStorage.setItem('zumiWorld.back', b.id); } catch (e) { } location.href = ZC_URL + '#' + b.zc; };
+        card.querySelector('[data-a=no]').focus();
+    }
+    { const st = document.createElement('style'); st.textContent = `
+        #zcw { position:fixed; inset:0; z-index:2500; display:flex; overflow:auto; padding:14px; background:rgba(2,6,23,.72); }
+        #zcw .zcw-card { margin:auto; width:min(500px,100%); box-sizing:border-box; background:#182342; color:#e2e8f0; border:4px solid #22d3ee; border-radius:26px; padding:22px; box-shadow:0 0 34px #22d3ee99; word-break:keep-all; }
+        #zcw h3 { font-size:26px; font-weight:900; margin:8px 0 4px; color:#67e8f9; } #zcw p { font-weight:700; margin:0 0 12px; }
+        #zcw ol { margin:0 0 12px; padding-left:22px; list-style:decimal; line-height:1.6; font-size:15px; }
+        #zcw .zcw-tag { display:inline-block; background:#fef08a; color:#b91c1c; font-weight:900; border-radius:999px; padding:3px 12px; font-size:13px; }
+        #zcw .zcw-warn { background:#0f172a; border:2px dashed #facc15; border-radius:14px; padding:10px 12px; font-size:14px; line-height:1.55; }
+        #zcw .zcw-who { display:flex; justify-content:space-between; font-weight:900; color:#67e8f9; font-size:18px; } #zcw .zcw-who span { color:#64748b; font-size:13px; }
+        #zcw .zcw-say { background:#f8fafc; color:#0f172a; border-radius:18px; padding:16px; margin:12px 0 0; font-size:18px; font-weight:800; line-height:1.6; min-height:88px; }
+        #zcw .zcw-row { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+        #zcw button { border:0; border-radius:14px; padding:12px 16px; font-weight:900; font-size:15px; cursor:pointer; background:#334155; color:#fff; }
+        #zcw button.go { background:#059669; } #zcw button:disabled { opacity:.4; cursor:not-allowed; }`; document.head.appendChild(st); }
+    { const f = zwEnter; zwEnter = function (id) {
+        const b = ZW_B.find(x => x.id === id);
+        if (!b || !b.zc) return f.apply(this, arguments);
+        if (zcEl || ovEl || ZW.inside || ZW.busy || currentTheme !== 'world') return;
+        ZW.bayLock = id; try { sfx('go'); } catch (e) { }
+        if (!P().enter[id]) { P().enter[id] = 1; zwSave(); zwXP(10, `${b.ico} ${b.name} 처음 방문`); }
+        if (b.talk) zcTalk(b); else zcOpen(b);
+    }; }
+    // 게임에서 돌아오면 들어갔던 건물 앞에서 이어져요 (주소 끝 #from=번호 또는 저장해 둔 건물)
+    { const m = /^#from=([1-8])$/.exec(location.hash); let id = null;
+      try { id = localStorage.getItem('zumiWorld.back'); } catch (e) { }
+      if (m) { const b = ZW_B.find(x => x.zc === +m[1]); if (b) id = b.id; }
+      if (id) { let n = 0; const iv = setInterval(() => {
+          if (++n > 300) return clearInterval(iv);
+          if (!document.documentElement.classList.contains('zw-ready') || currentTheme !== 'world' || ZW.busy) return;
+          clearInterval(iv); try { localStorage.removeItem('zumiWorld.back'); history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+          const b = ZW_B.find(x => x.id === id); if (!b) return;
+          setTimeout(() => { const e = zwExitPos(b); ZW.bayLock = id; zTeleport(e.x, e.z, e.yaw); zwHudUpdate(true); zwToast(`${b.ico} <b>${b.name}</b> 앞으로 돌아왔어요!`, 2600); }, 900);
+      }, 200); } }
+    window.addEventListener('pageshow', e => { if (e.persisted) { zcClose(); try { releaseAllKeys(); localStorage.removeItem('zumiWorld.back'); } catch (x) { } } });
+    window.__zc = { zcOpen, zcTalk, zcClose, ZC_URL };
+    // 햄버거 메뉴의 “처음 자리로” → 처음 화면(주미 AI 시뮬레이터)
+    { const f = zMenuItems; zMenuItems = function () {
+        const L = f.apply(this, arguments);
+        L.forEach(it => { if (it.t === '처음 자리로') it.f = () => { location.href = ZC_URL; }; });
+        return L;
+    }; }
+
 
     // ================= 햄버거 메뉴 =================
     { const f = zMenuItems; zMenuItems = function () {
@@ -15505,10 +15767,23 @@ if (typeof zMenuItems === 'function') {
             EYE.cv = el('canvas'); EYE.cv.id = 'zgEyeCv'; renderer.domElement.insertAdjacentElement('afterend', EYE.cv);
             EYE.top = el('div', '', '<span></span><button>눈 끄기</button>'); EYE.top.id = 'zgEyeTop'; EYE.top.querySelector('button').onclick = () => eyeSet(false); document.body.appendChild(EYE.top);
         }
-        if (on) zumiGroup.add(EYE.cam); EYE.cv.style.display = on ? 'block' : 'none'; EYE.top.style.display = on ? 'flex' : 'none'; EYE.t = 0; eyeButtonState();
+        camSwapLabel(on); if (on) zumiGroup.add(EYE.cam); EYE.cv.style.display = on ? 'block' : 'none'; EYE.top.style.display = on ? 'flex' : 'none'; EYE.t = 0; eyeButtonState();
         if (on) zwToast('👁 <b>주미의 눈</b>이에요! 사람 · 자동차 · 신호등을 찾아 표시해요', 2800);
     }
     window.zwEye = eyeSet;
+    // 작은 창 : 누르면 큰 화면과 시점을 서로 바꿔요
+    function camSwapLabel(on) {
+        const head = document.querySelector('#zumiCamDrag > span'), cap = document.querySelector('#zumiCamView ~ div.absolute.bottom-0');
+        for (const [n, t] of [[head, '<span class="w-2 h-2 rounded-full bg-cyan-400"></span>뒤에서 보기'], [cap, '누르면 원래 화면으로']]) {
+            if (!n) continue;
+            if (on) { if (n.dataset.swap === undefined) n.dataset.swap = n.innerHTML; n.innerHTML = t; }
+            else if (n.dataset.swap !== undefined) { n.innerHTML = n.dataset.swap; delete n.dataset.swap; }
+        }
+    }
+    { const view = $('zumiCamView'), box = view && view.parentElement; if (box) {
+        box.style.cursor = 'pointer'; box.title = '누르면 시점이 바뀌어요';
+        box.addEventListener('click', e => { if (e.target.closest('#zumiCamDrag') || e.target.closest('button')) return; if (currentTheme !== 'world') return; eyeSet(!EYE.on); });
+    } }
     const V = new THREE.Vector3();
     function lightState(o) {
         try {
@@ -15523,7 +15798,7 @@ if (typeof zMenuItems === 'function') {
         const cam = EYE.cam; cam.updateMatrixWorld(); const cp = new THREE.Vector3(); cam.getWorldPosition(cp);
         const inv = cam.matrixWorld.clone().invert(); const out = [], lights = new Set();
         for (const o of obstacles) {
-            const n = NAME[o.kind]; if (!n || o.det === false) continue;
+            const n = NAME[o.kind]; if (!n || o.det === false || o.kind === 'trafficlight') continue;   // 신호는 아래에서 '내 신호'만
             const dx = o.x - cp.x, dz = o.z - cp.z, d = Math.hypot(dx, dz), far = o.kind === 'building' || o.kind === 'shop' || o.kind === 'school' ? 45 : o.kind === 'trafficlight' || o.kind === 'car' || o.kind === 'person' || o.kind === 'child' ? 38 : 24;
             if (d > far || d < 0.8) continue;
             const hx = o.type === 'b' ? o.hw : (o.bw || o.r || 0.5), hz = o.type === 'b' ? o.hd : (o.bw || o.r || 0.5), h = o.bh || 1.6;
@@ -15535,34 +15810,46 @@ if (typeof zMenuItems === 'function') {
             if ((x1 - x0) < 0.012 || (y1 - y0) < 0.03) continue;
             let label = n[0], col = n[2];
             if (o.kind === 'trafficlight') { const s = lightState(o); if (s) { if (lights.has(s.key)) continue; lights.add(s.key); label = s.txt; col = s.col; } }
+            if (o.kind === 'car') {   // 같은 차(또는 거의 겹친 자리)는 하나로 합쳐요
+                const same = out.find(k => k.kind === 'car' && ((o.veh && k.o.veh === o.veh) || Math.hypot(k.o.x - o.x, k.o.z - o.z) < 2));
+                if (same) { same.x0 = Math.min(same.x0, x0); same.x1 = Math.max(same.x1, x1); same.y0 = Math.min(same.y0, y0); same.y1 = Math.max(same.y1, y1); same.d = Math.min(same.d, d); continue; }
+            }
             out.push({ o, d, x0, x1, y0, y1, label, col, ico: n[1], kind: o.kind });
+        }
+        const mine = [];
+        const sg = window.zcSignal && zcSignal();
+        if (sg) for (const L of sg.lights) {
+            let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, behind = false, d = 1e9;
+            for (const p of L.pts) { d = Math.min(d, Math.hypot(p.x - cp.x, p.z - cp.z)); for (const dx of [-0.45, 0.45]) for (const dy of [-0.5, 0.5]) for (const dz of [-0.45, 0.45]) { V.set(p.x + dx, p.y + dy, p.z + dz).applyMatrix4(inv); if (V.z > -0.3) { behind = true; continue; } V.applyMatrix4(cam.projectionMatrix); x0 = Math.min(x0, V.x); x1 = Math.max(x1, V.x); y0 = Math.min(y0, V.y); y1 = Math.max(y1, V.y); } }
+            if (behind || x1 < -1 || x0 > 1 || y1 < -1 || (y0 + y1) / 2 > 0.93) continue;   // 거의 화면 밖이면 안내판만
+            const r = L.right ? sg.rows.find(q => q.rsig) : (sg.rows.find(q => q.turn === 'straight') || sg.rows.find(q => !q.rsig));
+            if (!r) continue;
+            const col = r.light === 'red' ? '#f87171' : r.light === 'yellow' ? '#facc15' : '#4ade80';
+            const word = { red: '빨간불', yellow: '노란불', green: '초록불', left: '좌회전 신호', both: '초록불' }[r.light];
+            mine.push({ o: {}, d, x0: Math.max(x0, -1), x1: Math.min(x1, 1), y0: Math.max(y0, -1), y1: Math.min(y1, 1), label: (L.right ? '내 우회전 신호 · ' : '내 신호 · ') + word, col, ico: '🚦', kind: 'trafficlight', nod: true });
         }
         // 가까운 것부터 : 뒤에 완전히 가려진 건 빼요
         out.sort((a, b) => a.d - b.d); const keep = [];
         for (const a of out) { if (keep.some(k => (k.kind === 'building' || k.kind === 'car') && a.x0 >= k.x0 && a.x1 <= k.x1 && a.y0 >= k.y0 && a.y1 <= k.y1)) continue; keep.push(a); if (keep.length >= 12) break; }
-        return keep;
+        return mine.concat(keep);
     }
     function eyeDraw() {
         const r = renderer.domElement.getBoundingClientRect(), cv = EYE.cv, dpr = Math.min(2, window.devicePixelRatio || 1);
         if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
         Object.assign(cv.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
         const g = cv.getContext('2d'), W = r.width, H = r.height; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-        const now = performance.now(), sy = (now / 14) % H, gr = g.createLinearGradient(0, sy - 30, 0, sy); gr.addColorStop(0, 'rgba(34,211,238,0)'); gr.addColorStop(1, 'rgba(34,211,238,.28)'); g.fillStyle = gr; g.fillRect(0, sy - 30, W, 30);
-        const small = H < 420, fs = small ? 10 : 14; g.font = `900 ${fs}px "Pretendard","Noto Sans KR",sans-serif`; g.textBaseline = 'middle';
+                const small = H < 420, fs = small ? 10 : 14; g.font = `900 ${fs}px "Pretendard","Noto Sans KR",sans-serif`; g.textBaseline = 'middle';
         const placed = [], count = {};
         for (const a of EYE.list) {
             const x = (a.x0 + 1) / 2 * W, x2 = (a.x1 + 1) / 2 * W, y = (1 - a.y1) / 2 * H, y2 = (1 - a.y0) / 2 * H, w = x2 - x, h = y2 - y, c = Math.max(5, Math.min(18, Math.min(w, h) * 0.3));
             g.strokeStyle = a.col; g.lineWidth = small ? 1.5 : 2.5; g.beginPath();
             for (const [px, py, sx, syy] of [[x, y, 1, 1], [x2, y, -1, 1], [x, y2, 1, -1], [x2, y2, -1, -1]]) { g.moveTo(px + sx * c, py); g.lineTo(px, py); g.lineTo(px, py + syy * c); }
             g.stroke();
-            const t = `${a.ico} ${a.label} ${Math.round(a.d)}m`, tw = g.measureText(t).width + 10, th = fs + 7; let tx = Math.max(2, Math.min(W - tw - 2, x)), ty = Math.max(small ? 40 : 90, y - th - 2);
+            const t = a.nod ? `${a.ico} ${a.label}` : `${a.ico} ${a.label} ${Math.round(a.d)}m`, tw = g.measureText(t).width + 10, th = fs + 7; let tx = Math.max(2, Math.min(W - tw - 2, x)), ty = Math.max(small ? 40 : 90, y - th - 2);
             for (let k = 0; k < 10 && placed.some(p => tx < p[0] + p[2] && tx + tw > p[0] && ty < p[1] + th && ty + th > p[1]); k++) ty += th + 1;
             placed.push([tx, ty, tw]); g.fillStyle = a.col; g.fillRect(tx, ty, tw, th); g.fillStyle = '#04121c'; g.fillText(t, tx + 5, ty + th / 2 + 1);
             const k = a.kind === 'child' ? 'person' : a.kind === 'streettree' ? 'tree' : a.kind; count[k] = (count[k] || 0) + 1;
         }
-        g.strokeStyle = 'rgba(165,243,252,.85)'; g.lineWidth = 2; const m = 8, L = small ? 16 : 30; g.beginPath();
-        for (const [px, py, sx, syy] of [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]]) { g.moveTo(px + sx * L, py); g.lineTo(px, py); g.lineTo(px, py + syy * L); }
-        g.stroke();
         const sum = Object.keys(count).map(k => NAME[k][1] + ' ' + count[k]).join('  ') || '살펴보는 중…';
         const s = EYE.top.firstChild, txt = '👁 주미의 눈 · ' + sum; if (s.textContent !== txt) s.textContent = txt;
     }
@@ -15697,5 +15984,37 @@ const [a, b] = P((z.r[0] + z.r[2]) / 2, (z.r[1] + z.r[3]) / 2); if (a < -10 || b
 
 </script>
 <style>.zi-car .zi-photo{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.28))}#zwIntro .zi-car{left:8%}#zwIntro .zi-car.zi-bounce2{left:calc(50% - 4rem)}#zwIntro .zi-bot{display:none}#zwIntro .zi-city,#zwIntro .zi-play{left:auto;right:.8rem;text-align:right}html body.zw-land #zwIntro .zi-scene{height:64px!important}html body.zw-land #zwIntro .zi-car{width:4.6rem;height:62px;bottom:0;left:8%}html body.zw-land #zwIntro .zi-car.zi-bounce2{left:calc(50% - 2.3rem)}html body.zw-land #zwIntro .zi-ground{height:22px}html body.zw-land #zwIntro .zi-ground::after{top:10px;border-top-width:2px}html body.zw-land #zwIntro .zi-city,html body.zw-land #zwIntro .zi-play{bottom:14px;font-size:24px}html body.zw-land #zwIntro .zi-medals{top:14px;font-size:22px;left:auto;right:18%}html body.zw-land #zwIntro .zi-city{right:40px}html body.zw-land #zwIntro .zi-sun{top:2px;font-size:20px}html body.zw-land #zwIntro .zi-zz{top:2px;font-size:14px}html body.zw-land #zwIntro .zi-row{bottom:14px;font-size:22px}html body.zw-land #zwIntro .zi-bubble{min-height:0;margin:4px 0 0;padding:4px 10px;font-size:12px;line-height:1.35}html body.zw-land #zwIntro .zi-dots{margin:3px 0 0}</style>
+<script>
+(function () {
+    const css = document.createElement('style'); css.textContent = `
+#zcSig{position:fixed;left:50%;transform:translateX(-50%);z-index:31;display:none;pointer-events:none;background:rgba(15,23,42,.9);border:2px solid #475569;border-radius:14px;padding:.3rem .45rem .4rem;color:#fff;text-align:center;white-space:nowrap;font-family:"Pretendard","Noto Sans KR",sans-serif}
+#zcSig .h{font-size:.72rem;font-weight:800;color:#cbd5e1;margin-bottom:.2rem}
+#zcSig .r{display:flex;gap:.3rem;justify-content:center}
+#zcSig .c{border-radius:10px;padding:.2rem .5rem;min-width:5.4rem;background:#1e293b;border:2px solid var(--k)}
+#zcSig .n{font-size:.74rem;font-weight:800}
+#zcSig .v{font-size:1.05rem;font-weight:900;color:var(--k);line-height:1.25}
+#zcSig .s{font-size:.68rem;font-weight:700;color:#e2e8f0}
+@media (max-width:600px),(max-height:520px){#zcSig .c{min-width:4.4rem;padding:.15rem .3rem}#zcSig .v{font-size:.9rem}}
+@media (max-width:600px){#zcSig{left:6px;transform:none}#zcSig .r{flex-direction:column;gap:.2rem}#zcSig .c{display:grid;grid-template-columns:4.1rem 4rem 5.6rem;align-items:center;text-align:left;padding:.12rem .3rem}#zcSig .v{font-size:.82rem}}`;
+    document.head.appendChild(css);
+    const box = document.createElement('div'); box.id = 'zcSig'; document.body.appendChild(box);
+    const NM = { left: '⬅ 좌회전', straight: '⬆ 직진', right: '➡ 우회전' };
+    let last = '';
+    setInterval(() => {
+        let g = null; try { g = document.body.classList.contains('zw-world') && window.zcSignal ? zcSignal() : null; } catch (e) { console.warn(e); }
+        if (!g) { box.style.display = 'none'; return; }
+        const html = '<div class="h">🚦 내 신호' + (g.gap > 1.5 ? ' · 정지선까지 ' + Math.round(g.gap) + 'm' : ' · 정지선 앞') + '</div><div class="r">' + g.rows.map(r => {
+            const k = r.state === 'go' ? '#4ade80' : r.state === 'yellow' ? '#facc15' : '#f87171';
+            const v = r.state === 'go' ? '가요' : r.state === 'yellow' ? '노란불' : r.free ? '일단 정지' : '멈춰요';
+            const t = r.state === 'go' ? r.sec + '초 남음' : r.state === 'yellow' ? r.sec + '초 뒤 빨간불' : r.free ? '멈춘 뒤 조심히' : r.sec + '초 뒤 출발';
+            return '<div class="c" style="--k:' + k + '"><div class="n">' + NM[r.turn] + '</div><div class="v">' + v + '</div><div class="s">' + t + '</div></div>';
+        }).join('') + '</div>';
+        if (html !== last) { last = html; box.innerHTML = html; }
+        box.style.display = 'block';
+        if (innerWidth < 600) { box.style.top = 'auto'; box.style.bottom = '214px'; }
+        else { box.style.top = 'auto'; box.style.bottom = innerHeight < 520 ? '28px' : '148px'; }   // 화면 아래쪽 : 앞의 신호등을 가리지 않게
+    }, 200);
+})();
+</script>
 </body>
 </html>
